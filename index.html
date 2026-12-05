@@ -941,10 +941,10 @@ function ensureModal(){
    <input id="azdSyncEndpoint" class="azd-sync-input" type="url" placeholder="https://your-worker.your-subdomain.workers.dev">
    <button id="azdSyncSaveEndpoint" class="azd-sync-btn secondary" type="button">Server URL সংরক্ষণ</button>
    <div class="azd-sync-status" id="azdSyncStatus">সার্ভার URL সেট করে শুরু করুন।</div>
-   <div class="azd-sync-section"><h3>১. PC থেকে PIN তৈরি</h3><p>এই ডিভাইসের বর্তমান AzadDesk তথ্য ক্লাউডে আপলোড করে ৪-সংখ্যার একবার ব্যবহারযোগ্য PIN তৈরি করুন। PIN ৫ মিনিট কার্যকর থাকবে।</p><button id="azdSyncGenerate" class="azd-sync-btn primary" type="button">৪ ডিজিট Sync PIN তৈরি করুন</button><div id="azdSyncPin" class="azd-sync-pin" hidden></div></div>
+   <div class="azd-sync-section"><h3>১. PC থেকে PIN তৈরি</h3><p>এই ডিভাইসের বর্তমান AzadDesk তথ্য ক্লাউডে আপলোড করে স্থায়ী ৪-সংখ্যার reusable PIN তৈরি করুন। একই PIN দিয়ে একাধিক ডিভাইস যুক্ত করা যাবে।</p><button id="azdSyncGenerate" class="azd-sync-btn primary" type="button">৪ ডিজিট Sync PIN তৈরি করুন</button><div id="azdSyncPin" class="azd-sync-pin" hidden></div></div>
    <div class="azd-sync-section"><h3>২. অন্য ডিভাইসে PIN দিয়ে যুক্ত করুন</h3><p>PC-তে দেখানো PIN মোবাইলের AzadDesk-এ লিখুন।</p><div class="azd-sync-connect"><input id="azdSyncPinInput" class="azd-sync-input" inputmode="numeric" maxlength="4" placeholder="৪ ডিজিট PIN"><button id="azdSyncConnect" class="azd-sync-btn primary" type="button">Connect</button></div></div>
    <div class="azd-sync-section"><h3>৩. ডেটা Sync করুন</h3><p>ডেটা overwrite হওয়ার আগে কোন দিকের তথ্য নিতে চান তা বেছে নিন।</p><div class="azd-sync-actions"><button id="azdSyncDownload" class="azd-sync-btn secondary" type="button">☁ Cloud → এই ডিভাইস</button><button id="azdSyncUpload" class="azd-sync-btn secondary" type="button">এই ডিভাইস → Cloud ☁</button></div></div>
-   <div class="azd-sync-foot">PIN শুধু নতুন ডিভাইস pair করার জন্য। একবার Connect হলে এই ডিভাইস অনুমোদিত থাকবে। নিরাপত্তার জন্য PIN কাউকে শেয়ার করবেন না।</div>
+   <div class="azd-sync-foot">এই reusable PIN দিয়ে একাধিক নতুন ডিভাইস যুক্ত করা যাবে। PIN যার কাছে থাকবে, সে workspace-এ প্রবেশ করতে পারবে—তাই এটি ব্যক্তিগত রাখুন।</div>
   </div>
  </section>`;
  document.body.appendChild(wrap);
@@ -969,7 +969,7 @@ async function generatePin(){
   await api('workspace_create',{workspace,token,snapshot});
   const result=await api('pair_create',{workspace,token});
   $('#azdSyncPin').hidden=false;$('#azdSyncPin').textContent=result.pin;
-  status('সফল! PIN ৫ মিনিটের মধ্যে মোবাইলে ব্যবহার করুন।');
+  status('সফল! এটি আপনার স্থায়ী reusable PIN। একাধিক ডিভাইসে ব্যবহার করতে পারবেন।');
  }catch(e){status(e.message,true)}
 }
 async function connectWithPin(){
