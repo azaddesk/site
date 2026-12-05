@@ -270,6 +270,10 @@ textarea{min-height:110px;resize:vertical;line-height:1.6}
 @media(max-width:560px){#azdSyncOpen{font-size:10px;padding:7px}.azd-sync-backdrop{padding:8px}.azd-sync-card{max-height:94vh;border-radius:15px}.azd-sync-head{padding:16px}.azd-sync-body{padding:12px}.azd-sync-actions{grid-template-columns:1fr}}
 </style>
 
+<style>
+.delivery-module{display:flex;flex-direction:column;gap:16px}.delivery-intro{display:flex;justify-content:space-between;align-items:center;padding:18px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(115deg,rgba(255,77,184,.09),rgba(75,232,242,.08))}.delivery-intro h2{margin:5px 0;font:700 30px var(--display)}.delivery-intro p{margin:0}.delivery-icon{font-size:34px}.delivery-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}.delivery-form-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:12px}.delivery-list-head{display:flex;justify-content:space-between;align-items:center;margin-top:10px}.delivery-table-wrap{width:100%;overflow:auto;border:1px solid var(--line);border-radius:12px}.delivery-table{width:100%;border-collapse:collapse;min-width:820px;font-size:12px}.delivery-table th,.delivery-table td{padding:10px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}.delivery-table th{background:var(--panel2);font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted)}.delivery-table tr:last-child td{border-bottom:0}.delivery-actions{white-space:nowrap}.btn.small{padding:6px 9px;font-size:11px}.delivery-empty{padding:22px;border:1px dashed var(--line);border-radius:12px;text-align:center;color:var(--muted);font-size:13px}.status-pill{display:inline-flex;padding:4px 8px;border-radius:20px;font-size:10px;font-weight:800;white-space:nowrap}.status-pill.paid{background:#18a66b1c;color:#25b880}.status-pill.unpaid{background:#df9b261c;color:#d69a28}.status-pill.waiting{background:#4b9fdd1c;color:#55a8e0}.status-pill.overdue{background:#df4c571c;color:#e16670}.waiting-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.waiting-stat{padding:13px;border:1px solid var(--line);border-radius:11px;background:var(--panel)}.waiting-stat strong{display:block;font:700 25px var(--display)}.waiting-stat span{font-size:11px;color:var(--muted)}.waiting-stat.overdue-stat strong{color:#e16670}.waiting-filters{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:10px}.row-overdue td{background:rgba(220,75,85,.045)}.row-done td{opacity:.72}
+@media(max-width:650px){.delivery-form-grid,.waiting-filters{grid-template-columns:1fr}.waiting-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.delivery-table{min-width:940px}.delivery-form-actions .btn{flex:1}}
+</style>
 </head>
 <body>
 <div class="ambient"></div><div class="topline"></div>
@@ -278,7 +282,7 @@ textarea{min-height:110px;resize:vertical;line-height:1.6}
  <button class="icon-btn" id="menuToggle" aria-label="Open tools menu">☰</button>
  <a href="#" class="brand"><span class="logo">A</span><span><span class="brand-name">AZAD<span>DESK</span></span><small class="brand-sub">ALL-IN-ONE WORKSPACE</small></span></a>
  <div class="search-wrap"><span class="search-icon">⌕</span><input id="globalSearch" type="search" placeholder="Search tools, utilities, calculators..." autocomplete="off"><span class="shortcut">/</span></div>
- <div class="top-actions"><button class="icon-btn" id="azdSyncOpen" title="ডিভাইস Sync" aria-label="ডিভাইস Sync">☁ Sync</button><button class="icon-btn" id="langToggle" title="Switch language" aria-label="Switch language">বাংলা</button><button class="icon-btn" id="themeBtn" title="ডার্ক / লাইট থিম" aria-label="ডার্ক / লাইট থিম">☼</button><button class="icon-btn" id="settingsBtn" title="Settings">⚙</button><span class="status"><i class="dot"></i> READY</span></div>
+ <div class="top-actions"><button class="icon-btn" id="azdSyncOpen" title="User Account & Sync" aria-label="User Account & Sync">☁ Account / Sync</button><button class="icon-btn" id="azdAdminOpen" title="Admin Panel" aria-label="Admin Panel">🛡 Admin Panel</button><button class="icon-btn" id="langToggle" title="Switch language" aria-label="Switch language">বাংলা</button><button class="icon-btn" id="themeBtn" title="ডার্ক / লাইট থিম" aria-label="ডার্ক / লাইট থিম">☼</button><button class="icon-btn" id="settingsBtn" title="Settings">⚙</button><span class="status"><i class="dot"></i> READY</span></div>
 </header>
 <div class="layout">
 <aside class="sidebar" id="sidebar">
@@ -342,7 +346,7 @@ textarea{min-height:110px;resize:vertical;line-height:1.6}
 (() => {
 'use strict';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const store={get(k,d=null){try{return JSON.parse(localStorage.getItem('azd_'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('azd_'+k,JSON.stringify(v))}catch(e){toast('Storage is full or unavailable.')} }};
+const store={get(k,d=null){try{return JSON.parse(localStorage.getItem('azd_'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('azd_'+k,JSON.stringify(v));if(!String(k).startsWith('sync_')&&!String(k).startsWith('user_')&&!String(k).startsWith('admin_'))window.azdQueueSync?.()}catch(e){toast('Storage is full or unavailable.')} }};
 const tools=[
 {id:'converter',name:'Unicode ⇄ Bijoy Converter',icon:'⇄',cat:'text',desc:'Convert Bangla Unicode and Bijoy 2000 / SutonnyMJ text both ways.',tag:'★ FIRST TIER'},
 {id:'calculator',name:'Basic Calculator',icon:'＋',cat:'calculators',desc:'Fast arithmetic with calculation history.',tag:'POPULAR'},
@@ -350,6 +354,8 @@ const tools=[
 {id:'age',name:'Age Calculator',icon:'♙',cat:'date',desc:'Calculate exact age from date of birth to today or any selected date.',tag:'OFFICE ESSENTIAL'},
 {id:'parentchild',name:'Mother–Child Age Difference',icon:'♡',cat:'date',desc:'Calculate the exact age gap between mother and child.'},
 {id:'dailyincome',name:'আজকের আয়ের হিসাব',icon:'৳',cat:'finance',desc:'দৈনিক সেবার তালিকা, আয়ের মোট হিসাব এবং PNG রিপোর্ট তৈরি করুন.',tag:'OFFICE ESSENTIAL'},
+{id:'deliverynote',name:'Delivery Note',icon:'📦',cat:'productivity',desc:'Register customer service delivery dates, phone numbers and payment status.',tag:'OFFICE ESSENTIAL'},
+{id:'waitinglist',name:'Waiting List',icon:'🗓',cat:'productivity',desc:'Monitor pending BRC, NID and other service delivery dates.',tag:'DELIVERY MONITOR'},
 {id:'date',name:'Date Add / Subtract',icon:'▦',cat:'date',desc:'Move forward or backward from any date.'},
 {id:'dateview',name:'Calendar Date Viewer',icon:'◷',cat:'date',desc:'View dates in English, Bangla and Hijri calendars.'},
 {id:'unit',name:'Unit Converter',icon:'⇄',cat:'calculators',desc:'Convert length, weight, area and temperature.'},
@@ -410,7 +416,7 @@ function parseDMY(value){
 }
 
 function categoryName(c){return ({calculators:'CALCULATORS',date:'DATE & TIME',text:'TEXT & WRITING',productivity:'PRODUCTIVITY',media:'IMAGE & MEDIA',developer:'DEVELOPER TOOLS',finance:'FINANCE',web:'INTERNET & NETWORK',daily:'DAILY UTILITIES'})[c]||'AZADDESK'}
-const bnToolNames={converter:'ইউনিকোড ⇄ বিজয় কনভার্টার',calculator:'সাধারণ ক্যালকুলেটর',scientific:'সায়েন্টিফিক ক্যালকুলেটর',age:'বয়স ক্যালকুলেটর',parentchild:'মা ও সন্তানের বয়সের পার্থক্য',dailyincome:'আজকের আয়ের হিসাব',receipt:'মানি রিসিট / ক্যাশ মেমো',numberwords:'সংখ্যা থেকে বাংলা কথায়',officeletter:'অফিস আবেদন / চিঠি',date:'তারিখ যোগ / বিয়োগ',dateview:'ক্যালেন্ডার তারিখ',unit:'একক রূপান্তর',bmi:'BMI ক্যালকুলেটর',emi:'EMI ক্যালকুলেটর',zakat:'যাকাত ক্যালকুলেটর',currency:'মুদ্রা রূপান্তর',word:'শব্দ গণনা',typing:'টাইপিং টেস্ট',tts:'টেক্সট টু স্পিচ',stt:'স্পিচ টু টেক্সট',translate:'AI টেক্সট সহকারী',notes:'নোট ও টু-ডু',stopwatch:'স্টপওয়াচ',timer:'কাউন্টডাউন টাইমার',random:'র‍্যান্ডম পিকার',expense:'আয় ও ব্যয়',invoice:'ইনভয়েস তৈরি',color:'কালার পিকার',json:'JSON ফরম্যাটার',diff:'টেক্সট / কোড তুলনা',seo:'SEO মেটা জেনারেটর',encrypt:'টেক্সট এনক্রিপশন',qr:'QR কোড জেনারেটর',weather:'আবহাওয়া',prayer:'নামাজের সময়',map:'ম্যাপ ও দিকনির্দেশ',device:'ডিভাইস তথ্য',image:'ছবি রিসাইজ',imagepdf:'ছবি থেকে PDF',media:'মিডিয়া প্রিভিউ',screen:'স্ক্রিন রেকর্ডার',speed:'ইন্টারনেট স্পিড',world:'বিশ্ব সময়',days:'তারিখের পার্থক্য',gold:'স্বর্ণের মূল্য',gpa:'GPA / CGPA ক্যালকুলেটর'};
+const bnToolNames={converter:'ইউনিকোড ⇄ বিজয় কনভার্টার',calculator:'সাধারণ ক্যালকুলেটর',scientific:'সায়েন্টিফিক ক্যালকুলেটর',age:'বয়স ক্যালকুলেটর',parentchild:'মা ও সন্তানের বয়সের পার্থক্য',dailyincome:'আজকের আয়ের হিসাব',deliverynote:'ডেলিভারি নোট',waitinglist:'ওয়েটিং লিস্ট',receipt:'মানি রিসিট / ক্যাশ মেমো',numberwords:'সংখ্যা থেকে বাংলা কথায়',officeletter:'অফিস আবেদন / চিঠি',date:'তারিখ যোগ / বিয়োগ',dateview:'ক্যালেন্ডার তারিখ',unit:'একক রূপান্তর',bmi:'BMI ক্যালকুলেটর',emi:'EMI ক্যালকুলেটর',zakat:'যাকাত ক্যালকুলেটর',currency:'মুদ্রা রূপান্তর',word:'শব্দ গণনা',typing:'টাইপিং টেস্ট',tts:'টেক্সট টু স্পিচ',stt:'স্পিচ টু টেক্সট',translate:'AI টেক্সট সহকারী',notes:'নোট ও টু-ডু',stopwatch:'স্টপওয়াচ',timer:'কাউন্টডাউন টাইমার',random:'র‍্যান্ডম পিকার',expense:'আয় ও ব্যয়',invoice:'ইনভয়েস তৈরি',color:'কালার পিকার',json:'JSON ফরম্যাটার',diff:'টেক্সট / কোড তুলনা',seo:'SEO মেটা জেনারেটর',encrypt:'টেক্সট এনক্রিপশন',qr:'QR কোড জেনারেটর',weather:'আবহাওয়া',prayer:'নামাজের সময়',map:'ম্যাপ ও দিকনির্দেশ',device:'ডিভাইস তথ্য',image:'ছবি রিসাইজ',imagepdf:'ছবি থেকে PDF',media:'মিডিয়া প্রিভিউ',screen:'স্ক্রিন রেকর্ডার',speed:'ইন্টারনেট স্পিড',world:'বিশ্ব সময়',days:'তারিখের পার্থক্য',gold:'স্বর্ণের মূল্য',gpa:'GPA / CGPA ক্যালকুলেটর'};
 function applyLanguage(){
  const bn=uiLanguage==='bn';$('#langToggle').textContent=bn?'English':'বাংলা';document.documentElement.lang=bn?'bn':'en';
  const side=$$('.side-link');const sideLabels=bn?['ওয়ার্কস্পেস','টুল ক্যাটাগরি','ব্যক্তিগত','']:['Workspace','Tool categories','Personal',''];
@@ -445,7 +451,7 @@ function renderTools(){
  let list=tools.filter(t=>(activeCategory==='all'||activeCategory==='saved'?activeCategory==='saved'?savedTools().includes(t.id):true:t.cat===activeCategory)&&(`${t.name} ${t.desc} ${t.cat}`.toLowerCase().includes(q)));
  if(activeCategory==='saved')list=list.filter(t=>savedTools().includes(t.id));
  const priorityTools=['converter','age','parentchild','dailyincome'];list.sort((a,b)=>{const ai=priorityTools.indexOf(a.id),bi=priorityTools.indexOf(b.id);return (ai<0?999:ai)-(bi<0?999:bi)});
- $('#toolGrid').innerHTML=list.map(t=>{const nm=uiLanguage==='bn'?(bnToolNames[t.id]||t.name):t.name;const catBn={calculators:'ক্যালকুলেটর',date:'তারিখ ও সময়',text:'টেক্সট ও লেখা',productivity:'প্রোডাক্টিভিটি',media:'ছবি ও মিডিয়া',developer:'ডেভেলপার টুলস',finance:'অর্থ ব্যবস্থাপনা',web:'ইন্টারনেট ও নেটওয়ার্ক',daily:'দৈনন্দিন টুলস'};const desc=uiLanguage==='bn'?({converter:'বাংলা ইউনিকোড ও বিজয় লেখা দুই দিকেই রূপান্তর করুন।',calculator:'দ্রুত সাধারণ হিসাব ও হিসাবের ইতিহাস।',scientific:'ত্রিকোণমিতি, বর্গমূল, ঘাত ও লগারিদম।',age:'বছর, মাস ও দিনসহ সঠিক বয়স বের করুন।',dailyincome:'আজকের সেবার তালিকা, মোট আয় ও PNG রিপোর্ট তৈরি করুন।',date:'যেকোনো তারিখের সঙ্গে দিন, মাস বা বছর যোগ-বিয়োগ করুন।',unit:'দৈর্ঘ্য, ওজন, ক্ষেত্রফল ও তাপমাত্রা রূপান্তর।',bmi:'উচ্চতা ও ওজন থেকে BMI হিসাব করুন।',word:'শব্দ, অক্ষর ও বাক্য গণনা করুন।',notes:'ব্রাউজারে নোট ও করণীয় সংরক্ষণ করুন।',expense:'আয়, খরচ ও বর্তমান ব্যালেন্স হিসাব রাখুন।',json:'JSON ফরম্যাট ও যাচাই করুন।',qr:'লেখা বা লিংক থেকে QR কোড তৈরি করুন।'}[t.id]||'দৈনন্দিন কাজে ব্যবহারযোগ্য সহজ টুল।'):t.desc;return `<button class="tool-card" data-tool="${t.id}"><div class="tool-top"><span class="tool-icon">${t.icon}</span><span class="tool-tag">${uiLanguage==='bn'?(t.id==='converter'?'প্রথম সারির টুল':(t.tag?({'POPULAR':'জনপ্রিয়','API KEY':'API কী','SAVES LOCALLY':'স্থানীয়ভাবে সংরক্ষিত'}[t.tag]||t.tag):(catBn[t.cat]||'টুল'))):t.tag||categoryName(t.cat)}</span></div><h3>${nm}</h3><p>${desc}</p><span class="launch">${uiLanguage==='bn'?'খুলুন':'OPEN TOOL'} ↗</span></button>`}).join('');
+ $('#toolGrid').innerHTML=list.map(t=>{const nm=uiLanguage==='bn'?(bnToolNames[t.id]||t.name):t.name;const catBn={calculators:'ক্যালকুলেটর',date:'তারিখ ও সময়',text:'টেক্সট ও লেখা',productivity:'প্রোডাক্টিভিটি',media:'ছবি ও মিডিয়া',developer:'ডেভেলপার টুলস',finance:'অর্থ ব্যবস্থাপনা',web:'ইন্টারনেট ও নেটওয়ার্ক',daily:'দৈনন্দিন টুলস'};const desc=uiLanguage==='bn'?({converter:'বাংলা ইউনিকোড ও বিজয় লেখা দুই দিকেই রূপান্তর করুন।',calculator:'দ্রুত সাধারণ হিসাব ও হিসাবের ইতিহাস।',scientific:'ত্রিকোণমিতি, বর্গমূল, ঘাত ও লগারিদম।',age:'বছর, মাস ও দিনসহ সঠিক বয়স বের করুন।',dailyincome:'আজকের সেবার তালিকা, মোট আয় ও PNG রিপোর্ট তৈরি করুন।',deliverynote:'গ্রাহকের সেবা, ফোন নম্বর, ডেলিভারি তারিখ ও পেমেন্ট সংরক্ষণ করুন।',waitinglist:'BRC, NID ও অন্যান্য সেবার ডেলিভারি তারিখ পর্যবেক্ষণ করুন।',date:'যেকোনো তারিখের সঙ্গে দিন, মাস বা বছর যোগ-বিয়োগ করুন।',unit:'দৈর্ঘ্য, ওজন, ক্ষেত্রফল ও তাপমাত্রা রূপান্তর।',bmi:'উচ্চতা ও ওজন থেকে BMI হিসাব করুন।',word:'শব্দ, অক্ষর ও বাক্য গণনা করুন।',notes:'ব্রাউজারে নোট ও করণীয় সংরক্ষণ করুন।',expense:'আয়, খরচ ও বর্তমান ব্যালেন্স হিসাব রাখুন।',json:'JSON ফরম্যাট ও যাচাই করুন।',qr:'লেখা বা লিংক থেকে QR কোড তৈরি করুন।'}[t.id]||'দৈনন্দিন কাজে ব্যবহারযোগ্য সহজ টুল।'):t.desc;return `<button class="tool-card" data-tool="${t.id}"><div class="tool-top"><span class="tool-icon">${t.icon}</span><span class="tool-tag">${uiLanguage==='bn'?(t.id==='converter'?'প্রথম সারির টুল':(t.tag?({'POPULAR':'জনপ্রিয়','API KEY':'API কী','SAVES LOCALLY':'স্থানীয়ভাবে সংরক্ষিত'}[t.tag]||t.tag):(catBn[t.cat]||'টুল'))):t.tag||categoryName(t.cat)}</span></div><h3>${nm}</h3><p>${desc}</p><span class="launch">${uiLanguage==='bn'?'খুলুন':'OPEN TOOL'} ↗</span></button>`}).join('');
  $('#empty').style.display=list.length?'none':'block';
  $('#resultsLabel').textContent=`${list.length} TOOLS / ${activeCategory==='all'?'ALL UTILITIES':activeCategory.toUpperCase()}`;
  $('#toolCount').textContent=tools.length;
@@ -682,6 +688,8 @@ function toolMarkup(id){
   <div class="income-footer"><span>হিসাব যাচাই করে PNG রিপোর্ট তৈরি করুন।</span><button class="btn income-export" data-act="income-export-png">হিসাব বের করুন · PNG ডাউনলোড</button></div>
   <div class="converter-help">প্রতিটি সেবার নাম ও আয়ের পরিমাণ লিখুন। মোট আয় স্বয়ংক্রিয়ভাবে আপডেট হবে। আপনার হিসাব ব্রাউজারে সংরক্ষিত থাকবে।</div>
  </div>`;
+ case 'deliverynote':return `<div class="delivery-module"><div class="delivery-intro"><div><div class="daily-income-kicker">AZADDESK · CUSTOMER SERVICE REGISTER</div><h2>Delivery Note</h2><p class="muted">গ্রাহকের সেবা গ্রহণ ও ডেলিভারির তারিখ সংরক্ষণ করুন।</p></div><span class="delivery-icon">📦</span></div><div id="deliveryNoteEditor"></div><div class="delivery-list-head"><strong>Saved Delivery Notes</strong><span id="deliveryNoteCount" class="muted"></span></div><div id="deliveryNoteRecords"></div></div>`;
+ case 'waitinglist':return `<div class="delivery-module"><div class="delivery-intro"><div><div class="daily-income-kicker">AZADDESK · DELIVERY DATE MONITOR</div><h2>Waiting List</h2><p class="muted">প্রতিটি ব্যবহারকারীর নিজস্ব অপেক্ষমান ডেলিভারি তালিকা।</p></div><span class="delivery-icon">🗓</span></div><div class="waiting-stats" id="waitingStats"></div><div class="waiting-filters"><div class="field"><label for="waitingServiceFilter">Service Category</label><select id="waitingServiceFilter"><option value="all">All services</option><option value="NID">NID</option><option value="BRC">BRC</option><option value="OTHER">Other</option></select></div><div class="field"><label for="waitingStatusFilter">Delivery Status</label><select id="waitingStatusFilter"><option value="pending">Waiting / Pending</option><option value="overdue">Overdue</option><option value="today">Due Today</option><option value="upcoming">Upcoming</option><option value="delivered">Delivered</option><option value="all">All records</option></select></div><div class="field"><label for="waitingSearch">Search customer</label><input id="waitingSearch" type="search" placeholder="Name or phone number"></div></div><div id="waitingListRecords"></div></div>`;
  case 'numberwords':return `<p class="muted">রসিদ, ক্যাশ মেমো, চেক বা অফিসের হিসাবের জন্য টাকার অঙ্ক বাংলা কথায় লিখুন।</p>${field('টাকার পরিমাণ (৳)','amountWords','number','যেমন ১২৫০.৫০')}<button class="btn" data-act="numberwords">বাংলা কথায় লিখুন</button>${result()}<button class="btn alt" data-act="copy-numberwords">ফলাফল কপি করুন</button>`;
  case 'receipt':return `<div class="row">${field('প্রতিষ্ঠান / দোকানের নাম','rcBusiness','text','দোকান বা অফিসের নাম')}${field('রসিদ নম্বর','rcNo','text','001','001')}</div><div class="row">${field('তারিখ','rcDate','date','',localISODate())}${field('গ্রাহক / প্রদানকারীর নাম','rcCustomer','text','নাম')}</div>${field('বাবদ / বিবরণ','rcPurpose','text','কী বাবদ টাকা গ্রহণ করা হলো')}<div class="row">${field('টাকার পরিমাণ (৳)','rcAmount','number','0')}${selectField('পরিশোধের মাধ্যম','rcMethod',[['Cash','নগদ'],['bKash','বিকাশ'],['Nagad','নগদ (Nagad)'],['Rocket','রকেট'],['Bank','ব্যাংক']])}</div>${field('গ্রহণকারীর নাম','rcReceived','text','স্বাক্ষরকারীর নাম')}<button class="btn" data-act="receipt-preview">রসিদ তৈরি করুন</button><button class="btn alt" data-act="receipt-print">প্রিন্ট / PDF সংরক্ষণ</button><div id="receiptResult" class="result">রসিদ প্রিভিউ এখানে দেখাবে।</div>`;
  case 'officeletter':return `<p class="muted">সাধারণ অফিস আবেদন বা দরখাস্ত তৈরি করে প্রিন্ট করতে পারবেন। জমা দেওয়ার আগে তথ্য যাচাই করুন।</p>${field('প্রাপক','olTo','text','যেমন: চেয়ারম্যান, ০৩ নং পশ্চিমজুড়ী ইউনিয়ন পরিষদ')}${field('বিষয়','olSubject','text','আবেদনের বিষয়')}<div class="field"><label for="olBody">আবেদনের বিবরণ</label><textarea id="olBody" rows="7" placeholder="জনাব, বিনীত নিবেদন এই যে..."></textarea></div><div class="row">${field('আবেদনকারীর নাম','olName','text','আপনার নাম')}${field('তারিখ','olDate','date','',localISODate())}</div>${field('ঠিকানা / পদবি','olAddress','text','ঠিকানা বা পদবি')}<button class="btn" data-act="letter-preview">প্রিভিউ তৈরি করুন</button><button class="btn alt" data-act="letter-print">প্রিন্ট / PDF সংরক্ষণ</button><div id="letterResult" class="result">আবেদনের প্রিভিউ এখানে দেখাবে।</div>`;
@@ -726,8 +734,87 @@ function toolMarkup(id){
  }
 }
 function gpaRow(){return `<div class="row gpa-row"><div class="field"><label>Credit</label><input class="gpa-credit" type="number" min="0" step=".5" value="3"></div><div class="field"><label>Grade point (0–4)</label><input class="gpa-point" type="number" min="0" max="4" step=".01" value="4"></div></div>`}
+let deliveryEditingId = null;
+function getDeliveryNotes(){const data=store.get('delivery_notes',[]);return Array.isArray(data)?data:[]}
+function setDeliveryNotes(data){store.set('delivery_notes',data);}
+function deliveryServiceLabel(n){return n.service==='OTHER'?(n.otherService||'Other'):(n.service||'Other')}
+function renderDeliveryNoteTool(){
+ deliveryEditingId=null;
+ const notes=getDeliveryNotes();
+ const editor=$('#deliveryNoteEditor');
+ if(!editor)return;
+ editor.innerHTML=`<div class="delivery-form-grid">
+  <div class="field"><label for="dnService">Service Name *</label><select id="dnService"><option value="BRC">BRC / Birth Registration</option><option value="NID">NID / National ID</option><option value="OTHER">Other</option></select></div>
+  <div class="field" id="dnOtherWrap" hidden><label for="dnOther">Other Service Name *</label><input id="dnOther" type="text" maxlength="80" placeholder="Service name"></div>
+  <div class="field"><label for="dnCustomer">Customer Name *</label><input id="dnCustomer" type="text" maxlength="100" placeholder="Customer full name" required></div>
+  <div class="field"><label for="dnPhone">Phone Number *</label><input id="dnPhone" type="tel" inputmode="tel" maxlength="20" placeholder="01XXXXXXXXX" required></div>
+  <div class="field"><label for="dnToday">Today Date</label><input id="dnToday" type="date" value="${localISODate()}" readonly></div>
+  <div class="field"><label for="dnDelivery">Delivery Date *</label><input id="dnDelivery" type="date" min="${localISODate()}" required></div>
+  <div class="field"><label for="dnPayment">Payment Status</label><select id="dnPayment"><option value="yes">Yes · Paid</option><option value="no">No · Unpaid</option></select></div>
+ </div><div class="delivery-form-actions"><button class="btn" data-act="delivery-save" id="dnSaveBtn">＋ Save Delivery Note</button><button class="btn alt" data-act="delivery-reset">Reset</button><span class="muted" id="dnFormMode">New delivery note</span></div>`;
+ $('#dnService').addEventListener('change',()=>{$('#dnOtherWrap').hidden=$('#dnService').value!=='OTHER'});
+ renderDeliveryNoteRecords();
+}
+function resetDeliveryNoteForm(){deliveryEditingId=null;renderDeliveryNoteTool();}
+function renderDeliveryNoteRecords(){
+ const host=$('#deliveryNoteRecords');if(!host)return;
+ const notes=getDeliveryNotes().slice().sort((a,b)=>String(b.createdAt||'').localeCompare(String(a.createdAt||'')));
+ $('#deliveryNoteCount').textContent=`${notes.length} records`;
+ if(!notes.length){host.innerHTML='<div class="delivery-empty">No delivery notes yet. Add the first customer record above.</div>';return}
+ host.innerHTML=`<div class="delivery-table-wrap"><table class="delivery-table"><thead><tr><th>SL</th><th>Service</th><th>Customer</th><th>Phone</th><th>Delivery Date</th><th>Payment</th><th>Status</th><th>Action</th></tr></thead><tbody>${notes.map((n,i)=>`<tr><td>${i+1}</td><td>${esc(deliveryServiceLabel(n))}</td><td>${esc(n.customer||'')}</td><td>${esc(n.phone||'')}</td><td>${esc(n.deliveryDate||'')}</td><td><span class="status-pill ${n.paymentStatus==='yes'?'paid':'unpaid'}">${n.paymentStatus==='yes'?'Paid':'Unpaid'}</span></td><td>${deliveryStatusBadge(n)}</td><td class="delivery-actions"><button class="btn alt small" data-act="delivery-edit" data-id="${esc(n.id)}">Edit</button><button class="btn danger small" data-act="delivery-delete" data-id="${esc(n.id)}">Delete</button></td></tr>`).join('')}</tbody></table></div>`;
+}
+function deliveryStatusBadge(n){if(n.deliveryStatus==='delivered')return '<span class="status-pill paid">Delivered</span>';const today=localISODate();return n.deliveryDate<today?'<span class="status-pill overdue">Overdue</span>':'<span class="status-pill waiting">Waiting</span>'}
+function saveDeliveryNote(){
+ const service=$('#dnService')?.value||'BRC',otherService=$('#dnOther')?.value.trim()||'',customer=$('#dnCustomer')?.value.trim()||'',phone=$('#dnPhone')?.value.trim()||'',todayDate=$('#dnToday')?.value||localISODate(),deliveryDate=$('#dnDelivery')?.value||'',paymentStatus=$('#dnPayment')?.value||'no';
+ if(!customer)throw Error('Customer name is required.');
+ if(!phone||phone.length<6)throw Error('Enter a valid phone number.');
+ if(service==='OTHER'&&!otherService)throw Error('Enter the other service name.');
+ if(!deliveryDate)throw Error('Select a delivery date.');
+ if(deliveryDate<todayDate)throw Error('Delivery date cannot be earlier than today.');
+ const notes=getDeliveryNotes(),now=new Date().toISOString();
+ if(deliveryEditingId){const idx=notes.findIndex(n=>n.id===deliveryEditingId);if(idx<0)throw Error('This delivery note no longer exists.');notes[idx]={...notes[idx],service,otherService,customer,phone,todayDate,deliveryDate,paymentStatus,updatedAt:now};toast('Delivery note updated successfully.');}
+ else{const id=(crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2)+Date.now());notes.push({id,sl:notes.length+1,service,otherService,customer,phone,todayDate,deliveryDate,paymentStatus,deliveryStatus:'pending',createdAt:now,updatedAt:now});toast('Delivery note saved successfully! Added to Waiting List.');}
+ setDeliveryNotes(notes);deliveryEditingId=null;renderDeliveryNoteTool();
+}
+function editDeliveryNote(id){const n=getDeliveryNotes().find(x=>x.id===id);if(!n)throw Error('Delivery note not found.');deliveryEditingId=id;$('#deliveryNoteEditor').innerHTML=`<div class="delivery-form-grid">
+  <div class="field"><label for="dnService">Service Name *</label><select id="dnService"><option value="BRC" ${n.service==='BRC'?'selected':''}>BRC / Birth Registration</option><option value="NID" ${n.service==='NID'?'selected':''}>NID / National ID</option><option value="OTHER" ${n.service==='OTHER'?'selected':''}>Other</option></select></div>
+  <div class="field" id="dnOtherWrap" ${n.service==='OTHER'?'':'hidden'}><label for="dnOther">Other Service Name *</label><input id="dnOther" type="text" maxlength="80" value="${esc(n.otherService||'')}"></div>
+  <div class="field"><label for="dnCustomer">Customer Name *</label><input id="dnCustomer" type="text" maxlength="100" value="${esc(n.customer||'')}"></div>
+  <div class="field"><label for="dnPhone">Phone Number *</label><input id="dnPhone" type="tel" maxlength="20" value="${esc(n.phone||'')}"></div>
+  <div class="field"><label for="dnToday">Today Date</label><input id="dnToday" type="date" value="${esc(n.todayDate||localISODate())}" readonly></div>
+  <div class="field"><label for="dnDelivery">Delivery Date *</label><input id="dnDelivery" type="date" min="${localISODate()}" value="${esc(n.deliveryDate||'')}" required></div>
+  <div class="field"><label for="dnPayment">Payment Status</label><select id="dnPayment"><option value="yes" ${n.paymentStatus==='yes'?'selected':''}>Yes · Paid</option><option value="no" ${n.paymentStatus!=='yes'?'selected':''}>No · Unpaid</option></select></div>
+ </div><div class="delivery-form-actions"><button class="btn" data-act="delivery-save">Save Changes</button><button class="btn alt" data-act="delivery-reset">Cancel Edit</button><span class="muted">Editing delivery note</span></div>`;
+ $('#dnService').addEventListener('change',()=>{$('#dnOtherWrap').hidden=$('#dnService').value!=='OTHER'});
+ $('#deliveryNoteEditor').scrollIntoView({behavior:'smooth',block:'center'});
+}
+function deleteDeliveryNote(id){if(!confirm('Permanently delete this delivery note?'))return;setDeliveryNotes(getDeliveryNotes().filter(n=>n.id!==id));renderDeliveryNoteRecords();toast('Delivery note deleted.');}
+function markDeliveryDone(id){const notes=getDeliveryNotes(),n=notes.find(x=>x.id===id);if(!n)throw Error('Record not found.');n.deliveryStatus='delivered';n.updatedAt=new Date().toISOString();setDeliveryNotes(notes);renderWaitingListTool();toast('Marked as delivered.');}
+function renderWaitingListTool(){
+ const host=$('#waitingListRecords');if(!host)return;
+ const all=getDeliveryNotes(),today=localISODate();
+ const pending=all.filter(n=>n.deliveryStatus!=='delivered');
+ const overdue=pending.filter(n=>n.deliveryDate<today);
+ const dueToday=pending.filter(n=>n.deliveryDate===today);
+ const stats=$('#waitingStats');if(stats)stats.innerHTML=`<div class="waiting-stat"><strong>${all.length}</strong><span>Total notes</span></div><div class="waiting-stat"><strong>${pending.length}</strong><span>Waiting</span></div><div class="waiting-stat overdue-stat"><strong>${overdue.length}</strong><span>Overdue</span></div><div class="waiting-stat"><strong>${dueToday.length}</strong><span>Due today</span></div>`;
+ const service=$('#waitingServiceFilter')?.value||'all',status=$('#waitingStatusFilter')?.value||'pending',q=($('#waitingSearch')?.value||'').trim().toLowerCase();
+ const rows=all.filter(n=>{
+  const cat=n.service||'OTHER';if(service!=='all'&&cat!==service)return false;
+  const isPending=n.deliveryStatus!=='delivered',isOverdue=isPending&&n.deliveryDate<today,isToday=isPending&&n.deliveryDate===today,isUpcoming=isPending&&n.deliveryDate>today;
+  if(status==='pending'&&!isPending)return false;if(status==='overdue'&&!isOverdue)return false;if(status==='today'&&!isToday)return false;if(status==='upcoming'&&!isUpcoming)return false;if(status==='delivered'&&isPending)return false;
+  if(q&&!`${n.customer||''} ${n.phone||''} ${deliveryServiceLabel(n)}`.toLowerCase().includes(q))return false;
+  return true;
+ }).sort((a,b)=>String(a.deliveryDate||'').localeCompare(String(b.deliveryDate||'')));
+ if(!rows.length){host.innerHTML='<div class="delivery-empty">No matching delivery records.</div>';return}
+ host.innerHTML=`<div class="delivery-table-wrap"><table class="delivery-table"><thead><tr><th>SL</th><th>Service</th><th>Customer</th><th>Phone</th><th>Today Date</th><th>Delivery Date</th><th>Payment</th><th>Status</th><th>Action</th></tr></thead><tbody>${rows.map((n,i)=>`<tr class="${n.deliveryStatus==='delivered'?'row-done':(n.deliveryDate<today?'row-overdue':'')}"><td>${i+1}</td><td>${esc(deliveryServiceLabel(n))}</td><td>${esc(n.customer||'')}</td><td>${esc(n.phone||'')}</td><td>${esc(n.todayDate||'')}</td><td><strong>${esc(n.deliveryDate||'')}</strong></td><td><span class="status-pill ${n.paymentStatus==='yes'?'paid':'unpaid'}">${n.paymentStatus==='yes'?'Paid':'Unpaid'}</span></td><td>${deliveryStatusBadge(n)}</td><td class="delivery-actions">${n.deliveryStatus==='delivered'?'<span class="muted">Completed</span>':`<button class="btn alt small" data-act="delivery-mark-done" data-id="${esc(n.id)}">Mark delivered</button>`}</td></tr>`).join('')}</tbody></table></div>`;
+}
+$('#modalBody').addEventListener('change',e=>{if(e.target.id==='waitingServiceFilter'||e.target.id==='waitingStatusFilter')renderWaitingListTool()});
+$('#modalBody').addEventListener('input',e=>{if(e.target.id==='waitingSearch')renderWaitingListTool()});
+
 function initTool(id){
  if(id==='dailyincome')initDailyIncome();
+ if(id==='deliverynote')renderDeliveryNoteTool();
+ if(id==='waitinglist')renderWaitingListTool();
  if(id==='converter'){
   const uni=$('#uniText'),bij=$('#bijoyText');
   const counts=()=>{$('#uniCount').textContent=uni.value.length+' chars';$('#bijCount').textContent=bij.value.length+' chars'};
@@ -801,7 +888,12 @@ $('#modalBody').addEventListener('click',async e=>{
  case 'income-export-png':{saveIncomeSnapshot();exportDailyIncomePNG();saveToolFields('dailyincome');break}
  case 'income-history-toggle':{toggleIncomeHistory();break}
  case 'income-return-today':{returnToTodayIncome();$('#incomeHistoryPanel').hidden=true;break}
- case 'numberwords':{let n=Number($('#amountWords').value);if(!Number.isFinite(n)||n<0||n>9999999999)throw Error('০ থেকে ৯,৯৯৯,৯৯৯,৯৯৯.৯৯ এর মধ্যে সঠিক অঙ্ক দিন।');let whole=Math.floor(n),paisa=Math.round((n-whole)*100);let words=numberToBanglaWords(whole)+(paisa?' টাকা '+numberToBanglaWords(paisa)+' পয়সা':' টাকা মাত্র');showResult(`<strong>${esc(words)}</strong>`);$('#result').dataset.copy=words;break}
+ case 'delivery-save':{saveDeliveryNote();break}
+ case 'delivery-reset':{resetDeliveryNoteForm();break}
+ case 'delivery-edit':{editDeliveryNote(btn.dataset.id);break}
+ case 'delivery-delete':{deleteDeliveryNote(btn.dataset.id);break}
+ case 'delivery-mark-done':{markDeliveryDone(btn.dataset.id);break}
+  case 'numberwords':{let n=Number($('#amountWords').value);if(!Number.isFinite(n)||n<0||n>9999999999)throw Error('০ থেকে ৯,৯৯৯,৯৯৯,৯৯৯.৯৯ এর মধ্যে সঠিক অঙ্ক দিন।');let whole=Math.floor(n),paisa=Math.round((n-whole)*100);let words=numberToBanglaWords(whole)+(paisa?' টাকা '+numberToBanglaWords(paisa)+' পয়সা':' টাকা মাত্র');showResult(`<strong>${esc(words)}</strong>`);$('#result').dataset.copy=words;break}
  case 'copy-numberwords':{let v=$('#result')?.dataset.copy||'';if(!v)throw Error('আগে টাকার অঙ্ক লিখে ফলাফল তৈরি করুন।');await copyText(v);toast('বাংলা কথায় ফলাফল কপি হয়েছে');break}
  case 'receipt-preview':case 'receipt-print':{let html=buildReceipt();$('#receiptResult').innerHTML=html;if(a==='receipt-print')printDocument(html,'মানি রিসিট');break}
  case 'letter-preview':case 'letter-print':{let html=buildOfficeLetter();$('#letterResult').innerHTML=html;if(a==='letter-print')printDocument(html,'অফিস আবেদন');break}
@@ -899,124 +991,159 @@ applyLanguage();initMainConverter();renderTools();$('#year').textContent=new Dat
 <script>
 (()=>{
 'use strict';
-const KEYS={endpoint:'azd_sync_endpoint',workspace:'azd_sync_workspace',token:'azd_sync_token',last:'azd_sync_last',pin:'azd_sync_pin'};
-const $=(sel,root=document)=>root.querySelector(sel);
-const safeGet=k=>{try{return localStorage.getItem(k)||''}catch{return ''}};
-const safeSet=(k,v)=>{try{localStorage.setItem(k,v);return true}catch{return false}};
-const randomHex=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>b.toString(16).padStart(2,'0')).join('');
-const DEFAULT_SYNC_ENDPOINT='https://azaddesk-sync.princewinerboy7.workers.dev';
-const endpoint=()=>safeGet(KEYS.endpoint).trim().replace(/\/+$/,'')||DEFAULT_SYNC_ENDPOINT;
-const getSnapshot=()=>{
+const DEFAULT_ENDPOINT='https://azaddesk-sync.princewinerboy7.workers.dev';
+const K={userId:'azd_user_id',token:'azd_user_token',name:'azd_user_name',pin:'azd_user_pin',admin:'azd_admin_session',endpoint:'azd_sync_endpoint',version:'azd_user_version'};
+const $=(q,root=document)=>root.querySelector(q);
+const get=k=>{try{return localStorage.getItem(k)||''}catch{return ''}};
+const set=(k,v)=>{try{localStorage.setItem(k,v);return true}catch{return false}};
+const del=k=>{try{localStorage.removeItem(k)}catch{}};
+const endpoint=()=>get(K.endpoint).trim().replace(/\/+$/,'')||DEFAULT_ENDPOINT;
+const current=()=>({userId:get(K.userId),token:get(K.token),name:get(K.name),pin:get(K.pin)});
+const escHtml=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let autoTimer=null,pushing=false,pushAgain=false,adminUsers=[],adminSelected=null,adminToken='';
+async function api(action,payload={}){
+ const r=await fetch(endpoint(),{method:'POST',headers:{'Content-Type':'application/json'},cache:'no-store',body:JSON.stringify({action,...payload})});
+ let data;try{data=await r.json()}catch{throw Error('Server returned an invalid response ('+r.status+').')}
+ if(!r.ok||!data.ok)throw Error(data.error||'Request failed ('+r.status+').');return data;
+}
+function getSnapshot(){
  const data={};
  for(let i=0;i<localStorage.length;i++){
-  const k=localStorage.key(i);
-  if(k&&k.startsWith('azd_')&&!k.startsWith('azd_sync_'))data[k]=localStorage.getItem(k);
+  const key=localStorage.key(i);
+  if(key&&key.startsWith('azd_')&&!/^(azd_sync_|azd_user_|azd_admin_|azd_local_backup_)/.test(key))data[key]=localStorage.getItem(key);
  }
- return {schema:1,updatedAt:new Date().toISOString(),data};
-};
-const applySnapshot=snapshot=>{
- if(!snapshot||!snapshot.data||typeof snapshot.data!=='object')throw Error('ক্লাউড ডেটা সঠিক ফরম্যাটে নেই।');
- const incoming=new Set(Object.keys(snapshot.data).filter(k=>k.startsWith('azd_')&&!k.startsWith('azd_sync_')));
- const remove=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('azd_')&&!k.startsWith('azd_sync_')&&!incoming.has(k))remove.push(k)}
- remove.forEach(k=>localStorage.removeItem(k));
- incoming.forEach(k=>localStorage.setItem(k,String(snapshot.data[k])));
- safeSet(KEYS.last,snapshot.updatedAt||new Date().toISOString());
-};
-async function api(action,extra={}){
- const url=endpoint();
- if(!url)throw Error('প্রথমে Cloudflare Worker URL সেট করুন।');
- const res=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,...extra})});
- if(!res.ok)throw Error('Cloud Sync server error: '+res.status);
- const out=await res.json();
- if(!out.ok)throw Error(out.error||'Sync request failed');
- return out;
+ return {schema:2,updatedAt:new Date().toISOString(),data};
 }
-function ensureModal(){
- if($('#azdSyncModal'))return;
- const wrap=document.createElement('div');
- wrap.id='azdSyncModal';wrap.className='azd-sync-backdrop';
- wrap.innerHTML=`<section class="azd-sync-card" role="dialog" aria-modal="true" aria-labelledby="azdSyncTitle">
-  <header class="azd-sync-head"><div><div class="azd-sync-kicker">AZADDESK · PRIVATE CLOUD</div><h2 id="azdSyncTitle">ডিভাইস Sync</h2><p>একই workspace PC ও মোবাইলে ব্যবহার করুন</p></div><button type="button" id="azdSyncClose" class="azd-sync-close" aria-label="বন্ধ করুন">×</button></header>
-  <div class="azd-sync-body">
-   <label class="azd-sync-label" for="azdSyncEndpoint">Cloud Sync Server URL</label>
-   <input id="azdSyncEndpoint" class="azd-sync-input" type="url" placeholder="https://azaddesk-sync.princewinerboy7.workers.dev">
-   <button id="azdSyncSaveEndpoint" class="azd-sync-btn secondary" type="button">Server URL সংরক্ষণ</button>
-   <div class="azd-sync-status" id="azdSyncStatus">সার্ভার URL সেট করে শুরু করুন।</div>
-   <div class="azd-sync-section"><h3>১. PC থেকে PIN তৈরি</h3><p>এই ডিভাইসের বর্তমান AzadDesk তথ্য ক্লাউডে আপলোড করে স্থায়ী ৪-সংখ্যার reusable PIN তৈরি করুন। একই PIN দিয়ে একাধিক ডিভাইস যুক্ত করা যাবে।</p><button id="azdSyncGenerate" class="azd-sync-btn primary" type="button">৪ ডিজিট Sync PIN তৈরি করুন</button><button id="azdSyncShowPin" class="azd-sync-btn secondary" type="button" style="margin-top:8px">Show Your PIN</button><div id="azdSyncPin" class="azd-sync-pin" hidden></div></div>
-   <div class="azd-sync-section"><h3>২. অন্য ডিভাইসে PIN দিয়ে যুক্ত করুন</h3><p>PC-তে দেখানো PIN মোবাইলের AzadDesk-এ লিখুন।</p><div class="azd-sync-connect"><input id="azdSyncPinInput" class="azd-sync-input" inputmode="numeric" maxlength="4" placeholder="৪ ডিজিট PIN"><button id="azdSyncConnect" class="azd-sync-btn primary" type="button">Connect</button></div></div>
-   <div class="azd-sync-section"><h3>৩. ডেটা Sync করুন</h3><p>ডেটা overwrite হওয়ার আগে কোন দিকের তথ্য নিতে চান তা বেছে নিন।</p><div class="azd-sync-actions"><button id="azdSyncDownload" class="azd-sync-btn secondary" type="button">☁ Cloud → এই ডিভাইস</button><button id="azdSyncUpload" class="azd-sync-btn secondary" type="button">এই ডিভাইস → Cloud ☁</button></div></div>
-   <div class="azd-sync-foot">এই reusable PIN দিয়ে একাধিক নতুন ডিভাইস যুক্ত করা যাবে। PIN যার কাছে থাকবে, সে workspace-এ প্রবেশ করতে পারবে—তাই এটি ব্যক্তিগত রাখুন।</div>
-  </div>
- </section>`;
- document.body.appendChild(wrap);
- $('#azdSyncEndpoint').value=endpoint();
- $('#azdSyncClose').onclick=()=>wrap.classList.remove('open');
- wrap.addEventListener('click',e=>{if(e.target===wrap)wrap.classList.remove('open')});
- $('#azdSyncSaveEndpoint').onclick=()=>{const v=$('#azdSyncEndpoint').value.trim();if(!/^https:\/\/.+/.test(v)){status('একটি সঠিক HTTPS Worker URL দিন।',true);return}safeSet(KEYS.endpoint,v);status('Server URL সংরক্ষিত হয়েছে।')};
- $('#azdSyncGenerate').onclick=generatePin;
- $('#azdSyncShowPin').onclick=()=>{
-  const pin=safeGet(KEYS.pin);
-  if(!/^\\d{4}$/.test(pin)){status('এই ডিভাইসে PIN সংরক্ষিত নেই। PC থেকে আগে PIN তৈরি করুন।',true);return}
-  const box=$('#azdSyncPin');
-  const visible=!box.hidden;
-  box.hidden=visible;
-  if(!visible)box.textContent=pin;
-  $('#azdSyncShowPin').textContent=visible?'Show Your PIN':'Hide PIN';
- };
- $('#azdSyncConnect').onclick=connectWithPin;
- $('#azdSyncDownload').onclick=downloadCloud;
- $('#azdSyncUpload').onclick=uploadCloud;
- $('#azdSyncPinInput').addEventListener('input',e=>e.target.value=e.target.value.replace(/\D/g,'').slice(0,4));
+function snapshotHasData(s){return !!s&&s.data&&Object.keys(s.data).length>0}
+function saveLocalBackup(){const s=getSnapshot();if(snapshotHasData(s)){set('azd_local_backup_'+Date.now(),JSON.stringify(s));}}
+function applySnapshot(snapshot){
+ if(!snapshot||!snapshot.data||typeof snapshot.data!=='object')throw Error('Cloud data format is invalid.');
+ for(let i=localStorage.length-1;i>=0;i--){const key=localStorage.key(i);if(key&&key.startsWith('azd_')&&!/^(azd_sync_|azd_user_|azd_admin_|azd_local_backup_)/.test(key))localStorage.removeItem(key)}
+ for(const [key,value] of Object.entries(snapshot.data)){if(key.startsWith('azd_')&&!/^(azd_sync_|azd_user_|azd_admin_|azd_local_backup_)/.test(key)&&typeof value==='string')localStorage.setItem(key,value)}
 }
-function status(message,error=false){const el=$('#azdSyncStatus');if(el){el.textContent=message;el.classList.toggle('error',error)}}
-function showModal(){ensureModal();$('#azdSyncEndpoint').value=endpoint();$('#azdSyncModal').classList.add('open');status(safeGet(KEYS.token)?'এই ডিভাইস একটি workspace-এর সাথে যুক্ত।':'সার্ভার URL সেট করে শুরু করুন।')}
-async function generatePin(){
+function saveSession(data){set(K.userId,data.userId);set(K.token,data.token);set(K.name,data.name||'User');set(K.pin,data.pin||'');if(data.version)set(K.version,String(data.version))}
+function removeSession(){[K.userId,K.token,K.name,K.pin,K.version].forEach(del)}
+function userStatusText(){const u=current();return u.token?`Signed in as ${u.name}`:'Not connected to a user account'}
+function ensureAccountModal(){
+ if($('#azdAccountModal'))return;
+ const el=document.createElement('div');el.id='azdAccountModal';el.className='azd-overlay';
+ el.innerHTML=`<section class="azd-dialog"><header class="azd-dialog-head"><div><div class="azd-kicker">AZADDESK · PRIVATE USER CLOUD</div><h2>Account & Sync</h2><p>Each account has its own private notes and records.</p></div><button class="azd-close" id="azdAccountClose">×</button></header><div class="azd-dialog-body">
+ <div class="azd-server-line"><span>Sync server</span><code>${DEFAULT_ENDPOINT}</code><small>Preconfigured · no setup required</small></div>
+ <div id="azdAccountGuest"><div class="azd-panel"><h3>Register a new user</h3><p>Enter a name to register. AzadDesk will generate a permanent reusable 4-digit PIN.</p><label for="azdRegisterName">Name</label><input id="azdRegisterName" maxlength="60" placeholder="Your full name"><button class="azd-primary" id="azdRegisterBtn">Register & Generate My PIN</button></div>
+ <div class="azd-panel"><h3>Already registered?</h3><p>Enter your own PIN to sign in and load only your own cloud records.</p><label for="azdLoginPin">Your 4-digit User PIN</label><input id="azdLoginPin" inputmode="numeric" maxlength="4" autocomplete="one-time-code" placeholder="0000"><button class="azd-primary" id="azdLoginBtn">Connect with My PIN</button></div></div>
+ <div id="azdAccountMember" hidden><div class="azd-member-card"><span class="azd-member-dot">●</span><div><small>CONNECTED USER</small><strong id="azdMemberName"></strong><span id="azdMemberStatus"></span></div></div><div class="azd-pin-card"><span>Your reusable PIN</span><strong id="azdMemberPin">••••</strong><button class="azd-small" id="azdPinReveal">Show PIN</button></div><div class="azd-account-actions"><button class="azd-primary" id="azdUploadBtn">Upload this device</button><button class="azd-secondary" id="azdDownloadBtn">Download latest cloud data</button><button class="azd-secondary" id="azdLogoutBtn">Sign out from this device</button></div></div>
+ <div class="azd-message" id="azdAccountMessage" aria-live="polite">${userStatusText()}</div>
+ <div class="azd-security-note">A user PIN gives access to that user's account. Keep it private. The PIN is reusable and does not expire; only the account owner or administrator should share it.</div>
+ </div></section>`;
+ document.body.appendChild(el);
+ $('#azdAccountClose').onclick=()=>el.classList.remove('open');el.addEventListener('click',e=>{if(e.target===el)el.classList.remove('open')});
+ $('#azdRegisterBtn').onclick=registerUser;$('#azdLoginBtn').onclick=loginUser;$('#azdUploadBtn').onclick=()=>pushToCloud(false);$('#azdDownloadBtn').onclick=()=>pullFromCloud(false);$('#azdLogoutBtn').onclick=logoutUser;
+ $('#azdPinReveal').onclick=()=>{const b=$('#azdMemberPin'),visible=b.dataset.visible==='1';b.dataset.visible=visible?'0':'1';b.textContent=visible?'••••':current().pin;$('#azdPinReveal').textContent=visible?'Show PIN':'Hide PIN'};
+}
+function accountMessage(message,error=false){const el=$('#azdAccountMessage');if(el){el.textContent=message;el.classList.toggle('error',error)}}
+function renderAccount(){
+ ensureAccountModal();const u=current(),guest=$('#azdAccountGuest'),member=$('#azdAccountMember');
+ guest.hidden=!!u.token;member.hidden=!u.token;
+ if(u.token){$('#azdMemberName').textContent=u.name||'User';$('#azdMemberStatus').textContent='Private workspace connected';$('#azdMemberPin').textContent='••••';$('#azdMemberPin').dataset.visible='0';$('#azdPinReveal').textContent='Show PIN';}
+ accountMessage(userStatusText());
+}
+function showAccount(){renderAccount();$('#azdAccountModal').classList.add('open')}
+async function registerUser(){
+ const name=$('#azdRegisterName').value.trim();if(name.length<2){accountMessage('Please enter your name (at least 2 characters).',true);return}
+ const btn=$('#azdRegisterBtn');btn.disabled=true;btn.textContent='Registering…';
  try{
-  status('PIN তৈরি হচ্ছে এবং PC-এর তথ্য আপলোড হচ্ছে…');
-  let workspace=safeGet(KEYS.workspace),token=safeGet(KEYS.token);
-  if(!workspace||!token){workspace=randomHex(16);token=randomHex(32);safeSet(KEYS.workspace,workspace);safeSet(KEYS.token,token)}
   const snapshot=getSnapshot();
-  await api('workspace_create',{workspace,token,snapshot});
-  const result=await api('pair_create',{workspace,token});
-  safeSet(KEYS.pin,result.pin);$('#azdSyncPin').hidden=false;$('#azdSyncPin').textContent=result.pin;
-  status('সফল! এটি আপনার স্থায়ী reusable PIN। একাধিক ডিভাইসে ব্যবহার করতে পারবেন।');
- }catch(e){status(e.message,true)}
+  const legacy={workspace:get('azd_sync_workspace'),token:get('azd_sync_token')};
+  const result=await api('user_register',{name,snapshot,legacy});
+  saveSession(result);renderAccount();$('#azdAccountModal').classList.add('open');$('#azdMemberPin').textContent=result.pin;$('#azdMemberPin').dataset.visible='1';$('#azdPinReveal').textContent='Hide PIN';
+  if(result.migratedFromLegacy){const migrated=await api('user_pull',{userId:result.userId,token:result.token});set(K.version,String(migrated.version||1));applySnapshot(migrated.snapshot||{schema:2,data:{}});accountMessage(`Registration successful. Previous cloud workspace migrated. Your permanent PIN is ${result.pin}. Reloading…`);setTimeout(()=>location.reload(),500);}
+  else accountMessage(`Registration successful. Your permanent PIN is ${result.pin}. Save it safely.`);
+  document.dispatchEvent(new CustomEvent('azd-user-changed',{detail:{name:result.name}}));
+ }catch(e){accountMessage(e.message,true)}finally{btn.disabled=false;btn.textContent='Register & Generate My PIN'}
 }
-async function connectWithPin(){
+async function loginUser(){
+ const pin=$('#azdLoginPin').value.trim();if(!/^\d{4}$/.test(pin)){accountMessage('Enter your 4-digit user PIN.',true);return}
+ const btn=$('#azdLoginBtn');btn.disabled=true;btn.textContent='Connecting…';
  try{
-  const pin=$('#azdSyncPinInput').value.trim();
-  if(!/^\d{4}$/.test(pin))throw Error('৪ সংখ্যার PIN লিখুন।');
-  status('PIN যাচাই হচ্ছে…');
-  const result=await api('pair_redeem',{pin});
-  safeSet(KEYS.workspace,result.workspace);safeSet(KEYS.token,result.token);
-  status('ডিভাইস যুক্ত হয়েছে। PC-এর তথ্য ডাউনলোড হচ্ছে…');
-  await downloadCloud(true);
-  $('#azdSyncPinInput').value='';
- }catch(e){status(e.message,true)}
+  const old=current();if(old.token){try{await api('user_push',{userId:old.userId,token:old.token,version:Number(get(K.version)||1),snapshot:getSnapshot()})}catch{}}
+  saveLocalBackup();
+  const auth=await api('user_login',{pin});saveSession(auth);
+  const cloud=await api('user_pull',{userId:auth.userId,token:auth.token});set(K.version,String(cloud.version||1));
+  applySnapshot(cloud.snapshot||{schema:2,data:{}});
+  accountMessage(`Welcome, ${auth.name}. Loading your private workspace…`);
+  document.dispatchEvent(new CustomEvent('azd-user-changed',{detail:{name:auth.name}}));
+  setTimeout(()=>location.reload(),400);
+ }catch(e){accountMessage(e.message,true)}finally{btn.disabled=false;btn.textContent='Connect with My PIN'}
 }
-async function downloadCloud(silent=false){
+async function pushToCloud(silent=false){
+ const u=current();if(!u.token){if(!silent)accountMessage('Register or sign in first.',true);return}
+ if(pushing){pushAgain=true;return true}
+ pushing=true;let result=null;
  try{
-  if(!safeGet(KEYS.token)||!safeGet(KEYS.workspace))throw Error('আগে PC-এর PIN দিয়ে Connect করুন।');
-  if(!silent&&!confirm('ক্লাউডের তথ্য এই ডিভাইসের AzadDesk তথ্যের জায়গায় বসবে। আগে প্রয়োজনীয় ব্যাকআপ আছে কি?'))return;
-  status('ক্লাউড থেকে তথ্য আনা হচ্ছে…');
-  const result=await api('workspace_pull',{workspace:safeGet(KEYS.workspace),token:safeGet(KEYS.token)});
-  if(!result.snapshot)throw Error('ক্লাউডে কোনো ব্যাকআপ পাওয়া যায়নি।');
-  applySnapshot(result.snapshot);status('Sync সম্পন্ন! পেজ রিলোড হচ্ছে…');setTimeout(()=>location.reload(),650);
- }catch(e){status(e.message,true)}
+  do{pushAgain=false;result=await api('user_push',{userId:u.userId,token:u.token,version:Number(get(K.version)||1),snapshot:getSnapshot()});set(K.version,String(result.version||Number(get(K.version)||1)+1))}while(pushAgain);
+  if(!silent)accountMessage('Upload complete · '+new Date(result.updatedAt).toLocaleString());return true
+ }catch(e){if(!silent)accountMessage(e.message,true);else console.warn('AzadDesk auto-sync:',e.message);return false}
+ finally{pushing=false}
 }
-async function uploadCloud(){
- try{
-  if(!safeGet(KEYS.token)||!safeGet(KEYS.workspace))throw Error('আগে PIN দিয়ে workspace Connect করুন।');
-  if(!confirm('এই ডিভাইসের সব AzadDesk তথ্য ক্লাউডে আপলোড হবে এবং আগের ক্লাউড কপি প্রতিস্থাপিত হবে। চালিয়ে যাবেন?'))return;
-  status('এই ডিভাইসের তথ্য ক্লাউডে আপলোড হচ্ছে…');
-  const snapshot=getSnapshot();
-  await api('workspace_push',{workspace:safeGet(KEYS.workspace),token:safeGet(KEYS.token),snapshot});
-  status('আপলোড সম্পন্ন! ক্লাউডে সর্বশেষ তথ্য সংরক্ষিত হয়েছে।');
- }catch(e){status(e.message,true)}
+async function pullFromCloud(silent=false){
+ const u=current();if(!u.token){if(!silent)accountMessage('Register or sign in first.',true);return}
+ if(!silent&&!confirm('Cloud data will replace the current app data on this device. Continue?'))return;
+ try{if(!silent)accountMessage('Downloading your cloud data…');saveLocalBackup();const result=await api('user_pull',{userId:u.userId,token:u.token});set(K.version,String(result.version||1));applySnapshot(result.snapshot||{schema:2,data:{}});accountMessage('Cloud data downloaded. Reloading…');setTimeout(()=>location.reload(),350)}catch(e){if(!silent)accountMessage(e.message,true)}
 }
+async function logoutUser(){
+ const u=current();if(!confirm('Sign out from this device? Your current data will be uploaded first.'))return;
+ try{if(u.token)await api('user_push',{userId:u.userId,token:u.token,version:Number(get(K.version)||1),snapshot:getSnapshot()});if(u.token)await api('user_logout',{userId:u.userId,token:u.token})}catch(e){if(!confirm('Could not complete cloud backup: '+e.message+'\nSign out anyway?'))return}
+ for(let i=localStorage.length-1;i>=0;i--){const key=localStorage.key(i);if(key&&key.startsWith('azd_')&&!/^(azd_local_backup_)/.test(key))localStorage.removeItem(key)}
+ removeSession();location.reload();
+}
+function queueAutoSync(){if(!current().token)return;clearTimeout(autoTimer);autoTimer=setTimeout(()=>pushToCloud(true),1800)}
+window.azdQueueSync=queueAutoSync;
+document.addEventListener('input',e=>{if(e.target.closest('#azdAccountModal,#azdAdminModal'))return;queueAutoSync()});
+document.addEventListener('change',e=>{if(e.target.closest('#azdAccountModal,#azdAdminModal'))return;queueAutoSync()});
+
+// ---------- Admin control panel ----------
+function ensureAdminModal(){
+ if($('#azdAdminModal'))return;
+ const el=document.createElement('div');el.id='azdAdminModal';el.className='azd-overlay';
+ el.innerHTML=`<section class="azd-dialog azd-admin-dialog"><header class="azd-dialog-head"><div><div class="azd-kicker">AZADDESK · OWNER CONTROL CENTER</div><h2>Admin Panel</h2><p>All registered users · all private records · account controls</p></div><button class="azd-close" id="azdAdminClose">×</button></header><div class="azd-dialog-body">
+ <div id="azdAdminLogin"><div class="azd-panel"><h3>Administrator authentication</h3><p>Enter the owner master PIN to access the control panel.</p><label for="azdAdminPin">Master Admin PIN</label><input id="azdAdminPin" type="password" inputmode="numeric" maxlength="4" autocomplete="current-password" placeholder="••••"><button class="azd-primary" id="azdAdminLoginBtn">Unlock Admin Panel</button></div></div>
+ <div id="azdAdminDashboard" hidden><div class="azd-admin-toolbar"><div><strong>Registered Users</strong><small id="azdAdminLastRefresh">Not refreshed</small></div><div><button class="azd-secondary" id="azdAdminRefresh">Refresh</button><button class="azd-secondary" id="azdAdminExport">Export All JSON</button><button class="azd-secondary" id="azdAdminLogout">Lock Panel</button></div></div><div class="azd-admin-stats" id="azdAdminStats"></div><div class="field"><label for="azdAdminSearch">Search users</label><input id="azdAdminSearch" type="search" placeholder="Name or PIN"></div><div id="azdAdminUsers"></div><div id="azdAdminDetail"></div></div>
+ <div class="azd-message" id="azdAdminMessage" aria-live="polite"></div><div class="azd-security-note">Admin access is checked by the Cloudflare Worker. The master PIN is configured as a Worker secret, not stored in the website source.</div>
+ </div></section>`;
+ document.body.appendChild(el);$('#azdAdminClose').onclick=()=>el.classList.remove('open');el.addEventListener('click',e=>{if(e.target===el)el.classList.remove('open')});
+ $('#azdAdminLoginBtn').onclick=adminLogin;$('#azdAdminRefresh').onclick=loadAdminUsers;$('#azdAdminExport').onclick=exportAllUsers;$('#azdAdminLogout').onclick=()=>{del(K.admin);adminToken='';$('#azdAdminLogin').hidden=false;$('#azdAdminDashboard').hidden=true;adminMessage('Admin panel locked.')};$('#azdAdminSearch').addEventListener('input',renderAdminUsers);
+ $('#azdAdminUsers').addEventListener('click',e=>{const b=e.target.closest('[data-admin-view]');if(b)viewAdminUser(b.dataset.adminView)});
+ $('#azdAdminDetail').addEventListener('click',async e=>{const b=e.target.closest('[data-admin-act]');if(!b)return;const action=b.dataset.adminAct,id=b.dataset.userId;if(!id)return;
+  try{
+   if(action==='toggle'){const user=adminUsers.find(x=>x.id===id);await adminApi('admin_update_user',{userId:id,disabled:!user.disabled});await loadAdminUsers();await viewAdminUser(id);adminMessage('Account status updated.')}
+   if(action==='rename'){const name=$('#azdAdminRenameName')?.value.trim()||'';if(name.length<2)throw Error('Enter a name with at least 2 characters.');await adminApi('admin_update_user',{userId:id,name});await loadAdminUsers();await viewAdminUser(id);adminMessage('User name updated.')}
+   if(action==='reset'){if(!confirm('Generate a new PIN? All existing devices for this user will be signed out.'))return;const out=await adminApi('admin_reset_pin',{userId:id});await loadAdminUsers();await viewAdminUser(id);adminMessage('New PIN generated: '+out.pin)}
+   if(action==='delete'){if(!confirm('Permanently delete this user and all of their cloud data? This cannot be undone.'))return;await adminApi('admin_delete_user',{userId:id});adminSelected=null;$('#azdAdminDetail').innerHTML='';await loadAdminUsers();adminMessage('User and their data deleted.')}
+   if(action==='download'){const u=await adminApi('admin_get_user',{userId:id});downloadJson(u.user.snapshot,`azaddesk-user-${id}.json`)}
+  }catch(err){adminMessage(err.message,true)}
+ });
+}
+function adminMessage(message,error=false){const el=$('#azdAdminMessage');if(el){el.textContent=message;el.classList.toggle('error',error)}}
+async function adminApi(action,payload={}){return api(action,{...payload,adminToken})}
+async function adminLogin(){const pin=$('#azdAdminPin').value.trim(),btn=$('#azdAdminLoginBtn');if(!/^\d{4}$/.test(pin)){adminMessage('Enter the 4-digit Admin PIN.',true);return}btn.disabled=true;try{const out=await api('admin_login',{pin});adminToken=out.token;set(K.admin,adminToken);$('#azdAdminLogin').hidden=true;$('#azdAdminDashboard').hidden=false;$('#azdAdminPin').value='';await loadAdminUsers();adminMessage('Admin access granted.')}catch(e){adminMessage(e.message,true)}finally{btn.disabled=false}}
+async function loadAdminUsers(){try{const out=await adminApi('admin_list_users');adminUsers=out.users||[];$('#azdAdminLastRefresh').textContent='Updated '+new Date().toLocaleTimeString();renderAdminStats();renderAdminUsers()}catch(e){adminMessage(e.message,true);if(/session expired/i.test(e.message)){adminToken='';del(K.admin);$('#azdAdminLogin').hidden=false;$('#azdAdminDashboard').hidden=true}}}
+function renderAdminStats(){const users=adminUsers.length,active=adminUsers.filter(u=>!u.disabled).length,notes=adminUsers.reduce((n,u)=>n+(u.deliveryCount||0),0),waiting=adminUsers.reduce((n,u)=>n+(u.pendingCount||0),0);$('#azdAdminStats').innerHTML=`<div><strong>${users}</strong><span>Total users</span></div><div><strong>${active}</strong><span>Active accounts</span></div><div><strong>${notes}</strong><span>Delivery notes</span></div><div><strong>${waiting}</strong><span>Waiting / pending</span></div>`}
+function renderAdminUsers(){const host=$('#azdAdminUsers');if(!host)return;const q=($('#azdAdminSearch')?.value||'').trim().toLowerCase();const list=adminUsers.filter(u=>(u.name+' '+u.pin).toLowerCase().includes(q));if(!list.length){host.innerHTML='<div class="delivery-empty">No registered users found.</div>';return}host.innerHTML=`<div class="delivery-table-wrap"><table class="delivery-table admin-user-table"><thead><tr><th>User</th><th>PIN</th><th>Notes</th><th>Devices</th><th>Account</th><th></th></tr></thead><tbody>${list.map(u=>`<tr><td><strong>${escHtml(u.name)}</strong><small>${escHtml((u.id||'').slice(0,8))}</small></td><td><code>${escHtml(u.pin)}</code></td><td>${u.deliveryCount||0} <small>(${u.pendingCount||0} waiting)</small></td><td>${u.deviceCount||0}</td><td><span class="status-pill ${u.disabled?'overdue':'paid'}">${u.disabled?'Disabled':'Active'}</span></td><td><button class="azd-small" data-admin-view="${escHtml(u.id)}">View data</button></td></tr>`).join('')}</tbody></table></div>`}
+function parseDeliveryNotes(snapshot){try{const raw=snapshot?.data?.azd_delivery_notes||'[]';const n=JSON.parse(raw);return Array.isArray(n)?n:[]}catch{return []}}
+async function viewAdminUser(id){try{const out=await adminApi('admin_get_user',{userId:id}),u=out.user;adminSelected=u;const notes=parseDeliveryNotes(u.snapshot);const keys=Object.keys(u.snapshot?.data||{});$('#azdAdminDetail').innerHTML=`<section class="azd-admin-user-detail"><div class="azd-admin-toolbar"><div><strong>${escHtml(u.name)}</strong><small>Registered ${escHtml(u.createdAt||'')} · Last updated ${escHtml(u.updatedAt||'')}</small></div><div><button class="azd-small" data-admin-act="download" data-user-id="${escHtml(id)}">Download full data</button></div></div><div class="azd-admin-user-meta"><span>PIN <strong>${escHtml(u.pin)}</strong></span><span>Devices <strong>${u.deviceCount||0}</strong></span><span>App data fields <strong>${keys.length}</strong></span><span>Delivery notes <strong>${notes.length}</strong></span></div><div class="azd-admin-rename"><label for="azdAdminRenameName">User display name</label><input id="azdAdminRenameName" maxlength="60" value="${escHtml(u.name)}"><button class="azd-small" data-admin-act="rename" data-user-id="${escHtml(id)}">Save Name</button></div><div class="azd-admin-controls"><button class="azd-secondary" data-admin-act="toggle" data-user-id="${escHtml(id)}">${u.disabled?'Enable account':'Disable account'}</button><button class="azd-secondary" data-admin-act="reset" data-user-id="${escHtml(id)}">Reset user PIN</button><button class="azd-danger" data-admin-act="delete" data-user-id="${escHtml(id)}">Delete user + data</button></div><h3>User Delivery Notes</h3>${notes.length?`<div class="delivery-table-wrap"><table class="delivery-table"><thead><tr><th>Service</th><th>Customer</th><th>Phone</th><th>Delivery Date</th><th>Payment</th><th>Status</th></tr></thead><tbody>${notes.map(n=>`<tr><td>${escHtml(n.service==='OTHER'?(n.otherService||'Other'):n.service)}</td><td>${escHtml(n.customer)}</td><td>${escHtml(n.phone)}</td><td>${escHtml(n.deliveryDate)}</td><td>${n.paymentStatus==='yes'?'Paid':'Unpaid'}</td><td>${n.deliveryStatus==='delivered'?'Delivered':(n.deliveryDate<(new Date()).toISOString().slice(0,10)?'Overdue':'Waiting')}</td></tr>`).join('')}</tbody></table></div>`:'<div class="delivery-empty">This user has no delivery notes yet.</div>'}<details class="azd-data-inspector"><summary>Inspect all stored AzadDesk data (${keys.length} keys)</summary><pre>${escHtml(JSON.stringify(u.snapshot?.data||{},null,2))}</pre></details></section>`;}
+ catch(e){adminMessage(e.message,true)}}
+function downloadJson(value,filename){const blob=new Blob([JSON.stringify(value,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)}
+async function exportAllUsers(){try{const out=await adminApi('admin_export_all');downloadJson(out,`azaddesk-admin-export-${new Date().toISOString().slice(0,10)}.json`);adminMessage('Full user data export downloaded.')}catch(e){adminMessage(e.message,true)}}
+async function showAdmin(){ensureAdminModal();$('#azdAdminModal').classList.add('open');if(adminToken||get(K.admin)){adminToken=adminToken||get(K.admin);$('#azdAdminLogin').hidden=true;$('#azdAdminDashboard').hidden=false;await loadAdminUsers()}else{$('#azdAdminLogin').hidden=false;$('#azdAdminDashboard').hidden=true;adminMessage('Enter master Admin PIN to continue.')}}
+
+function injectStyles(){if($('#azdAccountStyles'))return;const s=document.createElement('style');s.id='azdAccountStyles';s.textContent=`
+.azd-overlay{position:fixed;inset:0;z-index:12000;background:rgba(5,8,18,.78);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:14px}.azd-overlay.open{display:flex}.azd-dialog{width:min(720px,100%);max-height:92vh;overflow:auto;background:var(--panel,#fff);color:var(--text,#222);border:1px solid var(--line,#ddd);border-radius:18px;box-shadow:0 28px 100px #0008}.azd-admin-dialog{width:min(1100px,100%)}.azd-dialog-head{display:flex;justify-content:space-between;gap:12px;padding:20px;border-bottom:1px solid var(--line);background:linear-gradient(115deg,rgba(255,77,184,.10),rgba(75,232,242,.09))}.azd-dialog-head h2{font:700 28px var(--display);margin:4px 0}.azd-dialog-head p{margin:0;color:var(--muted);font-size:12px}.azd-kicker{font:10px var(--mono);letter-spacing:1.7px;color:#19a9a1}.azd-close{width:36px;height:36px;border:0;border-radius:10px;background:var(--panel2);color:var(--text);font-size:25px;cursor:pointer}.azd-dialog-body{padding:18px;display:flex;flex-direction:column;gap:13px}.azd-server-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px}.azd-server-line code{padding:5px 8px;border-radius:7px;background:var(--panel2);font-size:11px}.azd-server-line small{color:var(--muted)}.azd-panel{border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px;background:var(--panel2)}.azd-panel h3{margin:0 0 6px}.azd-panel p{font-size:12px;color:var(--muted);margin:0 0 12px;line-height:1.5}.azd-panel label{display:block;font-size:12px;font-weight:700;margin:8px 0}.azd-panel input,.azd-dialog input{width:100%;min-height:42px;border:1px solid var(--line);border-radius:9px;padding:9px 11px;background:var(--bg,#fff);color:var(--text);font:inherit}.azd-primary,.azd-secondary,.azd-danger,.azd-small{border:1px solid var(--line);border-radius:9px;padding:10px 13px;font-weight:700;cursor:pointer;margin-top:10px}.azd-primary{background:linear-gradient(110deg,#d943a0,#239eaa);color:white;border:0}.azd-secondary,.azd-small{background:var(--panel2);color:var(--text)}.azd-danger{background:#d7485517;color:#d84b5a}.azd-member-card{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--line);border-radius:12px}.azd-member-dot{color:#23b77c;font-size:23px}.azd-member-card small,.azd-member-card strong,.azd-member-card span{display:block}.azd-member-card small{font-size:9px;color:var(--muted);letter-spacing:1px}.azd-member-card strong{font-size:19px}.azd-member-card span:last-child{font-size:11px;color:var(--muted)}.azd-pin-card{display:flex;align-items:center;gap:12px;padding:14px;border:1px dashed var(--line);border-radius:12px}.azd-pin-card span{font-size:12px;color:var(--muted)}.azd-pin-card strong{font:700 24px var(--mono);letter-spacing:4px}.azd-account-actions{display:flex;gap:8px;flex-wrap:wrap}.azd-message{padding:10px 12px;border-radius:9px;background:var(--panel2);font-size:12px;color:var(--text)}.azd-message.error{color:#d84b5a}.azd-security-note{font-size:11px;color:var(--muted);line-height:1.5}.azd-admin-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.azd-admin-toolbar small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.azd-admin-toolbar button{margin:0 0 0 5px}.azd-admin-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.azd-admin-stats>div{padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--panel2)}.azd-admin-stats strong{display:block;font:700 23px var(--display)}.azd-admin-stats span{font-size:10px;color:var(--muted)}.azd-admin-user-detail{margin-top:16px;padding:15px;border:1px solid var(--line);border-radius:12px}.azd-admin-rename{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end;margin:12px 0}.azd-admin-rename label{grid-column:1/-1;font-size:11px;font-weight:700;color:var(--muted)}.azd-admin-rename input{min-width:0;min-height:38px;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--panel2);color:var(--text)}.azd-admin-rename button{margin:0}.azd-admin-user-meta{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.azd-admin-user-meta span{padding:8px 10px;border-radius:8px;background:var(--panel2);font-size:11px}.azd-admin-controls{display:flex;gap:7px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:10px}.azd-admin-controls button{margin:0}.azd-data-inspector{margin-top:14px}.azd-data-inspector pre{max-height:380px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--panel2);padding:12px;border-radius:9px;font-size:10px}.admin-user-table small{display:block;color:var(--muted);font-size:9px}
+@media(max-width:650px){.azd-overlay{padding:6px}.azd-dialog{max-height:96vh}.azd-dialog-body{padding:12px}.azd-admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.azd-admin-toolbar button{margin:4px 3px 0 0}.azd-pin-card{flex-wrap:wrap}}
+`;document.head.appendChild(s)}
+
 document.addEventListener('DOMContentLoaded',()=>{
- ensureModal();
- const btn=$('#azdSyncOpen');if(btn)btn.addEventListener('click',showModal);
+ injectStyles();ensureAccountModal();ensureAdminModal();
+ $('#azdSyncOpen')?.addEventListener('click',showAccount);$('#azdAdminOpen')?.addEventListener('click',showAdmin);
 });
 })();
 </script>
