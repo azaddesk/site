@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090916">
+<meta name="description" content="AzadDesk — an all-in-one digital workspace with practical tools, calculators and utilities.">
+<title>AzadDesk — All-in-One Utility Workspace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Mono:wght@400;500;600&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#090916;--bg2:#0e1020;--panel:#131529;--panel2:#1a1c33;--text:#f7f4fb;--muted:#a6a4bb;--dim:#77768f;--pink:#ff4db8;--cyan:#4be8f2;--purple:#9b78ff;--green:#58e6ae;--yellow:#ffd17b;--red:#ff6e85;--line:rgba(255,255,255,.11);--mono:'DM Mono',monospace;--display:'Barlow Condensed',sans-serif;--body:'DM Sans',sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);overflow-x:hidden}button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}::selection{background:var(--pink);color:#160917}:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.ambient{position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 82% 0%,#5e267044,transparent 33%),radial-gradient(ellipse at 5% 60%,#143d5630,transparent 30%),linear-gradient(145deg,#080815,#0c0d1d 60%,#090916)}
+.ambient:after{content:"";position:absolute;inset:0;opacity:.18;background-image:linear-gradient(#8b8aff12 1px,transparent 1px),linear-gradient(90deg,#8b8aff12 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(180deg,#000,transparent 80%)}
+.topline{height:3px;background:linear-gradient(90deg,var(--pink),var(--purple),var(--cyan))}
+.app{max-width:1600px;margin:auto;min-height:100vh}
+.topbar{height:76px;position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:18px;padding:0 26px;background:#090916eF;backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;min-width:218px}
+.logo{height:42px;width:42px;display:grid;place-items:center;border:1px solid #ff4db888;background:linear-gradient(135deg,#ff4db82a,#4be8f21b);font:900 25px var(--display);color:var(--pink);box-shadow:0 0 22px #ff4db822}
+.brand-name{font:900 25px/.86 var(--display);letter-spacing:1px}
+.brand-name span{color:var(--pink)}
+.brand-sub{display:block;margin-top:5px;color:var(--cyan);font:8px var(--mono);letter-spacing:2px;text-transform:uppercase}
+.search-wrap{position:relative;flex:1;max-width:650px}
+.search-wrap input{width:100%;height:42px;padding:0 45px 0 42px;border:1px solid var(--line);background:#111326;color:var(--text);border-radius:8px;outline:none;font-size:12px}
+.search-wrap input:focus{border-color:#4be8f288;box-shadow:0 0 0 3px #4be8f211}
+.search-icon{position:absolute;left:14px;top:12px;color:var(--cyan)}
+.shortcut{position:absolute;right:10px;top:11px;padding:3px 6px;border:1px solid var(--line);border-radius:4px;color:#8c8aa5;font:9px var(--mono)}
+.top-actions{margin-left:auto;display:flex;gap:8px;align-items:center}
+.icon-btn{height:39px;min-width:39px;padding:0 11px;border:1px solid var(--line);background:#131529;color:#d9d6e7;border-radius:8px}
+.icon-btn:hover{border-color:var(--cyan);color:var(--cyan)}
+.status{font:9px var(--mono);letter-spacing:1px;color:var(--green);display:flex;align-items:center;gap:7px;margin-left:6px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 9px var(--green)}
+.layout{display:grid;grid-template-columns:244px minmax(0,1fr);min-height:calc(100vh - 79px)}
+.sidebar{position:sticky;top:76px;height:calc(100vh - 76px);overflow:auto;border-right:1px solid var(--line);padding:22px 14px;background:#0b0c19d9}
+.side-label{padding:10px 12px 7px;color:#73738e;font:9px var(--mono);letter-spacing:1.7px;text-transform:uppercase}
+.side-link{width:100%;display:flex;align-items:center;gap:11px;padding:11px 12px;margin:2px 0;border:1px solid transparent;border-radius:7px;color:#aaa8bd;background:transparent;text-align:left;font-size:12px;transition:.2s}
+.side-link .ico{width:20px;text-align:center;color:var(--cyan);font-size:15px}
+.side-link:hover{background:#17182c;color:white}
+.side-link.active{background:linear-gradient(90deg,#ff4db81b,#4be8f20b);border-color:#ff4db84a;color:white;box-shadow:inset 2px 0 var(--pink)}
+.side-link.active .ico{color:var(--pink)}
+.side-foot{margin:22px 7px 5px;padding:14px;border:1px solid var(--line);border-radius:9px;background:#141629}
+.side-foot strong{font:700 20px var(--display);color:var(--pink)}
+.side-foot p{margin:5px 0 0;color:#8d8ba4;font-size:10px;line-height:1.6}
+.main{min-width:0;padding:28px clamp(18px,3vw,42px) 80px}
+.mobile-category{display:none}
+.hero{position:relative;overflow:hidden;padding:32px clamp(22px,3vw,40px);border:1px solid #ff4db84e;border-radius:14px;background:radial-gradient(ellipse at 78% 10%,#a13a8d48,transparent 33%),linear-gradient(115deg,#17172f,#14172c 58%,#102b3c);box-shadow:0 20px 70px #0004}
+.hero:after{content:"";position:absolute;right:-55px;top:-120px;width:360px;height:360px;border:1px solid #4be8f233;border-radius:50%;box-shadow:0 0 0 35px #4be8f20a,0 0 0 70px #ff4db80a;pointer-events:none}
+.hero-kicker{display:flex;align-items:center;gap:9px;color:var(--cyan);font:9px var(--mono);letter-spacing:2px;text-transform:uppercase}
+.hero h1{margin:14px 0 8px;font:900 clamp(42px,5.7vw,74px)/.92 var(--display);letter-spacing:.4px}
+.hero h1 span{color:var(--pink);text-shadow:0 0 30px #ff4db844}
+.hero p{max-width:610px;margin:14px 0 0;color:#bbb9cf;font-size:12px;line-height:1.8}
+.hero-bottom{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px;position:relative;z-index:1}
+.pill{padding:8px 11px;border:1px solid #ffffff1c;border-radius:5px;background:#09091645;color:#d3d0e0;font:9px var(--mono);letter-spacing:.6px}
+.pill b{color:var(--cyan);font-weight:500}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin:18px 0 27px}
+.metric{padding:14px 16px;border:1px solid var(--line);border-radius:9px;background:#111326ad}
+.metric strong{display:block;color:var(--cyan);font:800 30px var(--display)}
+.metric span{color:#8f8da6;font:9px var(--mono);letter-spacing:1px;text-transform:uppercase}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:28px 0 15px}
+.section-title{font:800 29px var(--display);letter-spacing:.7px;text-transform:uppercase}
+.section-title span{color:var(--pink)}
+.section-note{color:#838198;font:9px var(--mono);letter-spacing:1px}
+.category-row{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 17px}
+.chip{padding:8px 12px;border:1px solid var(--line);border-radius:5px;background:#111326;color:#a6a4ba;font:9px var(--mono);letter-spacing:.8px;text-transform:uppercase}
+.chip:hover,.chip.active{background:#ff4db81a;border-color:#ff4db877;color:#ff9bd4}
+.tool-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tool-card{position:relative;min-width:0;min-height:137px;padding:16px;border:1px solid var(--line);border-radius:10px;background:linear-gradient(145deg,#17192e,#111324);text-align:left;color:var(--text);transition:transform .22s,border-color .22s,box-shadow .22s;overflow:hidden}
+.tool-card:hover{transform:translateY(-4px);border-color:#4be8f277;box-shadow:0 13px 30px #0004,0 0 20px #4be8f20b}
+.tool-card:after{content:"";position:absolute;right:-23px;bottom:-40px;width:115px;height:115px;border:1px solid #ff4db81a;border-radius:50%;transition:.3s}
+.tool-card:hover:after{transform:scale(1.3);border-color:#ff4db84a}
+.tool-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tool-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:8px;background:#4be8f212;color:var(--cyan);font-size:17px}
+.tool-tag{color:#77768f;font:8px var(--mono);letter-spacing:1px;text-transform:uppercase}
+.tool-card h3{margin:14px 0 5px;font:700 22px var(--display);letter-spacing:.2px}
+.tool-card p{margin:0;max-width:95%;color:#8e8ca4;font-size:10px;line-height:1.6}
+.launch{position:absolute;right:14px;bottom:13px;color:var(--pink);font:9px var(--mono);opacity:0;transform:translateX(-5px);transition:.2s}
+.tool-card:hover .launch{opacity:1;transform:none}
+.empty{display:none;padding:30px;border:1px dashed var(--line);border-radius:10px;text-align:center;color:var(--muted);font-size:12px}
+.footer{margin-top:45px;padding:18px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:#74738c;font:9px var(--mono);letter-spacing:.7px}
+.footer b{color:var(--pink)}
+.modal-backdrop{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:18px;background:#03030bd9;backdrop-filter:blur(8px)}
+.modal-backdrop.open{display:flex}
+.modal{width:min(760px,100%);max-height:min(88vh,900px);overflow:auto;border:1px solid #ff4db866;border-radius:14px;background:#101224;box-shadow:0 25px 90px #000b,0 0 32px #ff4db814;animation:modalIn .22s ease-out}
+@keyframes modalIn{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}
+.modal-head{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:15px;padding:17px 20px;border-bottom:1px solid var(--line);background:#111326f5;backdrop-filter:blur(12px)}
+.modal-title-wrap{display:flex;align-items:center;gap:12px}.modal-icon{display:grid;place-items:center;width:39px;height:39px;background:#ff4db81a;border:1px solid #ff4db844;border-radius:8px;color:var(--pink);font-size:18px}
+.modal-title{font:800 25px var(--display);letter-spacing:.6px}.modal-sub{font:8px var(--mono);color:var(--cyan);letter-spacing:1.5px;text-transform:uppercase;margin-top:2px}
+.close{height:35px;width:35px;border:1px solid var(--line);border-radius:7px;background:#1a1c30;color:#ddd;cursor:pointer;font-size:17px}
+.modal-body{padding:20px}
+.field{display:flex;flex-direction:column;gap:7px;margin-bottom:14px;min-width:0}
+.field label,.label{color:#b8b6ca;font:9px var(--mono);letter-spacing:1px;text-transform:uppercase}
+input,select,textarea{min-width:0;width:100%;padding:11px 12px;border:1px solid #30334e;border-radius:7px;background:#0b0d1a;color:#f3f0fa;font-size:12px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#4be8f2aa;box-shadow:0 0 0 3px #4be8f20e}
+textarea{min-height:110px;resize:vertical;line-height:1.6}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.action-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.btn{border:1px solid var(--pink);border-radius:6px;background:var(--pink);color:#170b19;padding:11px 15px;font:700 10px var(--mono);letter-spacing:.7px;text-transform:uppercase;cursor:pointer;transition:.2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px #ff4db833}
+.btn.alt{border-color:#424660;background:#1b1d32;color:#dcd9e8}
+.btn.cyan{border-color:#4be8f2;background:#4be8f2;color:#071519}
+.btn.danger{border-color:#ff6e85;background:#ff6e85;color:#1b060b}
+.result{margin-top:14px;padding:14px;border:1px solid #4be8f244;border-radius:8px;background:#4be8f20b;color:#e7faff;font-size:12px;line-height:1.7;overflow-wrap:anywhere}
+.result strong{color:var(--cyan)}
+.muted{color:#85839b;font-size:10px;line-height:1.6}
+.output{padding:12px;border:1px solid var(--line);border-radius:7px;background:#090b16;color:#d8d5e6;white-space:pre-wrap;overflow:auto;font:11px/1.6 var(--mono);max-height:260px}
+.big-display{padding:18px;border:1px solid #4be8f244;background:#080b18;border-radius:9px;text-align:right;font:32px var(--mono);color:var(--cyan);overflow-wrap:anywhere;min-height:72px}
+.calc-keys{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:12px}
+.calc-keys button{min-height:48px;border:1px solid var(--line);border-radius:7px;background:#1a1c31;color:#ece9f5;font:600 16px var(--mono)}
+.calc-keys button.op{color:var(--pink);background:#ff4db811}.calc-keys button.eq{background:var(--pink);color:#160815;border-color:var(--pink)}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.stat-box{padding:10px;border:1px solid var(--line);background:#15172b;border-radius:7px}.stat-box strong{display:block;color:var(--cyan);font:700 24px var(--display)}.stat-box span{font:8px var(--mono);color:#8f8da5;text-transform:uppercase}
+.note-list,.record-list{display:grid;gap:7px;margin-top:13px}
+.list-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px;border:1px solid var(--line);background:#15172a;border-radius:7px;font-size:11px}
+.list-item button{border:0;background:transparent;color:var(--pink);cursor:pointer}
+.preview-img{max-width:100%;max-height:260px;margin:12px auto;border:1px solid var(--line);border-radius:8px}
+.qr-preview{text-align:center}.qr-preview img{width:220px;max-width:100%;background:white;padding:10px;border-radius:8px}
+#toast{position:fixed;bottom:22px;left:50%;z-index:100;transform:translate(-50%,20px);opacity:0;pointer-events:none;padding:11px 16px;border:1px solid #4be8f266;border-radius:7px;background:#111c2b;color:#c9faff;font:10px var(--mono);transition:.22s}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:1050px){.layout{grid-template-columns:210px minmax(0,1fr)}.brand{min-width:185px}.tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.status{display:none}}
+@media(max-width:720px){
+ .topbar{height:64px;padding:0 13px;gap:10px}.brand{min-width:auto;gap:7px}.logo{width:36px;height:36px;font-size:22px}.brand-name{font-size:22px}.brand-sub{font-size:7px}.shortcut{display:none}.search-wrap input{height:38px;padding-left:35px}.search-icon{left:11px;top:10px}.top-actions{gap:5px}.top-actions .icon-btn{height:35px;min-width:35px;padding:0 8px}
+ .layout{display:block}.sidebar{position:fixed;z-index:45;top:64px;left:0;bottom:0;width:min(290px,84vw);height:auto;transform:translateX(-105%);transition:transform .25s ease;box-shadow:20px 0 50px #0008}.sidebar.open{transform:none}
+ .mobile-category{display:flex;gap:7px;overflow:auto;padding:0 0 12px;scrollbar-width:none}.mobile-category::-webkit-scrollbar{display:none}
+ .main{padding:16px 13px 90px}.hero{padding:24px 19px}.hero h1{font-size:51px}.hero p{font-size:11px}.metrics{grid-template-columns:repeat(2,1fr);gap:8px}.metric{padding:11px}.metric strong{font-size:26px}.section-head{margin-top:24px}.tool-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tool-card{min-height:132px;padding:12px}.tool-card h3{font-size:20px}.tool-card p{font-size:9px}.tool-icon{width:30px;height:30px}.launch{opacity:1;transform:none;right:9px;bottom:9px;font-size:8px}
+ .modal-backdrop{padding:0;align-items:end}.modal{width:100%;max-height:92dvh;border-radius:15px 15px 0 0;border-bottom:0}.modal-head{padding:13px 15px}.modal-body{padding:15px}.row3{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .footer{font-size:8px;line-height:1.8}
+}
+@media(max-width:390px){.brand-name{font-size:20px}.top-actions .icon-btn:nth-child(2){display:none}.tool-grid{grid-template-columns:1fr}.tool-card{min-height:108px}.tool-card p{max-width:88%}.hero h1{font-size:46px}.row{grid-template-columns:1fr}.stat-grid{grid-template-columns:repeat(2,1fr)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+ 
+.whatsapp-float{position:fixed;right:22px;bottom:24px;z-index:50;width:58px;height:58px;display:grid;place-items:center;border-radius:50%;background:#20c767;color:white;border:2px solid #a6ffd0;box-shadow:0 8px 28px #20c76755,0 0 0 7px #20c76718;font-size:28px;transition:.2s}
+.whatsapp-float:hover{transform:translateY(-4px) scale(1.05);box-shadow:0 12px 34px #20c76788}
+.converter-panel{border:1px solid #4be8f244;border-radius:10px;background:#101426;padding:15px;margin-bottom:12px}
+.converter-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.converter-columns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.converter-box{min-width:0}
+.converter-box label{display:flex;justify-content:space-between;gap:8px;margin:0 0 7px;color:#c8c6d8;font:700 17px var(--display)}
+.converter-box textarea{height:190px;min-height:150px;font-size:14px;line-height:1.7}
+.converter-box textarea.bijoy-output{font-family:SutonnyMJ,SolaimanLipi,serif;font-size:16px}
+.converter-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+.converter-actions .btn{padding:9px 11px}
+.converter-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px}
+.converter-sample{display:flex;gap:6px;flex-wrap:wrap}
+.converter-count{font:9px var(--mono);color:#88869f}
+.converter-help{margin:10px 0 0;color:#8f8da5;font-size:10px;line-height:1.7}
+@media(max-width:720px){.whatsapp-float{right:14px;bottom:16px;width:53px;height:53px}.converter-columns{grid-template-columns:1fr}.converter-box textarea{height:145px}.converter-toolbar{align-items:flex-start}}
+
+
+
+/* AzadDesk personal identity + primary converter */
+.profile-line{display:flex;align-items:center;gap:11px;margin-bottom:20px;position:relative;z-index:2}
+.profile-avatar{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#ff4db8,#4be8f2);color:#090916;font:900 19px var(--display);box-shadow:0 0 22px #ff4db844}
+.profile-line strong{display:block;font:800 14px var(--display);letter-spacing:1px;color:#fff}
+.profile-line small{display:block;color:#aaa8bd;font-size:10px;margin-top:3px}
+.profile-social{margin-left:auto;padding:8px 12px;border:1px solid #4be8f255;border-radius:7px;color:#a8f7ff;font-size:10px;background:#07151d66}
+.main-converter{margin:18px 0 25px;padding:20px;border:1px solid #4be8f266;border-radius:14px;background:linear-gradient(145deg,#182238,#111729 65%,#1b1730);box-shadow:0 14px 45px #0005,0 0 28px #4be8f20c}
+.main-converter-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px}
+.converter-eyebrow{font:9px var(--mono);letter-spacing:1.7px;color:var(--cyan)}
+.main-converter h2{margin:5px 0;font:800 clamp(25px,3vw,36px) var(--display);color:#fff}
+.main-converter h2 span{color:var(--pink)}
+.main-converter-head p{margin:0;color:#aaa8bd;font-size:11px}
+.live-pill{display:flex;align-items:center;gap:8px;white-space:nowrap;border:1px solid #58e6ae55;border-radius:20px;padding:8px 11px;color:#7af0c1;font:9px var(--mono)}
+.main-converter .converter-box textarea{height:210px;background:#0c1120;border-color:#52617a;color:#f8f5ff}
+.main-converter .converter-box textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #4be8f21a}
+.main-converter-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;color:#8fdbbd;font-size:10px}
+.main-converter .converter-help{margin-bottom:0}
+.theme-light{--bg:#eef1f8;--bg2:#e4e8f1;--panel:#fff;--panel2:#f5f6fb;--text:#172033;--muted:#586176;--dim:#737d91;--line:rgba(21,31,51,.16)}
+.theme-light body{background:var(--bg);color:var(--text)}
+.theme-light .ambient{background:radial-gradient(ellipse at 82% 0%,#e9b5d944,transparent 33%),radial-gradient(ellipse at 5% 60%,#a8dce830,transparent 30%),linear-gradient(145deg,#f7f8fc,#e8edf7 60%,#f5f6fb)}
+.theme-light .topbar,.theme-light .sidebar{background:#f7f8f3ee}
+.theme-light .search-wrap input,.theme-light .icon-btn,.theme-light .chip,.theme-light .tool-card,.theme-light .metric,.theme-light .side-foot{background:#fff;color:#263149}
+.theme-light .side-link{color:#4e5a70}.theme-light .side-link:hover{background:#e9edf7;color:#172033}
+.theme-light .hero{background:radial-gradient(ellipse at 78% 10%,#f4c9e948,transparent 33%),linear-gradient(115deg,#27334b,#26364d 58%,#d5edf0)}
+.theme-light .hero h1,.theme-light .profile-line strong{color:#fff}
+.theme-light .hero p,.theme-light .profile-line small{color:#e6eaf2}
+.theme-light .pill{background:#17223855;color:#fff}
+.theme-light .main-converter{background:linear-gradient(145deg,#fff,#edf2fa);border-color:#9b78ff66}
+.theme-light .main-converter h2{color:#172033}
+.theme-light .main-converter-head p,.theme-light .converter-help{color:#586176}
+.theme-light .main-converter .converter-box textarea{background:#fff;color:#172033;border-color:#b8c2d4}
+.theme-light .converter-box label{color:#34415a}
+.theme-light .modal{background:#f5f6fb;color:#172033}
+.theme-light .modal-head{background:#edf0f7}
+.theme-light .field input,.theme-light .field select,.theme-light .field textarea{background:#fff;color:#172033}
+@media(max-width:720px){.profile-line{gap:8px}.profile-avatar{width:36px;height:36px}.profile-line strong{font-size:12px}.profile-line small{font-size:9px}.profile-social{padding:7px;font-size:9px}.main-converter{padding:13px}.main-converter-head{align-items:flex-start;flex-direction:column}.live-pill{align-self:flex-start}.main-converter .converter-box textarea{height:155px}.main-converter-bottom{align-items:flex-start;flex-direction:column}}
+
+
+@keyframes azadCardIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.tool-card{animation:azadCardIn .34s ease both;scroll-margin-top:100px}
+.tool-card:nth-child(2){animation-delay:.025s}.tool-card:nth-child(3){animation-delay:.05s}.tool-card:nth-child(4){animation-delay:.075s}.tool-card:nth-child(5){animation-delay:.1s}.tool-card:nth-child(6){animation-delay:.125s}
+.section-head{scroll-margin-top:100px;animation:azadCardIn .3s ease both}
+.chip,.side-link,.btn,.icon-btn{transition:transform .18s ease,background .2s ease,border-color .2s ease,box-shadow .2s ease}
+.chip:active,.side-link:active,.btn:active,.icon-btn:active{transform:scale(.97)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+.daily-income-wrap{display:flex;flex-direction:column;gap:16px}
+.daily-income-head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:20px;border-radius:16px;background:linear-gradient(120deg,#18243a,#263c55);color:#fff}
+.daily-income-kicker{font:10px var(--mono);letter-spacing:2px;color:#55e6dc;margin-bottom:8px}
+.daily-income-head h2{margin:0 0 8px;font-size:24px;color:#fff}
+.daily-income-head p{margin:0;color:#d5deea;font-size:13px}
+.income-date-stamp{width:64px;height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:15px;background:linear-gradient(135deg,#ff4db8,#7466ff);font-size:28px;font-weight:800}
+.income-date-stamp small{font:9px var(--mono);letter-spacing:1px}
+.income-table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px}
+.income-table{width:100%;border-collapse:collapse;min-width:440px}
+.income-table th{padding:12px;text-align:left;background:var(--panel2);font-size:12px}
+.income-table td{padding:8px;border-top:1px solid var(--border)}
+.income-table th:first-child,.income-table td:first-child{width:48px;text-align:center}
+.income-table input{width:100%;min-width:0;padding:11px;border:1px solid var(--border);border-radius:8px;background:var(--input);color:var(--text)}
+.income-table td:nth-child(3){width:180px}
+.income-remove{width:34px;height:34px;border:0;border-radius:8px;background:#ef444422;color:#ef5350;font-size:23px;cursor:pointer}
+.income-controls{display:flex;gap:8px;flex-wrap:wrap}
+.income-total{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 20px;border-radius:13px;background:linear-gradient(110deg,#0d786e,#159e8d);color:#fff}
+.income-total span{font-size:15px;font-weight:700}.income-total strong{font-size:24px}
+.income-note label{display:block;margin-bottom:6px;font-size:12px;color:var(--muted)}
+.income-note textarea{width:100%;padding:12px;border:1px solid var(--border);border-radius:9px;background:var(--input);color:var(--text);resize:vertical}
+.income-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.income-footer>span{font-size:11px;color:var(--muted)}
+.income-export{background:linear-gradient(100deg,#ff4db8,#765dff)!important;color:#fff!important}
+@media(max-width:600px){.daily-income-head{padding:15px}.daily-income-head h2{font-size:19px}.income-total strong{font-size:19px}.income-footer .btn{width:100%}.income-table th,.income-table td{padding:6px}}
+
+
+.income-institution{display:flex;flex-direction:column;gap:7px;padding:13px 15px;border:1px solid var(--border);border-radius:11px;background:var(--panel2)}
+.income-institution label{font-weight:750;font-size:13px;color:var(--text)}
+.income-institution input{width:100%;padding:12px 13px;border:1px solid var(--border);border-radius:9px;background:var(--input);color:var(--text);font:inherit}
+.income-table select.income-service{width:100%;min-width:190px;padding:11px;border:1px solid var(--border);border-radius:8px;background:var(--input);color:var(--text);font:inherit}
+.income-table input.income-custom{width:100%;min-width:190px;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--input);color:var(--text);font:inherit}
+
+
+.income-history-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#incomeEditStatus{font-size:11px;color:var(--muted)}
+.income-history-panel{padding:14px;border:1px solid var(--border);border-radius:13px;background:var(--panel2)}
+.income-history-panel[hidden]{display:none!important}
+.income-history-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.income-history-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--border)}
+.income-history-meta{display:flex;flex-direction:column;gap:4px;min-width:0}
+.income-history-meta span{font-size:11px;color:var(--muted)}
+.income-history-actions{display:flex;gap:6px;flex-wrap:wrap}
+.income-history-actions .btn{padding:8px 10px;font-size:11px}
+@media(max-width:560px){.income-history-item{align-items:flex-start;flex-direction:column}.income-history-actions{width:100%}.income-history-actions .btn{flex:1}}
+
+</style>
+
+<style>
+#azdSyncOpen{white-space:nowrap;border-color:rgba(56,210,197,.35);color:var(--text)}
+.azd-sync-backdrop{position:fixed;inset:0;z-index:10050;background:rgba(5,8,18,.76);backdrop-filter:blur(9px);display:none;align-items:center;justify-content:center;padding:16px}
+.azd-sync-backdrop.open{display:flex}
+.azd-sync-card{width:min(560px,100%);max-height:min(90vh,850px);overflow:auto;background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:20px;box-shadow:0 25px 90px #0008}
+.azd-sync-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:20px 22px;border-bottom:1px solid var(--border);background:linear-gradient(115deg,rgba(255,77,184,.10),rgba(61,220,210,.09))}
+.azd-sync-kicker{font:10px var(--mono);letter-spacing:2px;color:#22b8ae}
+.azd-sync-head h2{margin:6px 0;font-size:24px}.azd-sync-head p,.azd-sync-section p{margin:0;color:var(--muted);font-size:12px;line-height:1.6}
+.azd-sync-close{width:36px;height:36px;border:0;border-radius:10px;background:var(--panel2);color:var(--text);font-size:25px;cursor:pointer}
+.azd-sync-body{padding:18px;display:flex;flex-direction:column;gap:12px}
+.azd-sync-label{font-size:12px;font-weight:700}
+.azd-sync-input{width:100%;min-width:0;padding:12px 13px;border:1px solid var(--border);border-radius:10px;background:var(--input);color:var(--text);font:inherit}
+.azd-sync-btn{border:1px solid var(--border);border-radius:10px;padding:11px 14px;font:inherit;font-size:12px;font-weight:750;cursor:pointer}
+.azd-sync-btn.primary{background:linear-gradient(100deg,#ff4db8,#765dff);color:white;border:0}
+.azd-sync-btn.secondary{background:var(--panel2);color:var(--text)}
+.azd-sync-status{padding:11px 12px;border-radius:10px;background:var(--panel2);font-size:12px;line-height:1.55}
+.azd-sync-status.error{color:#ef6b78}
+.azd-sync-section{padding:14px;border:1px solid var(--border);border-radius:13px;display:flex;flex-direction:column;gap:9px}
+.azd-sync-section h3{font-size:14px;margin:0}
+.azd-sync-pin{padding:14px;text-align:center;border:1px dashed #24bcae;border-radius:12px;background:rgba(36,188,174,.08);font:800 38px var(--mono);letter-spacing:12px;color:#20b9a9}
+.azd-sync-connect{display:grid;grid-template-columns:1fr auto;gap:8px}
+.azd-sync-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.azd-sync-foot{font-size:10px;line-height:1.6;color:var(--muted)}
+@media(max-width:560px){#azdSyncOpen{font-size:10px;padding:7px}.azd-sync-backdrop{padding:8px}.azd-sync-card{max-height:94vh;border-radius:15px}.azd-sync-head{padding:16px}.azd-sync-body{padding:12px}.azd-sync-actions{grid-template-columns:1fr}}
+</style>
+
+</head>
+<body>
+<div class="ambient"></div><div class="topline"></div>
+<div class="app">
+<header class="topbar">
+ <button class="icon-btn" id="menuToggle" aria-label="Open tools menu">☰</button>
+ <a href="#" class="brand"><span class="logo">A</span><span><span class="brand-name">AZAD<span>DESK</span></span><small class="brand-sub">ALL-IN-ONE WORKSPACE</small></span></a>
+ <div class="search-wrap"><span class="search-icon">⌕</span><input id="globalSearch" type="search" placeholder="Search tools, utilities, calculators..." autocomplete="off"><span class="shortcut">/</span></div>
+ <div class="top-actions"><button class="icon-btn" id="azdSyncOpen" title="ডিভাইস Sync" aria-label="ডিভাইস Sync">☁ Sync</button><button class="icon-btn" id="langToggle" title="Switch language" aria-label="Switch language">বাংলা</button><button class="icon-btn" id="themeBtn" title="ডার্ক / লাইট থিম" aria-label="ডার্ক / লাইট থিম">☼</button><button class="icon-btn" id="settingsBtn" title="Settings">⚙</button><span class="status"><i class="dot"></i> READY</span></div>
+</header>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+ <div class="side-label">Workspace</div>
+ <button class="side-link active" data-category="all"><span class="ico">⌂</span>Overview</button>
+ <div class="side-label">Tool categories</div>
+ <button class="side-link" data-category="calculators"><span class="ico">∑</span>Calculators</button>
+ <button class="side-link" data-category="date"><span class="ico">◷</span>Date & Time</button>
+ <button class="side-link" data-category="text"><span class="ico">T</span>Text & Writing</button>
+ <button class="side-link" data-category="productivity"><span class="ico">▤</span>Productivity</button>
+ <button class="side-link" data-category="media"><span class="ico">▧</span>Image & Media</button>
+ <button class="side-link" data-category="developer"><span class="ico">⌘</span>Developer Tools</button>
+ <button class="side-link" data-category="finance"><span class="ico">৳</span>Finance</button>
+ <button class="side-link" data-category="web"><span class="ico">◎</span>Internet & Network</button>
+ <button class="side-link" data-category="daily"><span class="ico">✦</span>Daily Utilities</button>
+ <div class="side-label">Personal</div>
+ <button class="side-link" data-category="saved"><span class="ico">☆</span>Saved tools</button>
+ <div class="side-foot"><strong>AZAD<span style="color:var(--cyan)">DESK</span></strong><p>Your tools. One workspace. Designed for desktop and mobile.</p></div>
+</aside>
+<main class="main">
+ <div class="mobile-category" id="mobileCategories">
+  <button class="chip active" data-category="all">All</button><button class="chip" data-category="calculators">Calculators</button><button class="chip" data-category="text">Text</button><button class="chip" data-category="productivity">Productivity</button><button class="chip" data-category="media">Media</button><button class="chip" data-category="developer">Developer</button><button class="chip" data-category="finance">Finance</button><button class="chip" data-category="daily">Daily</button>
+ </div>
+ <section class="hero">
+  <div class="profile-line"><span class="profile-avatar">AZ</span><span><strong>AZIZUR RAHMAN AZAD</strong><small>UDC · ০৩ নং পশ্চিমজুড়ী ইউনিয়ন পরিষদ</small></span><a class="profile-social" href="https://www.facebook.com/xrazad2k3" target="_blank" rel="noopener noreferrer" aria-label="Azad on Facebook">f&nbsp; Facebook</a></div>
+  <div class="hero-kicker"><span class="dot"></span> PERSONAL DIGITAL WORKSPACE / BD</div>
+  <h1>WORK SMARTER.<br><span>MOVE FASTER.</span></h1>
+  <p>A clean, fast and practical toolkit for everyday work. Calculate, write, convert, create and organize — from one responsive dashboard.</p>
+  <div class="hero-bottom"><span class="pill"><b>✦</b> 30+ PRACTICAL TOOLS</span><span class="pill"><b>◈</b> VICE CITY NEON UI</span><span class="pill"><b>↗</b> MOBILE FRIENDLY</span></div>
+ </section>
+ 
+ <section class="main-converter" id="mainConverter" aria-labelledby="mainConverterTitle">
+  <div class="main-converter-head"><div><div class="converter-eyebrow">AZADDESK · BANGLA TEXT ENGINE</div><h2 id="mainConverterTitle">ইউনিকোড <span>⇄</span> বিজয় কনভার্টার</h2><p>লেখা পেস্ট বা টাইপ করুন — অন্য বক্সে স্বয়ংক্রিয়ভাবে রূপান্তর হবে।</p></div><span class="live-pill"><i class="dot"></i> LIVE CONVERSION</span></div>
+  <div class="converter-columns">
+   <div class="converter-box"><label><span>ইউনিকোড বাংলা</span><span class="converter-count" id="mainUniCount">০ অক্ষর</span></label><textarea id="mainUniText" placeholder="এখানে বাংলা ইউনিকোড লেখা পেস্ট বা টাইপ করুন..."></textarea><div class="converter-actions"><button class="btn alt" data-main-act="copy-uni">কপি করুন</button><button class="btn alt" data-main-act="clear-uni">মুছুন</button></div></div>
+   <div class="converter-box"><label><span>বিজয় / SutonnyMJ</span><span class="converter-count" id="mainBijCount">০ অক্ষর</span></label><textarea id="mainBijText" class="bijoy-output" placeholder="এখানে স্বয়ংক্রিয় বিজয় আউটপুট দেখাবে..."></textarea><div class="converter-actions"><button class="btn alt" data-main-act="copy-bij">কপি করুন</button><button class="btn alt" data-main-act="clear-bij">মুছুন</button></div></div>
+  </div>
+  <div class="main-converter-bottom"><span id="mainConvStatus">স্বয়ংক্রিয় রূপান্তর চালু · লেখা আপনার ব্রাউজারেই থাকে</span><button class="btn danger" data-main-act="clear-all">সব মুছুন</button></div>
+  <p class="converter-help">বিজয় আউটপুট দেখতে কম্পিউটারে SutonnyMJ / Bijoy ফন্ট ইনস্টল থাকা প্রয়োজন হতে পারে।</p>
+ </section>
+ <div class="metrics"><div class="metric"><strong id="toolCount">32</strong><span>Available tools</span></div><div class="metric"><strong>08</strong><span>Tool categories</span></div><div class="metric"><strong id="savedCount">00</strong><span>Saved tools</span></div><div class="metric"><strong>100%</strong><span>Browser based</span></div></div>
+ <div class="section-head"><div><div class="section-title">TOOL <span>DIRECTORY</span></div><div class="section-note" id="resultsLabel">ALL UTILITIES / SELECT A TOOL TO START</div></div><button class="icon-btn" id="showAll">↺</button></div>
+ <div class="category-row" id="categoryChips">
+  <button class="chip active" data-category="all">All tools</button><button class="chip" data-category="calculators">Calculators</button><button class="chip" data-category="date">Date & Time</button><button class="chip" data-category="text">Text</button><button class="chip" data-category="productivity">Productivity</button><button class="chip" data-category="media">Media</button><button class="chip" data-category="developer">Developer</button><button class="chip" data-category="finance">Finance</button><button class="chip" data-category="web">Internet</button><button class="chip" data-category="daily">Daily</button>
+ </div>
+ <div class="tool-grid" id="toolGrid"></div><div class="empty" id="empty">No matching tools. Try another search or category.</div>
+ <footer class="footer"><span><b>AZADDESK</b> / PERSONAL UTILITY SUITE</span><span>Vice City Neon Edition · Standalone HTML</span><span>© <span id="year"></span> AzadDesk</span></footer>
+</main>
+</div>
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <section class="modal"><header class="modal-head"><div class="modal-title-wrap"><div class="modal-icon" id="modalIcon">✦</div><div><div class="modal-title" id="modalTitle">Tool</div><div class="modal-sub" id="modalSub">AZADDESK UTILITY</div></div></div><div style="display:flex;gap:7px"><button class="close" id="saveTool" aria-label="Save tool" title="Save tool">☆</button><button class="close" id="modalClose" aria-label="Close tool">✕</button></div></header><div class="modal-body" id="modalBody"></div></section>
+</div>
+<a class="whatsapp-float" href="https://wa.me/8801714290892?text=Hello%20AzadDesk%2C%20I%20need%20help." target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp" title="Chat on WhatsApp">☏</a>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/gh/fahad3235/bijoy-unicode-bd@main/js/data.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/fahad3235/bijoy-unicode-bd@main/js/convert.js"></script>
+<script>
+(() => {
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const store={get(k,d=null){try{return JSON.parse(localStorage.getItem('azd_'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('azd_'+k,JSON.stringify(v))}catch(e){toast('Storage is full or unavailable.')} }};
+const tools=[
+{id:'converter',name:'Unicode ⇄ Bijoy Converter',icon:'⇄',cat:'text',desc:'Convert Bangla Unicode and Bijoy 2000 / SutonnyMJ text both ways.',tag:'★ FIRST TIER'},
+{id:'calculator',name:'Basic Calculator',icon:'＋',cat:'calculators',desc:'Fast arithmetic with calculation history.',tag:'POPULAR'},
+{id:'scientific',name:'Scientific Calculator',icon:'∑',cat:'calculators',desc:'Trigonometry, roots, powers and logarithms.'},
+{id:'age',name:'Age Calculator',icon:'♙',cat:'date',desc:'Calculate exact age from date of birth to today or any selected date.',tag:'OFFICE ESSENTIAL'},
+{id:'parentchild',name:'Mother–Child Age Difference',icon:'♡',cat:'date',desc:'Calculate the exact age gap between mother and child.'},
+{id:'dailyincome',name:'আজকের আয়ের হিসাব',icon:'৳',cat:'finance',desc:'দৈনিক সেবার তালিকা, আয়ের মোট হিসাব এবং PNG রিপোর্ট তৈরি করুন.',tag:'OFFICE ESSENTIAL'},
+{id:'date',name:'Date Add / Subtract',icon:'▦',cat:'date',desc:'Move forward or backward from any date.'},
+{id:'dateview',name:'Calendar Date Viewer',icon:'◷',cat:'date',desc:'View dates in English, Bangla and Hijri calendars.'},
+{id:'unit',name:'Unit Converter',icon:'⇄',cat:'calculators',desc:'Convert length, weight, area and temperature.'},
+{id:'bmi',name:'BMI Calculator',icon:'⚖',cat:'calculators',desc:'Estimate body mass index from height and weight.'},
+{id:'emi',name:'EMI Calculator',icon:'৳',cat:'finance',desc:'Estimate monthly loan instalments and interest.'},
+{id:'zakat',name:'Zakat Calculator',icon:'☾',cat:'finance',desc:'Estimate zakat from assets and eligible debts.'},
+{id:'currency',name:'Currency Converter',icon:'⇆',cat:'finance',desc:'Convert currencies using a live exchange-rate API.'},
+{id:'word',name:'Word Counter',icon:'T',cat:'text',desc:'Count words, characters, sentences and paragraphs.'},
+{id:'typing',name:'Typing Test',icon:'⌨',cat:'text',desc:'Test typing speed, time and accuracy.'},
+{id:'tts',name:'Text to Speech',icon:'◖',cat:'text',desc:'Read text aloud with your device voices.'},
+{id:'stt',name:'Speech to Text',icon:'🎙',cat:'text',desc:'Dictate with your browser speech-recognition support.'},
+{id:'translate',name:'AI Text Assistant',icon:'✧',cat:'text',desc:'Translate, rewrite or summarize using your own API key.',tag:'API KEY'},
+{id:'notes',name:'Notes & To-do',icon:'▤',cat:'productivity',desc:'Save quick notes locally in your browser.',tag:'SAVES LOCALLY'},
+{id:'stopwatch',name:'Stopwatch',icon:'◴',cat:'productivity',desc:'Measure elapsed time and record laps.'},
+{id:'timer',name:'Countdown Timer',icon:'◷',cat:'productivity',desc:'Set a timer for focused work or reminders.'},
+{id:'random',name:'Random Picker',icon:'⚄',cat:'productivity',desc:'Pick a random name from a list.'},
+{id:'expense',name:'Income & Expense',icon:'৳',cat:'finance',desc:'Track income, spending and current balance.',tag:'SAVES LOCALLY'},
+{id:'invoice',name:'Invoice Maker',icon:'▧',cat:'finance',desc:'Create a simple printable invoice.'},
+{id:'receipt',name:'Money Receipt / Cash Memo',icon:'৳',cat:'finance',desc:'Create and print a Bangla-friendly payment receipt.',tag:'SHOP ESSENTIAL'},
+{id:'numberwords',name:'Number to Bangla Words',icon:'ক',cat:'text',desc:'Convert amounts into Bangla words for receipts, forms and cheques.',tag:'OFFICE ESSENTIAL'},
+{id:'officeletter',name:'Office Application / Letter',icon:'▤',cat:'productivity',desc:'Prepare a clean printable Bangla or English office application.'},
+{id:'color',name:'Color Picker',icon:'◉',cat:'developer',desc:'Pick a color and copy HEX, RGB and HSL values.'},
+{id:'json',name:'JSON Formatter',icon:'{ }',cat:'developer',desc:'Format, minify and validate JSON.'},
+{id:'diff',name:'Text / Code Diff',icon:'⇆',cat:'developer',desc:'Compare two versions of text or code.'},
+{id:'seo',name:'SEO Meta Generator',icon:'⌕',cat:'developer',desc:'Generate HTML metadata for a website.'},
+{id:'encrypt',name:'Text Encryption',icon:'🔐',cat:'developer',desc:'Encrypt and decrypt text with a password.'},
+{id:'qr',name:'QR Code Generator',icon:'▦',cat:'web',desc:'Create a downloadable QR from text or a URL.'},
+{id:'weather',name:'Weather Lookup',icon:'☀',cat:'web',desc:'Get current conditions and forecast via Open-Meteo.'},
+{id:'prayer',name:'Prayer Times',icon:'☾',cat:'daily',desc:'Look up prayer times by city with AlAdhan.'},
+{id:'map',name:'Map & Directions',icon:'⌖',cat:'web',desc:'Open a location or route in Google Maps.'},
+{id:'device',name:'Device Information',icon:'▣',cat:'web',desc:'View browser, screen and device details.'},
+{id:'image',name:'Image Resizer',icon:'▧',cat:'media',desc:'Resize and export images in your browser.'},
+{id:'imagepdf',name:'Image to PDF',icon:'▤',cat:'media',desc:'Print selected images to a PDF file.'},
+{id:'media',name:'Media Previewer',icon:'▶',cat:'media',desc:'Preview local audio, video and image files.'},
+{id:'screen',name:'Screen Recorder',icon:'◉',cat:'media',desc:'Record a browser tab or screen where supported.'},
+{id:'speed',name:'Internet Speed Check',icon:'↯',cat:'web',desc:'Run a basic download-latency check.'},
+{id:'world',name:'World Clock',icon:'🌐',cat:'daily',desc:'See the current time in selected time zones.'},
+{id:'days',name:'Date Difference',icon:'⌁',cat:'date',desc:'Calculate the number of days between dates.'},
+{id:'gold',name:'Gold Price Calculator',icon:'◈',cat:'calculators',desc:'Estimate value from bhori, ana and rati.'},
+{id:'gpa',name:'GPA / CGPA Calculator',icon:'▥',cat:'calculators',desc:'Calculate a credit-weighted GPA.'},
+{id:'settings',name:'Workspace Settings',icon:'⚙',cat:'daily',desc:'Manage your local AI key, backup and appearance.'}
+];
+if(!store.get('language_v3_default_bn',false)){store.set('language','bn');store.set('language_v3_default_bn',true)}
+let incomeActiveDate=localISODate();
+let activeCategory='all',activeTool=null,uiLanguage=store.get('language','bn'),calcExpression='',stopwatchStart=0,stopwatchElapsed=0,stopwatchTick=null,timerInterval=null,recognition=null,screenRecorder=null;
+function toast(message){const el=$('#toast');el.textContent=message;el.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove('show'),2400)}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function fmt(n){return Number(n).toLocaleString('en-BD',{maximumFractionDigits:2})}
+function localISODate(){let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}function todayDMY(){const d=new Date();return `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`}
+function parseDMY(value){
+ const bnDigits='০১২৩৪৫৬৭৮৯';
+ const normalized=String(value||'').trim().replace(/[০-৯]/g,ch=>String(bnDigits.indexOf(ch))).replace(/[٠-٩]/g,ch=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(ch)));
+ const m=normalized.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/);
+ if(!m)throw Error('তারিখ DD/MM/YYYY ফরম্যাটে লিখুন, যেমন ২৫/০৬/২০০০।');
+ const day=Number(m[1]),month=Number(m[2]),year=Number(m[3]),d=new Date(year,month-1,day);
+ if(d.getFullYear()!==year||d.getMonth()!==month-1||d.getDate()!==day)throw Error('সঠিক দিন/মাস/বছর লিখুন।');
+ return `${year}-${String(month).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+}
+
+function categoryName(c){return ({calculators:'CALCULATORS',date:'DATE & TIME',text:'TEXT & WRITING',productivity:'PRODUCTIVITY',media:'IMAGE & MEDIA',developer:'DEVELOPER TOOLS',finance:'FINANCE',web:'INTERNET & NETWORK',daily:'DAILY UTILITIES'})[c]||'AZADDESK'}
+const bnToolNames={converter:'ইউনিকোড ⇄ বিজয় কনভার্টার',calculator:'সাধারণ ক্যালকুলেটর',scientific:'সায়েন্টিফিক ক্যালকুলেটর',age:'বয়স ক্যালকুলেটর',parentchild:'মা ও সন্তানের বয়সের পার্থক্য',dailyincome:'আজকের আয়ের হিসাব',receipt:'মানি রিসিট / ক্যাশ মেমো',numberwords:'সংখ্যা থেকে বাংলা কথায়',officeletter:'অফিস আবেদন / চিঠি',date:'তারিখ যোগ / বিয়োগ',dateview:'ক্যালেন্ডার তারিখ',unit:'একক রূপান্তর',bmi:'BMI ক্যালকুলেটর',emi:'EMI ক্যালকুলেটর',zakat:'যাকাত ক্যালকুলেটর',currency:'মুদ্রা রূপান্তর',word:'শব্দ গণনা',typing:'টাইপিং টেস্ট',tts:'টেক্সট টু স্পিচ',stt:'স্পিচ টু টেক্সট',translate:'AI টেক্সট সহকারী',notes:'নোট ও টু-ডু',stopwatch:'স্টপওয়াচ',timer:'কাউন্টডাউন টাইমার',random:'র‍্যান্ডম পিকার',expense:'আয় ও ব্যয়',invoice:'ইনভয়েস তৈরি',color:'কালার পিকার',json:'JSON ফরম্যাটার',diff:'টেক্সট / কোড তুলনা',seo:'SEO মেটা জেনারেটর',encrypt:'টেক্সট এনক্রিপশন',qr:'QR কোড জেনারেটর',weather:'আবহাওয়া',prayer:'নামাজের সময়',map:'ম্যাপ ও দিকনির্দেশ',device:'ডিভাইস তথ্য',image:'ছবি রিসাইজ',imagepdf:'ছবি থেকে PDF',media:'মিডিয়া প্রিভিউ',screen:'স্ক্রিন রেকর্ডার',speed:'ইন্টারনেট স্পিড',world:'বিশ্ব সময়',days:'তারিখের পার্থক্য',gold:'স্বর্ণের মূল্য',gpa:'GPA / CGPA ক্যালকুলেটর'};
+function applyLanguage(){
+ const bn=uiLanguage==='bn';$('#langToggle').textContent=bn?'English':'বাংলা';document.documentElement.lang=bn?'bn':'en';
+ const side=$$('.side-link');const sideLabels=bn?['ওয়ার্কস্পেস','টুল ক্যাটাগরি','ব্যক্তিগত','']:['Workspace','Tool categories','Personal',''];
+ const labels=$$('.side-label');labels.forEach((el,i)=>{if(sideLabels[i])el.textContent=sideLabels[i]});
+ const names=bn?['হোম','ক্যালকুলেটর','তারিখ ও সময়','টেক্সট','প্রোডাক্টিভিটি','মিডিয়া','ডেভেলপার','ফাইন্যান্স','ইন্টারনেট','দৈনন্দিন','সেভ করা টুল']:['Overview','Calculators','Date & Time','Text & Writing','Productivity','Image & Media','Developer Tools','Finance','Internet & Network','Daily Utilities','Saved tools'];
+ side.forEach((el,i)=>{const t=el.lastChild;if(t&&t.nodeType===3)t.textContent=names[i]||t.textContent});
+ $('#globalSearch').placeholder=bn?'টুল খুঁজুন...':'Search tools, utilities, calculators...';
+ $('.profile-line small').textContent=bn?'UDC · ০৩ নং পশ্চিমজুড়ী ইউনিয়ন পরিষদ':'UDC · 03 No. Paschim Juri Union Parishad';$('.hero-kicker').innerHTML=bn?'<span class="dot"></span> ব্যক্তিগত ডিজিটাল ওয়ার্কস্পেস / বাংলাদেশ':'<span class="dot"></span> PERSONAL DIGITAL WORKSPACE / BD';
+ $('.hero h1').innerHTML=bn?'স্মার্টভাবে কাজ করুন।<br><span>দ্রুত এগিয়ে যান।</span>':'WORK SMARTER.<br><span>MOVE FASTER.</span>';
+ $('.hero p').textContent=bn?'দৈনন্দিন কাজের জন্য একটি সহজ, দ্রুত ও কার্যকর টুলকিট। হিসাব করুন, লিখুন, রূপান্তর করুন, তৈরি করুন এবং গুছিয়ে রাখুন — এক ড্যাশবোর্ডে।':'A clean, fast and practical toolkit for everyday work. Calculate, write, convert, create and organize — from one responsive dashboard.';
+ $('.section-title').innerHTML=bn?'টুল <span>ডিরেক্টরি</span>':'TOOL <span>DIRECTORY</span>';
+ $('.section-note').textContent=bn?'সব টুল / শুরু করতে একটি টুল নির্বাচন করুন':'ALL UTILITIES / SELECT A TOOL TO START';
+ $$('#categoryChips .chip,#mobileCategories .chip').forEach((el,i)=>{const idx=el.parentElement.id==='mobileCategories'?['All','Calculators','Text','Productivity','Media','Developer','Finance','Daily'].indexOf(el.textContent):i;if(bn){const a=['সব টুল','ক্যালকুলেটর','তারিখ ও সময়','টেক্সট','প্রোডাক্টিভিটি','মিডিয়া','ডেভেলপার','ফাইন্যান্স','ইন্টারনেট','দৈনন্দিন'];const mobile=['সব','ক্যালকুলেটর','টেক্সট','প্রোডাক্টিভিটি','মিডিয়া','ডেভেলপার','ফাইন্যান্স','দৈনন্দিন'];el.textContent=el.parentElement.id==='mobileCategories'?(mobile[Array.from(el.parentElement.children).indexOf(el)]||el.textContent):(a[i]||el.textContent)}else{const a=['All tools','Calculators','Date & Time','Text','Productivity','Media','Developer','Finance','Internet','Daily'];const mobile=['All','Calculators','Text','Productivity','Media','Developer','Finance','Daily'];el.textContent=el.parentElement.id==='mobileCategories'?(mobile[Array.from(el.parentElement.children).indexOf(el)]||el.textContent):(a[i]||el.textContent)}});
+ const metricLabels=bn?['উপলব্ধ টুল','টুল ক্যাটাগরি','সেভ করা টুল','ব্রাউজার ভিত্তিক']:['Available tools','Tool categories','Saved tools','Browser based'];$$('.metric span').forEach((el,i)=>el.textContent=metricLabels[i]);
+}
+
+ 
+function initMainConverter(){
+ const uni=$('#mainUniText'),bij=$('#mainBijText');if(!uni||!bij)return;
+ let busy=false,debounce=null;
+ const bnDigits=n=>String(n).replace(/\\d/g,d=>'০১২৩৪৫৬৭৮৯'[+d]);
+ const counts=()=>{$('#mainUniCount').textContent=bnDigits(uni.value.length)+' অক্ষর';$('#mainBijCount').textContent=bnDigits(bij.value.length)+' অক্ষর'};
+ const convert=(from)=>{clearTimeout(debounce);debounce=setTimeout(()=>{if(busy)return;try{busy=true;if(from==='uni'){if(typeof unicodeToBijoy!=='function')throw Error('কনভার্টার ইঞ্জিন লোড হয়নি। ইন্টারনেট সংযোগ দিয়ে রিফ্রেশ করুন।');bij.value=uni.value?unicodeToBijoy(uni.value):'';$('#mainConvStatus').textContent='লাইভ: ইউনিকোড → বিজয়';}else{if(typeof bijoyToUnicode!=='function')throw Error('কনভার্টার ইঞ্জিন লোড হয়নি। ইন্টারনেট সংযোগ দিয়ে রিফ্রেশ করুন।');uni.value=bij.value?bijoyToUnicode(bij.value):'';$('#mainConvStatus').textContent='লাইভ: বিজয় → ইউনিকোড';}counts();}catch(err){$('#mainConvStatus').textContent=err.message;}finally{busy=false}},90)};
+ uni.addEventListener('input',()=>{counts();convert('uni')});
+ bij.addEventListener('input',()=>{counts();convert('bij')});
+ $('#mainConverter').addEventListener('click',async e=>{const b=e.target.closest('[data-main-act]');if(!b)return;const a=b.dataset.mainAct;try{if(a==='copy-uni')await copyText(uni.value);if(a==='copy-bij')await copyText(bij.value);if(a==='clear-uni'){uni.value='';convert('uni')}if(a==='clear-bij'){bij.value='';convert('bij')}if(a==='clear-all'){uni.value='';bij.value='';counts();$('#mainConvStatus').textContent='সব লেখা মুছে ফেলা হয়েছে';}if(a.startsWith('copy-'))toast('কপি হয়েছে');}catch(err){toast(err.message)}});
+ counts();
+}
+
+function renderTools(){
+ const q=$('#globalSearch').value.trim().toLowerCase();
+ let list=tools.filter(t=>(activeCategory==='all'||activeCategory==='saved'?activeCategory==='saved'?savedTools().includes(t.id):true:t.cat===activeCategory)&&(`${t.name} ${t.desc} ${t.cat}`.toLowerCase().includes(q)));
+ if(activeCategory==='saved')list=list.filter(t=>savedTools().includes(t.id));
+ const priorityTools=['converter','age','parentchild','dailyincome'];list.sort((a,b)=>{const ai=priorityTools.indexOf(a.id),bi=priorityTools.indexOf(b.id);return (ai<0?999:ai)-(bi<0?999:bi)});
+ $('#toolGrid').innerHTML=list.map(t=>{const nm=uiLanguage==='bn'?(bnToolNames[t.id]||t.name):t.name;const catBn={calculators:'ক্যালকুলেটর',date:'তারিখ ও সময়',text:'টেক্সট ও লেখা',productivity:'প্রোডাক্টিভিটি',media:'ছবি ও মিডিয়া',developer:'ডেভেলপার টুলস',finance:'অর্থ ব্যবস্থাপনা',web:'ইন্টারনেট ও নেটওয়ার্ক',daily:'দৈনন্দিন টুলস'};const desc=uiLanguage==='bn'?({converter:'বাংলা ইউনিকোড ও বিজয় লেখা দুই দিকেই রূপান্তর করুন।',calculator:'দ্রুত সাধারণ হিসাব ও হিসাবের ইতিহাস।',scientific:'ত্রিকোণমিতি, বর্গমূল, ঘাত ও লগারিদম।',age:'বছর, মাস ও দিনসহ সঠিক বয়স বের করুন।',dailyincome:'আজকের সেবার তালিকা, মোট আয় ও PNG রিপোর্ট তৈরি করুন।',date:'যেকোনো তারিখের সঙ্গে দিন, মাস বা বছর যোগ-বিয়োগ করুন।',unit:'দৈর্ঘ্য, ওজন, ক্ষেত্রফল ও তাপমাত্রা রূপান্তর।',bmi:'উচ্চতা ও ওজন থেকে BMI হিসাব করুন।',word:'শব্দ, অক্ষর ও বাক্য গণনা করুন।',notes:'ব্রাউজারে নোট ও করণীয় সংরক্ষণ করুন।',expense:'আয়, খরচ ও বর্তমান ব্যালেন্স হিসাব রাখুন।',json:'JSON ফরম্যাট ও যাচাই করুন।',qr:'লেখা বা লিংক থেকে QR কোড তৈরি করুন।'}[t.id]||'দৈনন্দিন কাজে ব্যবহারযোগ্য সহজ টুল।'):t.desc;return `<button class="tool-card" data-tool="${t.id}"><div class="tool-top"><span class="tool-icon">${t.icon}</span><span class="tool-tag">${uiLanguage==='bn'?(t.id==='converter'?'প্রথম সারির টুল':(t.tag?({'POPULAR':'জনপ্রিয়','API KEY':'API কী','SAVES LOCALLY':'স্থানীয়ভাবে সংরক্ষিত'}[t.tag]||t.tag):(catBn[t.cat]||'টুল'))):t.tag||categoryName(t.cat)}</span></div><h3>${nm}</h3><p>${desc}</p><span class="launch">${uiLanguage==='bn'?'খুলুন':'OPEN TOOL'} ↗</span></button>`}).join('');
+ $('#empty').style.display=list.length?'none':'block';
+ $('#resultsLabel').textContent=`${list.length} TOOLS / ${activeCategory==='all'?'ALL UTILITIES':activeCategory.toUpperCase()}`;
+ $('#toolCount').textContent=tools.length;
+ $('#savedCount').textContent=String(savedTools().length).padStart(2,'0');
+ $$('.side-link').forEach(b=>b.classList.toggle('active',b.dataset.category===activeCategory));
+ $$('#categoryChips .chip,#mobileCategories .chip').forEach(b=>b.classList.toggle('active',b.dataset.category===activeCategory));
+}
+function savedTools(){return store.get('saved',[])}
+function setCategory(c){activeCategory=c;renderTools();$('#sidebar').classList.remove('open');requestAnimationFrame(()=>$('#toolGrid').scrollIntoView({behavior:'smooth',block:'start'}))}
+$$('.side-link').forEach(b=>b.addEventListener('click',()=>setCategory(b.dataset.category)));
+$$('#categoryChips .chip,#mobileCategories .chip').forEach(b=>b.addEventListener('click',()=>setCategory(b.dataset.category)));
+$('#globalSearch').addEventListener('input',()=>{activeCategory='all';renderTools()});
+$('#showAll').addEventListener('click',()=>{$('#globalSearch').value='';setCategory('all')});
+$('#menuToggle').addEventListener('click',()=>$('#sidebar').classList.toggle('open'));
+let accentIndex=0;const accents=[['#ff4db8','#4be8f2'],['#ff6b87','#68e9fa'],['#b58aff','#62d9ff']];let currentTheme=store.get('theme','light');if(currentTheme==='light')document.documentElement.classList.add('theme-light');$('#langToggle').addEventListener('click',()=>{uiLanguage=uiLanguage==='en'?'bn':'en';store.set('language',uiLanguage);applyLanguage();renderTools();toast(uiLanguage==='bn'?'বাংলা ভাষা চালু হয়েছে':'English language enabled')});
+$('#themeBtn').addEventListener('click',()=>{currentTheme=currentTheme==='dark'?'light':'dark';document.documentElement.classList.toggle('theme-light',currentTheme==='light');store.set('theme',currentTheme);$('#themeBtn').textContent=currentTheme==='dark'?'☼':'☾';$('#themeBtn').title=currentTheme==='dark'?'লাইট থিম চালু করুন':'ডার্ক থিম চালু করুন';toast(currentTheme==='light'?'লাইট থিম চালু হয়েছে':'ডার্ক থিম চালু হয়েছে')});$('#themeBtn').textContent=currentTheme==='dark'?'☼':'☾';
+$('#settingsBtn').addEventListener('click',()=>openTool('settings'));
+$('#globalSearch').addEventListener('keydown',e=>{if(e.key==='Enter'){const first=$('#toolGrid [data-tool]');if(first)openTool(first.dataset.tool)}});
+document.addEventListener('keydown',e=>{if(e.key==='/'&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)){e.preventDefault();$('#globalSearch').focus()}if(e.key==='Escape')closeModal()});
+$('#toolGrid').addEventListener('click',e=>{const card=e.target.closest('[data-tool]');if(card)openTool(card.dataset.tool)});
+function toolFieldStorageKey(id){return 'azd_tool_fields_'+id}
+function saveToolFields(toolId){
+ const data={};
+ $('#modalBody').querySelectorAll('input,textarea,select').forEach(el=>{
+  if(!el.id||el.type==='file'||el.type==='password')return;
+  if(el.type==='checkbox'||el.type==='radio')data[el.id]={type:el.type,value:el.checked};
+  else data[el.id]={type:el.tagName.toLowerCase(),value:el.value};
+ });
+ if(toolId==='dailyincome'){
+  data.__incomeRows=Array.from($('#incomeRows')?.querySelectorAll('tr')||[]).map(row=>({service:row.querySelector('.income-service')?.value||'',custom:row.querySelector('.income-custom')?.value||'',amount:row.querySelector('.income-amount')?.value||''}));
+  try{localStorage.setItem('azd_daily_income_institution',$('#incomeInstitution')?.value||'');localStorage.setItem('azd_daily_income_proprietor',$('#incomeProprietor')?.value||'')}catch(e){}
+ }
+ try{localStorage.setItem(toolFieldStorageKey(toolId),JSON.stringify(data))}catch(e){}
+}
+function restoreToolFields(toolId){
+ let data={};try{data=JSON.parse(localStorage.getItem(toolFieldStorageKey(toolId))||'{}')}catch(e){}
+ if(toolId==='dailyincome'&&Array.isArray(data.__incomeRows)&&data.__incomeRows.length)renderIncomeRows(data.__incomeRows);
+ $('#modalBody').querySelectorAll('input,textarea,select').forEach(el=>{
+  if(!el.id||el.type==='file'||el.type==='password'||!Object.prototype.hasOwnProperty.call(data,el.id))return;
+  const saved=data[el.id];if(el.type==='checkbox'||el.type==='radio')el.checked=!!saved.value;else el.value=saved.value??'';
+ });
+ if(toolId==='dailyincome'){try{const permanent=localStorage.getItem('azd_daily_income_institution'),owner=localStorage.getItem('azd_daily_income_proprietor');if(permanent!==null&&$('#incomeInstitution'))$('#incomeInstitution').value=permanent;if(owner!==null&&$('#incomeProprietor'))$('#incomeProprietor').value=owner}catch(e){}}
+}
+document.addEventListener('input',e=>{if($('#modalBackdrop')?.classList.contains('open')&&$('#modalBody').contains(e.target)&&activeTool)saveToolFields(activeTool.id)});
+document.addEventListener('change',e=>{if($('#modalBackdrop')?.classList.contains('open')&&$('#modalBody').contains(e.target)&&activeTool)saveToolFields(activeTool.id)});
+function banglaDigits(value){return String(value).replace(/\\d/g,d=>'০১২৩৪৫৬৭৮৯'[Number(d)])}
+function todayBanglaLong(){return new Intl.DateTimeFormat('bn-BD',{day:'numeric',month:'long',year:'numeric'}).format(new Date())}
+function incomeRowsData(){return Array.from($('#incomeRows')?.querySelectorAll('tr')||[]).map(r=>{const choice=r.querySelector('.income-service')?.value||'',custom=r.querySelector('.income-custom')?.value||'';return {service:choice==='__custom__'?custom:choice,amount:r.querySelector('.income-amount')?.value||''}})}
+const incomeServiceOptions=[
+ ['জন্ম নিবন্ধন','জন্ম নিবন্ধন'],
+ ['প্রত্যয়নপত্র/অন্যান্য সেবা','প্রত্যয়নপত্র/অন্যান্য সেবা'],
+ ['জাতীয় পরিচয় পত্র','জাতীয় পরিচয় পত্র'],
+ ['পাসপোর্ট','পাসপোর্ট'],
+ ['ছবি','ছবি'],
+ ['ফটোকপি','ফটোকপি'],
+ ['স্টেশনারি সামগ্রী','স্টেশনারি সামগ্রী'],
+ ['ভেরাইটিজ','ভেরাইটিজ'],
+ ['অন্যান্য','অন্যান্য'],
+ ['মোবাইল রিচার্জ','মোবাইল রিচার্জ'],
+ ['বিকাশ/নগদ/রকেট সেবা','বিকাশ/নগদ/রকেট সেবা'],
+ ['__custom__','কাস্টম টেক্সট লিখুন']
+];
+function renderIncomeRows(rows=[{service:'জন্ম নিবন্ধন',amount:''}]){
+ const body=$('#incomeRows');if(!body)return;
+ body.innerHTML='';
+ (rows.length?rows:[{service:'জন্ম নিবন্ধন',amount:''}]).forEach((item,i)=>{
+  const service=String(item.service||'');
+  const isPreset=incomeServiceOptions.some(o=>o[0]===service)&&!service.startsWith('__');
+  const custom=String(item.custom||(isPreset?'':service));
+  const selected=isPreset?service:(custom?'__custom__':'জন্ম নিবন্ধন');
+  const tr=document.createElement('tr');
+  const options=incomeServiceOptions.map(o=>`<option value="${esc(o[0])}" ${selected===o[0]?'selected':''}>${esc(o[1])}</option>`).join('');
+  tr.innerHTML=`<td class="income-sl">${banglaDigits(i+1)}</td><td><select class="income-service" aria-label="সেবার ধরন ${i+1}">${options}</select><input class="income-custom" type="text" aria-label="কাস্টম সেবার নাম ${i+1}" placeholder="সেবার নাম লিখুন" value="${esc(custom)}" style="display:${selected==='__custom__'?'block':'none'};margin-top:7px"></td><td><input class="income-amount" type="number" min="0" step="0.01" inputmode="decimal" aria-label="আয়ের পরিমাণ ${i+1}" placeholder="০.০০" value="${esc(item.amount||'')}"></td><td><button type="button" class="income-remove" data-income-delete="${i}" aria-label="সারি মুছুন" title="সারি মুছুন">×</button></td>`;
+  body.appendChild(tr);
+ });
+ updateIncomeTotal();
+}
+function updateIncomeTotal(){
+ const rows=incomeRowsData();const total=rows.reduce((sum,r)=>sum+(Number(r.amount)||0),0);
+ const el=$('#incomeTotal');if(el)el.textContent='৳ '+new Intl.NumberFormat('bn-BD',{minimumFractionDigits:2,maximumFractionDigits:2}).format(total);
+ const sls=$$('#incomeRows .income-sl');sls.forEach((el,i)=>el.textContent=banglaDigits(i+1));
+ return total;
+}
+const incomeHistoryStorageKey='azd_daily_income_history_v1';
+function readIncomeHistory(){try{return JSON.parse(localStorage.getItem(incomeHistoryStorageKey)||'{}')||{}}catch(e){return {}}}
+function writeIncomeHistory(history){try{localStorage.setItem(incomeHistoryStorageKey,JSON.stringify(history))}catch(e){toast('ইতিহাস সংরক্ষণ করা যায়নি — ব্রাউজারের স্টোরেজ পূর্ণ হতে পারে।')}}
+function formatIncomeDate(iso){const d=new Date(iso+'T12:00:00');return new Intl.DateTimeFormat('bn-BD',{day:'numeric',month:'long',year:'numeric'}).format(d)}
+function currentIncomeRecord(){
+ return {date:incomeActiveDate,rows:incomeRowsData(),note:$('#incomeNote')?.value||'',institution:$('#incomeInstitution')?.value||'',proprietor:$('#incomeProprietor')?.value||'',savedAt:new Date().toISOString()};
+}
+function saveIncomeSnapshot(){
+ if(!$('#incomeRows'))return;
+ const record=currentIncomeRecord();
+ if(!record.rows.some(r=>r.service.trim()||String(r.amount).trim())&&!record.note.trim())return;
+ const history=readIncomeHistory();history[record.date]=record;
+ const keys=Object.keys(history).sort().reverse();
+ keys.slice(180).forEach(k=>delete history[k]);
+ writeIncomeHistory(history);
+ renderIncomeHistory();
+}
+function renderIncomeHistory(){
+ const list=$('#incomeHistoryList');if(!list)return;
+ const history=readIncomeHistory(),keys=Object.keys(history).sort().reverse();
+ if(!keys.length){list.innerHTML='<p class="muted">এখনো কোনো ইনভয়েস সংরক্ষিত হয়নি। আজকের হিসাব লিখলে স্বয়ংক্রিয়ভাবে এখানে থাকবে।</p>';return}
+ list.innerHTML=keys.map(date=>{
+  const r=history[date],total=(r.rows||[]).reduce((a,x)=>a+(Number(x.amount)||0),0);
+  return `<div class="income-history-item"><div class="income-history-meta"><strong>${esc(formatIncomeDate(date))}</strong><span>${banglaDigits((r.rows||[]).length)}টি এন্ট্রি · ৳ ${new Intl.NumberFormat('bn-BD',{maximumFractionDigits:2}).format(total)}</span></div><div class="income-history-actions"><button class="btn alt" data-income-history-edit="${date}">সম্পাদনা</button><button class="btn" data-income-history-download="${date}">PNG ডাউনলোড</button></div></div>`;
+ }).join('');
+}
+function loadIncomeRecord(record){
+ incomeActiveDate=record.date||localISODate();
+ renderIncomeRows(Array.isArray(record.rows)&&record.rows.length?record.rows:[{service:'জন্ম নিবন্ধন',amount:''}]);
+ $('#incomeNote').value=record.note||'';
+ $('#incomeInstitution').value=record.institution??localStorage.getItem('azd_daily_income_institution')??'';
+ $('#incomeProprietor').value=record.proprietor??localStorage.getItem('azd_daily_income_proprietor')??'';
+ $('#incomeTodayDate').textContent=formatIncomeDate(incomeActiveDate);
+ $('#incomeEditStatus').textContent=incomeActiveDate===localISODate()?'আজকের হিসাব':'পুরনো হিসাব সম্পাদনা: '+formatIncomeDate(incomeActiveDate);
+ saveToolFields('dailyincome');
+}
+function returnToTodayIncome(){
+ const history=readIncomeHistory(),today=localISODate();
+ const rec=history[today];
+ if(rec)loadIncomeRecord(rec);
+ else loadIncomeRecord({date:today,rows:[{service:'জন্ম নিবন্ধন',amount:''}],note:'',institution:localStorage.getItem('azd_daily_income_institution')||'',proprietor:localStorage.getItem('azd_daily_income_proprietor')||''});
+}
+function toggleIncomeHistory(){
+ const panel=$('#incomeHistoryPanel');panel.hidden=!panel.hidden;
+ if(!panel.hidden)renderIncomeHistory();
+}
+function initDailyIncome(){
+ incomeActiveDate=localISODate();
+ $('#incomeTodayDate').textContent=todayBanglaLong();
+ if(!$('#incomeRows').children.length)renderIncomeRows();
+ const history=readIncomeHistory();
+ if(history[incomeActiveDate])loadIncomeRecord(history[incomeActiveDate]);
+ else {
+  const migrationKey='azd_income_history_migrated_v1';
+  if(!localStorage.getItem(migrationKey)){
+   // Preserve pre-history entries once, assigning them to the current local date.
+   saveIncomeSnapshot();
+   localStorage.setItem(migrationKey,'1');
+  }else{
+   loadIncomeRecord({date:incomeActiveDate,rows:[{service:'জন্ম নিবন্ধন',amount:''}],note:'',institution:localStorage.getItem('azd_daily_income_institution')||'',proprietor:localStorage.getItem('azd_daily_income_proprietor')||''});
+  }
+  $('#incomeEditStatus').textContent='আজকের হিসাব';
+ }
+ $('#incomeRows').addEventListener('input',()=>{updateIncomeTotal();saveIncomeSnapshot();if(activeTool)saveToolFields(activeTool.id)});
+ $('#incomeRows').addEventListener('change',e=>{
+  if(!e.target.matches('.income-service'))return;
+  const row=e.target.closest('tr'),v=e.target.value;
+  const custom=row.querySelector('.income-custom');custom.style.display=v==='__custom__'?'block':'none';
+  if(v!=='__custom__')custom.value='';
+  saveIncomeSnapshot();saveToolFields('dailyincome');
+ });
+ const saveIncomeIdentity=()=>{try{localStorage.setItem('azd_daily_income_institution',$('#incomeInstitution').value);localStorage.setItem('azd_daily_income_proprietor',$('#incomeProprietor').value)}catch(e){}saveIncomeSnapshot();if(activeTool)saveToolFields(activeTool.id)};
+ $('#incomeInstitution').addEventListener('input',saveIncomeIdentity);
+ $('#incomeProprietor').addEventListener('input',saveIncomeIdentity);
+ $('#incomeNote').addEventListener('input',()=>{saveIncomeSnapshot();if(activeTool)saveToolFields(activeTool.id)});
+ renderIncomeHistory();
+}
+function exportDailyIncomePNG(record=null){
+ const source=record||currentIncomeRecord();
+ const rows=(source.rows||[]).filter(r=>String(r.service||'').trim()||String(r.amount||'').trim());
+ if(!rows.length)throw Error('কমপক্ষে একটি সেবার নাম বা আয়ের পরিমাণ লিখুন।');
+ for(const r of rows){if(String(r.amount).trim()&&(!Number.isFinite(Number(r.amount))||Number(r.amount)<0))throw Error('আয়ের পরিমাণ সঠিকভাবে লিখুন।')}
+ const total=rows.reduce((sum,r)=>sum+(Number(r.amount)||0),0),note=String(source.note||'').trim(),date=formatIncomeDate(source.date||localISODate()),institution=String(source.institution||''),proprietor=String(source.proprietor||'');
+ const W=1200,pad=70,rowH=68,headerH=360,contentRows=Math.max(rows.length,1),noteHeight=note?85:0,footerH=120;
+ const tableStart=headerH+45,tableHeader=64,totalBlock=32+100;
+ const H=tableStart+tableHeader+contentRows*rowH+totalBlock+noteHeight+footerH+pad;
+ const canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;const ctx=canvas.getContext('2d');
+ ctx.fillStyle='#f3f6fb';ctx.fillRect(0,0,W,H);
+ ctx.fillStyle='#ffffff';roundRect(ctx,28,28,W-56,H-56,28);ctx.fill();
+ ctx.fillStyle='#172033';roundRect(ctx,28,28,W-56,headerH-15,28);ctx.fill();
+ ctx.fillStyle='#42e8db';ctx.font='bold 22px Arial';ctx.fillText('AZADDESK  /  DAILY OFFICE REGISTER',pad,95);
+ ctx.fillStyle='#ffffff';ctx.font='bold 48px "Noto Sans Bengali", "SolaimanLipi", Arial';ctx.fillText('আজকের আয়ের হিসাব',pad,165);
+ ctx.fillStyle='#cbd5e1';ctx.font='26px "Noto Sans Bengali", "SolaimanLipi", Arial';ctx.fillText('আজকের তারিখ: '+date,pad,220);
+ if(institution){ctx.fillStyle='#ffffff';ctx.font='bold 25px "Noto Sans Bengali", "SolaimanLipi", Arial';ctx.fillText('প্রতিষ্ঠানের নামঃ '+institution,pad,265,850);}
+ if(proprietor){ctx.fillStyle='#dbeafe';ctx.font='24px "Noto Sans Bengali", "SolaimanLipi", Arial';ctx.fillText('প্রোপ্রাইটার নামঃ '+proprietor,pad,315,850);}
+ ctx.fillStyle='#ff4db8';roundRect(ctx,W-260,75,145,110,18);ctx.fill();
+ ctx.fillStyle='#ffffff';ctx.font='bold 38px Arial';ctx.fillText('৳',W-208,145);
+ const x1=pad,x2=220,x3=880,x4=W-pad;
+ let y=headerH+45;
+ ctx.fillStyle='#e7edf5';roundRect(ctx,x1,y,x4-x1,64,12);ctx.fill();
+ ctx.fillStyle='#172033';ctx.font='bold 24px "Noto Sans Bengali", Arial';ctx.fillText('ক্রঃ',x1+20,y+42);ctx.fillText('সেবার ধরন',x2,y+42);ctx.fillText('আয়ের পরিমাণ (৳)',x3,y+42);
+ y+=64;
+ rows.forEach((r,i)=>{
+  ctx.fillStyle=i%2?'#f8fafc':'#ffffff';ctx.fillRect(x1,y,x4-x1,rowH);
+  ctx.strokeStyle='#e2e8f0';ctx.beginPath();ctx.moveTo(x1,y+rowH);ctx.lineTo(x4,y+rowH);ctx.stroke();
+  ctx.fillStyle='#475569';ctx.font='24px "Noto Sans Bengali", Arial';ctx.fillText(banglaDigits(i+1),x1+20,y+43);
+  ctx.fillStyle='#172033';ctx.font='24px "Noto Sans Bengali", "SolaimanLipi", Arial';ctx.fillText(r.service||'—',x2,y+43,610);
+  ctx.textAlign='right';ctx.font='bold 24px "Noto Sans Bengali", Arial';ctx.fillText(new Intl.NumberFormat('bn-BD',{minimumFractionDigits:2,maximumFractionDigits:2}).format(Number(r.amount)||0),x4-20,y+43);ctx.textAlign='left';
+  y+=rowH;
+ });
+ y+=32;ctx.fillStyle='#172033';roundRect(ctx,x1,y,x4-x1,100,18);ctx.fill();
+ ctx.fillStyle='#ffffff';ctx.font='bold 30px "Noto Sans Bengali", Arial';ctx.fillText('সর্বমোট আয়',x1+28,y+62);
+ ctx.fillStyle='#42e8db';ctx.textAlign='right';ctx.font='bold 38px "Noto Sans Bengali", Arial';ctx.fillText('৳ '+new Intl.NumberFormat('bn-BD',{minimumFractionDigits:2,maximumFractionDigits:2}).format(total),x4-28,y+64);ctx.textAlign='left';
+ if(note){y+=135;ctx.fillStyle='#475569';ctx.font='22px "Noto Sans Bengali", Arial';ctx.fillText('মন্তব্য: '+note,x1,y, W-2*pad);}
+ const footerY=H-58;
+ ctx.strokeStyle='#e2e8f0';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(pad,footerY-35);ctx.lineTo(W-pad,footerY-35);ctx.stroke();
+ ctx.fillStyle='#64748b';ctx.font='18px Arial';ctx.fillText('Generated with AzadDesk · Personal Digital Workspace',pad,footerY);
+ canvas.toBlob(blob=>{if(!blob){toast('PNG তৈরি করা যায়নি।');return}const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='azaddesk-daily-income-'+(source.date||localISODate())+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);toast('আজকের আয়ের PNG রিপোর্ট ডাউনলোড হয়েছে')},'image/png');
+}
+function roundRect(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+function openTool(id){const t=tools.find(x=>x.id===id);if(!t)return;activeTool=t;$('#modalIcon').textContent=t.icon;$('#modalTitle').textContent=t.name;$('#modalSub').textContent=categoryName(t.cat)+' / AZADDESK';$('#saveTool').textContent=savedTools().includes(id)?'★':'☆';$('#saveTool').onclick=()=>{let list=savedTools();list=list.includes(id)?list.filter(x=>x!==id):[...list,id];store.set('saved',list);$('#saveTool').textContent=list.includes(id)?'★':'☆';renderTools();toast(list.includes(id)?'Tool saved':'Tool removed from saved tools')};$('#modalBody').innerHTML=toolMarkup(id);restoreToolFields(id);$('#modalBackdrop').classList.add('open');document.body.style.overflow='hidden';initTool(id)}
+function closeModal(){if(!$('#modalBackdrop').classList.contains('open'))return;if(activeTool)saveToolFields(activeTool.id);$('#modalBackdrop').classList.remove('open');document.body.style.overflow='';if(stopwatchTick){clearInterval(stopwatchTick);stopwatchTick=null}if(timerInterval){clearInterval(timerInterval);timerInterval=null}if(recognition){try{recognition.stop()}catch{}recognition=null}if(screenRecorder?.state==='recording')screenRecorder.stop();if(window.worldTick){clearInterval(window.worldTick);window.worldTick=null}}
+$('#modalClose').addEventListener('click',closeModal);
+$('#modalBackdrop').addEventListener('click',e=>{if(e.target===$('#modalBackdrop'))closeModal()});
+function field(label,id,type='text',placeholder='',value=''){return `<div class="field"><label for="${id}">${label}</label><input id="${id}" type="${type}" placeholder="${placeholder}" value="${value}"></div>`}
+function selectField(label,id,opts){return `<div class="field"><label for="${id}">${label}</label><select id="${id}">${opts.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('')}</select></div>`}
+function result(id='result'){return `<div class="result" id="${id}" aria-live="polite">Your result will appear here.</div>`}
+function toolMarkup(id){
+ switch(id){
+ case 'converter':return `<div class="converter-panel">
+  <div class="converter-toolbar"><div class="muted">বাংলা Unicode ⇄ Bijoy 2000 / SutonnyMJ</div><div class="converter-sample"><button class="btn alt" data-act="conv-sample">Sample</button><button class="btn alt" data-act="conv-swap">⇄ Swap text</button></div></div>
+  <div class="converter-columns">
+   <div class="converter-box"><label><span>ইউনিকোড (Unicode)</span><span class="converter-count" id="uniCount">0 chars</span></label><textarea id="uniText" placeholder="এখানে ইউনিকোড বাংলা লিখুন বা পেস্ট করুন..."></textarea><div class="converter-actions"><button class="btn alt" data-act="conv-paste-uni">Paste</button><button class="btn alt" data-act="conv-copy-uni">Copy</button><button class="btn danger" data-act="conv-clear-uni">Clear</button></div></div>
+   <div class="converter-box"><label><span>বিজয় (Bijoy / SutonnyMJ)</span><span class="converter-count" id="bijCount">0 chars</span></label><textarea id="bijoyText" class="bijoy-output" placeholder="এখানে বিজয় টেক্সট লিখুন..."></textarea><div class="converter-actions"><button class="btn alt" data-act="conv-paste-bij">Paste</button><button class="btn alt" data-act="conv-copy-bij">Copy</button><button class="btn danger" data-act="conv-clear-bij">Clear</button></div></div>
+  </div>
+  <div class="converter-footer"><button class="btn cyan" data-act="conv-to-bijoy">ইউনিকোড থেকে বিজয় ↓</button><button class="btn" data-act="conv-to-unicode">বিজয় থেকে ইউনিকোড ↑</button><button class="btn danger" data-act="conv-clear-all">সব মুছুন</button></div>
+  <div class="converter-help">বিজয় আউটপুট সঠিকভাবে দেখতে SutonnyMJ / Bijoy ফন্ট ইনস্টল থাকতে পারে। এই টুল Bijoy 2000 (SutonnyMJ) এনকোডিং লক্ষ্য করে; অন্য legacy font layout-এ ফল আলাদা হতে পারে।</div>
+ </div><div class="converter-footer"><span class="muted" id="convStatus">Ready · Text stays in your browser.</span><button class="btn alt" data-act="conv-download">Download .txt</button><label class="btn alt" style="display:inline-flex;align-items:center;gap:6px">Open .txt<input id="convFile" type="file" accept=".txt,text/plain" style="display:none"></label></div>`;
+ case 'calculator':case 'scientific':return `<div class="big-display" id="calcDisplay">0</div><div class="calc-keys">${(id==='scientific'?['sin','cos','tan','log','ln','√','π','^','(',')','AC','DEL','7','8','9','÷','4','5','6','×','1','2','3','-','0','.','%','+','=']:['AC','DEL','%','÷','7','8','9','×','4','5','6','-','1','2','3','+','0','.','(',')','=']).map(k=>`<button class="${['÷','×','-','+','^','=','%','sin','cos','tan','log','ln','√'].includes(k)?'op':''} ${k==='='?'eq':''}" data-calc="${k}">${k}</button>`).join('')}</div><div class="action-row"><button class="btn alt" data-act="copy-calc">Copy result</button><button class="btn alt" data-act="clear-calc-history">Clear history</button></div><div id="calcHistory" class="record-list"></div>`;
+ case 'age':return `<p class="muted">তারিখ দিন: দিন/মাস/বছর (DD/MM/YYYY)। বর্তমান তারিখ ডিভাইসের সিস্টেম থেকে স্বয়ংক্রিয়ভাবে বসবে। আপনার দেওয়া তথ্য স্বয়ংক্রিয়ভাবে সংরক্ষিত থাকবে।</p><div class="row">${field('জন্মতারিখ (DD/MM/YYYY)','birth','text','যেমন ২৫/০৬/২০০০')}${field('হিসাবের তারিখ (DD/MM/YYYY)','asof','text','',todayDMY())}</div><button class="btn" data-act="age">বয়স হিসাব করুন</button>${result()}`;
+ case 'parentchild':return `<p class="muted">মা ও সন্তানের জন্মতারিখ DD/MM/YYYY ফরম্যাটে দিন। তথ্য স্বয়ংক্রিয়ভাবে সংরক্ষিত থাকবে।</p><div class="row">${field('মায়ের জন্মতারিখ (DD/MM/YYYY)','motherDob','text','যেমন ১২/০৫/১৯৯০')}${field('সন্তানের জন্মতারিখ (DD/MM/YYYY)','childDob','text','যেমন ০১/০১/২০২০')}</div><button class="btn" data-act="parentchild">বয়সের পার্থক্য বের করুন</button>${result()}`;
+ case 'dailyincome':return `<div class="daily-income-wrap">
+  <div class="daily-income-head"><div><div class="daily-income-kicker">AZADDESK · DAILY OFFICE REGISTER</div><h2>আজকের আয়ের হিসাব</h2><p>তারিখ: <strong id="incomeTodayDate"></strong></p></div><div class="income-date-stamp">৳<small>DAILY</small></div></div>
+  <div class="income-history-toolbar"><button class="btn alt" data-act="income-history-toggle">🗂 ইনভয়েস ইতিহাস</button><span id="incomeEditStatus">আজকের হিসাব</span></div>
+  <div id="incomeHistoryPanel" class="income-history-panel" hidden><div class="income-history-head"><strong>সংরক্ষিত ইনভয়েস</strong><button class="btn alt" data-act="income-return-today">আজকের হিসাব</button></div><div id="incomeHistoryList"></div></div>
+  <div class="income-institution"><label for="incomeInstitution">প্রতিষ্ঠানের নামঃ</label><input id="incomeInstitution" type="text" placeholder="আপনার প্রতিষ্ঠানের নাম লিখুন" autocomplete="organization"><label for="incomeProprietor">প্রোপ্রাইটার নামঃ</label><input id="incomeProprietor" type="text" placeholder="প্রোপ্রাইটারের নাম লিখুন" autocomplete="name"></div>
+  <div class="income-table-wrap"><table class="income-table"><thead><tr><th>ক্রঃ</th><th>সেবার ধরন</th><th>আয়ের পরিমান (৳)</th><th></th></tr></thead><tbody id="incomeRows"></tbody></table></div>
+  <div class="income-controls"><button class="btn alt" data-act="income-add-row">＋ নতুন সারি যোগ করুন</button><button class="btn danger" data-act="income-clear-rows">সব সারি মুছুন</button></div>
+  <div class="income-total"><span>সর্বমোট আয়</span><strong id="incomeTotal">৳ ০.০০</strong></div>
+  <div class="income-note"><label for="incomeNote">মন্তব্য (ঐচ্ছিক)</label><textarea id="incomeNote" rows="2" placeholder="আজকের হিসাব সম্পর্কে কোনো মন্তব্য..."></textarea></div>
+  <div class="income-footer"><span>হিসাব যাচাই করে PNG রিপোর্ট তৈরি করুন।</span><button class="btn income-export" data-act="income-export-png">হিসাব বের করুন · PNG ডাউনলোড</button></div>
+  <div class="converter-help">প্রতিটি সেবার নাম ও আয়ের পরিমাণ লিখুন। মোট আয় স্বয়ংক্রিয়ভাবে আপডেট হবে। আপনার হিসাব ব্রাউজারে সংরক্ষিত থাকবে।</div>
+ </div>`;
+ case 'numberwords':return `<p class="muted">রসিদ, ক্যাশ মেমো, চেক বা অফিসের হিসাবের জন্য টাকার অঙ্ক বাংলা কথায় লিখুন।</p>${field('টাকার পরিমাণ (৳)','amountWords','number','যেমন ১২৫০.৫০')}<button class="btn" data-act="numberwords">বাংলা কথায় লিখুন</button>${result()}<button class="btn alt" data-act="copy-numberwords">ফলাফল কপি করুন</button>`;
+ case 'receipt':return `<div class="row">${field('প্রতিষ্ঠান / দোকানের নাম','rcBusiness','text','দোকান বা অফিসের নাম')}${field('রসিদ নম্বর','rcNo','text','001','001')}</div><div class="row">${field('তারিখ','rcDate','date','',localISODate())}${field('গ্রাহক / প্রদানকারীর নাম','rcCustomer','text','নাম')}</div>${field('বাবদ / বিবরণ','rcPurpose','text','কী বাবদ টাকা গ্রহণ করা হলো')}<div class="row">${field('টাকার পরিমাণ (৳)','rcAmount','number','0')}${selectField('পরিশোধের মাধ্যম','rcMethod',[['Cash','নগদ'],['bKash','বিকাশ'],['Nagad','নগদ (Nagad)'],['Rocket','রকেট'],['Bank','ব্যাংক']])}</div>${field('গ্রহণকারীর নাম','rcReceived','text','স্বাক্ষরকারীর নাম')}<button class="btn" data-act="receipt-preview">রসিদ তৈরি করুন</button><button class="btn alt" data-act="receipt-print">প্রিন্ট / PDF সংরক্ষণ</button><div id="receiptResult" class="result">রসিদ প্রিভিউ এখানে দেখাবে।</div>`;
+ case 'officeletter':return `<p class="muted">সাধারণ অফিস আবেদন বা দরখাস্ত তৈরি করে প্রিন্ট করতে পারবেন। জমা দেওয়ার আগে তথ্য যাচাই করুন।</p>${field('প্রাপক','olTo','text','যেমন: চেয়ারম্যান, ০৩ নং পশ্চিমজুড়ী ইউনিয়ন পরিষদ')}${field('বিষয়','olSubject','text','আবেদনের বিষয়')}<div class="field"><label for="olBody">আবেদনের বিবরণ</label><textarea id="olBody" rows="7" placeholder="জনাব, বিনীত নিবেদন এই যে..."></textarea></div><div class="row">${field('আবেদনকারীর নাম','olName','text','আপনার নাম')}${field('তারিখ','olDate','date','',localISODate())}</div>${field('ঠিকানা / পদবি','olAddress','text','ঠিকানা বা পদবি')}<button class="btn" data-act="letter-preview">প্রিভিউ তৈরি করুন</button><button class="btn alt" data-act="letter-print">প্রিন্ট / PDF সংরক্ষণ</button><div id="letterResult" class="result">আবেদনের প্রিভিউ এখানে দেখাবে।</div>`;
+ case 'date':return `<div class="row">${field('Base date','baseDate','date','',localISODate())}${selectField('Operation','dateOp',[['add','Add'],['sub','Subtract']])}</div><div class="row3">${field('Years','dy','number','0','0')}${field('Months','dm','number','0','0')}${field('Days','dd','number','0','0')}</div><button class="btn" data-act="datecalc">Calculate date</button>${result()}`;
+ case 'dateview':return `${field('Choose a date','calendarDate','date','',localISODate())}<button class="btn" data-act="dateview">Show calendar dates</button>${result()}`;
+ case 'unit':return `<div class="row">${field('Value','unitValue','number','Enter a value','1')}${selectField('Category','unitType',[['length','Length'],['weight','Weight'],['area','Area'],['temperature','Temperature']])}</div><div class="row">${selectField('From','unitFrom',[])}${selectField('To','unitTo',[])}</div><button class="btn" data-act="unit">Convert</button>${result()}`;
+ case 'bmi':return `<div class="row">${field('Weight (kg)','weight','number','e.g. 70')}${field('Height (cm)','height','number','e.g. 170')}</div><button class="btn" data-act="bmi">Calculate BMI</button>${result()}`;
+ case 'emi':return `<div class="row">${field('Loan amount (৳)','loan','number','100000')}${field('Annual interest (%)','rate','number','9')}</div>${field('Loan term (months)','months','number','12')}<button class="btn" data-act="emi">Calculate EMI</button>${result()}`;
+ case 'zakat':return `<p class="muted">Enter the current silver nisab value and your zakatable assets. This is a mathematical estimate, not a religious ruling. Confirm nisab, haul and eligible liabilities with a qualified adviser.</p><div class="row">${field('Silver nisab value (৳)','nisab','number','e.g. 100000')}${field('Cash & bank balance (৳)','cash','number','0')}</div><div class="row">${field('Gold / silver value (৳)','metals','number','0')}${field('Business & other assets (৳)','assets','number','0')}</div>${field('Eligible short-term debts (৳)','debts','number','0')}<button class="btn" data-act="zakat">Estimate 2.5% zakat</button>${result()}`;
+ case 'currency':return `<div class="row">${field('Amount','currencyAmount','number','100','100')}${selectField('From','currencyFrom',[['BDT','BDT'],['USD','USD'],['EUR','EUR'],['GBP','GBP'],['INR','INR'],['SAR','SAR'],['AED','AED'],['JPY','JPY'],['CAD','CAD'],['AUD','AUD']])}</div>${selectField('To','currencyTo',[['USD','USD'],['BDT','BDT'],['EUR','EUR'],['GBP','GBP'],['INR','INR'],['SAR','SAR'],['AED','AED'],['JPY','JPY'],['CAD','CAD'],['AUD','AUD']])}<button class="btn" data-act="currency">Get live conversion</button>${result()}<p class="muted">Uses the public Frankfurter exchange-rate service. Requires internet; rates may not include every currency.</p>`;
+ case 'word':return `<div class="field"><label for="wordText">Paste or type your text</label><textarea id="wordText" placeholder="Start writing..."></textarea></div><div class="stat-grid" id="wordStats">${['Words','Characters','No spaces','Sentences'].map((x,i)=>`<div class="stat-box"><strong id="ws${i}">0</strong><span>${x}</span></div>`).join('')}</div><button class="btn alt" data-act="copy-word">Copy text</button>`;
+ case 'typing':return `<p class="muted" id="typingPrompt">The quick brown fox jumps over the lazy dog. Good writing begins with careful practice.</p>${field('Test duration (seconds)','typingSeconds','number','60','60')}<div class="field"><label for="typingInput">Type the sentence above</label><textarea id="typingInput" placeholder="Press Start, then type here..." disabled></textarea></div><div class="stat-grid"><div class="stat-box"><strong id="typeTime">60</strong><span>Seconds left</span></div><div class="stat-box"><strong id="typeWpm">0</strong><span>WPM</span></div><div class="stat-box"><strong id="typeAccuracy">100%</strong><span>Accuracy</span></div><div class="stat-box"><strong id="typeErrors">0</strong><span>Errors</span></div></div><button class="btn" data-act="typing-start">Start / Restart</button><button class="btn alt" data-act="typing-stop">Stop</button>${result()}`;
+ case 'tts':return `<div class="field"><label for="ttsText">Text to read aloud</label><textarea id="ttsText" placeholder="Type Bangla or English text here..."></textarea></div>${selectField('Voice','ttsVoice',[['','Default device voice']])}<div class="row">${field('Speech rate','ttsRate','number','1','1')}${field('Pitch','ttsPitch','number','1','1')}</div><button class="btn" data-act="speak">Speak</button><button class="btn alt" data-act="tts-pause">Pause / Resume</button><button class="btn danger" data-act="tts-stop">Stop</button><p class="muted">Available voices depend on your device and browser.</p>`;
+ case 'stt':return `<p class="muted">Uses the browser's Speech Recognition API where supported. Microphone permission is required; recognition may send audio to the browser vendor's service.</p><div class="field"><label for="sttText">Recognized text</label><textarea id="sttText" placeholder="Your speech will appear here..."></textarea></div><button class="btn" data-act="stt-start">Start microphone</button><button class="btn alt" data-act="stt-stop">Stop</button><button class="btn alt" data-act="copy-stt">Copy</button>${result()}`;
+ case 'translate':return `<p class="muted">AI actions use your own Gemini API key. For public deployment, do not embed a private API key in shared HTML. This demo stores your key only in this browser's local storage.</p>${field('Gemini API key','aiKey','password','Paste your own key',store.get('aiKey',''))}${field('Model name','aiModel','text','Use a model name enabled for your API','gemini-2.5-flash')}${selectField('Task','aiTask',[['Translate to English','Translate to English'],['Translate to Bangla','Translate to Bangla'],['Correct spelling and grammar','Correct spelling and grammar'],['Rewrite professionally','Rewrite professionally'],['Summarize','Summarize'],['Explain simply','Explain simply']])}<div class="field"><label for="aiText">Your text</label><textarea id="aiText" placeholder="Paste text to process..."></textarea></div><button class="btn" data-act="ai-run">Run AI task</button><div class="output" id="aiOutput">AI result will appear here.</div><button class="btn alt" data-act="copy-ai">Copy result</button>`;
+ case 'notes':return `<div class="row">${field('Note title','noteTitle','text','e.g. Office tasks')}${field('Search notes','noteSearch','search','Filter saved notes')}</div><div class="field"><label for="noteBody">Note</label><textarea id="noteBody" placeholder="Write your note..."></textarea></div><button class="btn" data-act="note-save">Save note</button><button class="btn alt" data-act="note-clear">Clear editor</button><div id="noteList" class="note-list"></div>`;
+ case 'stopwatch':return `<div class="big-display" id="watchDisplay">00:00.00</div><div class="action-row"><button class="btn" data-act="watch-start">Start</button><button class="btn alt" data-act="watch-lap">Lap</button><button class="btn alt" data-act="watch-reset">Reset</button></div><div id="lapList" class="record-list"></div>`;
+ case 'timer':return `<div class="row3">${field('Hours','timerH','number','0','0')}${field('Minutes','timerM','number','5','5')}${field('Seconds','timerS','number','0','0')}</div><div class="big-display" id="timerDisplay">05:00</div><button class="btn" data-act="timer-start">Start</button><button class="btn alt" data-act="timer-reset">Reset</button>`;
+ case 'random':return `<div class="field"><label for="randomNames">Enter names or choices (one per line)</label><textarea id="randomNames" placeholder="Azad&#10;Adnan&#10;Sifat"></textarea></div><button class="btn" data-act="random">Pick a winner</button><button class="btn alt" data-act="random-sample">Load sample</button>${result()}`;
+ case 'expense':return `<div class="stat-grid"><div class="stat-box"><strong id="balTotal">৳0</strong><span>Balance</span></div><div class="stat-box"><strong id="incTotal">৳0</strong><span>Income</span></div><div class="stat-box"><strong id="expTotal">৳0</strong><span>Expenses</span></div><div class="stat-box"><strong id="txnCount">0</strong><span>Entries</span></div></div><div class="row">${selectField('Type','txnType',[['expense','Expense'],['income','Income']])}${field('Amount (৳)','txnAmount','number','0')}</div><div class="row">${field('Description','txnDesc','text','e.g. Internet bill')}${field('Date','txnDate','date','',localISODate())}</div><button class="btn" data-act="txn-add">Add transaction</button><div id="txnList" class="record-list"></div><button class="btn alt" data-act="txn-export">Export CSV</button>`;
+ case 'invoice':return `<div class="row">${field('Your business name','invBusiness','text','Business / Studio name')}${field('Invoice number','invNo','text','INV-001','INV-001')}</div><div class="row">${field('Customer name','invCustomer','text','Customer')}${field('Date','invDate','date','',localISODate())}</div><div class="field"><label for="invItems">Items (one per line: name, quantity, unit price)</label><textarea id="invItems" placeholder="Web design, 1, 5000&#10;Hosting, 2, 1000"></textarea></div><div class="row">${field('Discount (৳)','invDiscount','number','0','0')}${field('Paid (৳)','invPaid','number','0','0')}</div><button class="btn" data-act="invoice-preview">Calculate invoice</button><button class="btn alt" data-act="invoice-print">Print / Save PDF</button><div id="invoiceResult" class="result">Invoice preview will appear here.</div>`;
+ case 'color':return `<div class="row"><div class="field"><label for="colorPick">Choose a color</label><input type="color" id="colorPick" value="#ff4db8" style="height:60px;padding:5px"></div>${field('HEX','colorHex','text','#ff4db8','#ff4db8')}</div>${field('RGB','colorRgb','text','rgb(255, 77, 184)','rgb(255, 77, 184)')}${field('HSL','colorHsl','text','hsl(329, 100%, 65%)','hsl(329, 100%, 65%)')}<button class="btn alt" data-act="copy-hex">Copy HEX</button>`;
+ case 'json':return `<div class="field"><label for="jsonInput">JSON input</label><textarea id="jsonInput" placeholder='{"name":"AzadDesk","active":true}'></textarea></div><button class="btn" data-act="json-format">Beautify</button><button class="btn alt" data-act="json-minify">Minify</button><button class="btn alt" data-act="json-copy">Copy output</button><div class="output" id="jsonOutput">Formatted JSON will appear here.</div>`;
+ case 'diff':return `<div class="row"><div class="field"><label for="diffOld">Original text</label><textarea id="diffOld" placeholder="Paste original text..."></textarea></div><div class="field"><label for="diffNew">Updated text</label><textarea id="diffNew" placeholder="Paste updated text..."></textarea></div></div><button class="btn" data-act="diff">Compare versions</button><div class="output" id="diffOutput"></div>`;
+ case 'seo':return `<div class="field"><label for="seoTitle">Page title</label><input id="seoTitle" placeholder="My website"></div><div class="field"><label for="seoDesc">Description</label><textarea id="seoDesc" maxlength="160" placeholder="Describe your page in up to 160 characters"></textarea></div><div class="row">${field('Keywords','seoKeys','text','tools, utility, portfolio')}${field('Author','seoAuthor','text','Your name')}</div>${field('Canonical URL','seoUrl','url','https://example.com')}${field('Social image URL','seoImage','url','https://example.com/image.png')}<button class="btn" data-act="seo">Generate tags</button><div class="output" id="seoOutput"></div><button class="btn alt" data-act="seo-copy">Copy tags</button>`;
+ case 'encrypt':return `<p class="muted">Uses Web Crypto AES-GCM in this browser. Keep the password safe: it cannot be recovered. Do not use this demo as a replacement for an audited secure messaging system.</p><div class="field"><label for="cryptText">Text / encrypted payload</label><textarea id="cryptText" placeholder="Enter text to encrypt or decrypt..."></textarea></div>${field('Password','cryptPassword','password','Use a strong password')}<button class="btn" data-act="encrypt">Encrypt</button><button class="btn alt" data-act="decrypt">Decrypt</button>`;
+ case 'qr':return `<div class="field"><label for="qrText">Text or URL</label><textarea id="qrText" placeholder="https://example.com"></textarea></div><button class="btn" data-act="qr">Generate QR</button><div id="qrPreview" class="qr-preview"></div><p class="muted">QR rendering uses a public QR image endpoint. Avoid placing sensitive information in QR codes sent to external services.</p>`;
+ case 'weather':return `${field('City or town','weatherCity','text','e.g. Dhaka') }<button class="btn" data-act="weather">Get weather</button>${result()}`;
+ case 'prayer':return `${field('City','prayerCity','text','e.g. Dhaka','Dhaka')}${selectField('Country','prayerCountry',[['Bangladesh','Bangladesh'],['India','India'],['Saudi Arabia','Saudi Arabia'],['United Arab Emirates','United Arab Emirates']])}<button class="btn" data-act="prayer">Get prayer times</button>${result()}`;
+ case 'map':return `<div class="row">${field('Search a place','mapPlace','text','e.g. Kulaura, Bangladesh')}${field('Destination','mapDestination','text','Optional destination')}</div><button class="btn" data-act="map">Open in Google Maps ↗</button><p class="muted">Opens Google Maps in a new tab. Your location is not accessed unless you use Maps itself.</p>`;
+ case 'device':return `<div id="deviceInfo" class="result"></div><button class="btn alt" data-act="device-refresh">Refresh information</button>`;
+ case 'image':return `<div class="field"><label for="imageFile">Select an image</label><input id="imageFile" type="file" accept="image/*"></div><div id="imagePreview"></div><div class="row">${field('Width (px)','imgWidth','number','1200')}${field('Height (px)','imgHeight','number','800')}</div><label style="display:flex;gap:8px;align-items:center;margin:8px 0 15px"><input id="imgRatio" type="checkbox" checked style="width:auto"> Keep aspect ratio</label>${selectField('Output format','imgFormat',[['image/jpeg','JPEG'],['image/png','PNG'],['image/webp','WebP']])}${field('Quality (0.1–1)','imgQuality','number','0.9','0.9')}<button class="btn" data-act="image-process">Resize & download</button>`;
+ case 'imagepdf':return `<p class="muted">Select images in the order you want them. Your browser's print dialog can save the image sheets as a PDF.</p><div class="field"><label for="pdfImages">Select images</label><input id="pdfImages" type="file" accept="image/*" multiple></div><div id="pdfPreview"></div><button class="btn" data-act="image-pdf">Open print / Save PDF</button>`;
+ case 'media':return `<div class="field"><label for="mediaFile">Choose audio, video or image</label><input id="mediaFile" type="file" accept="audio/*,video/*,image/*"></div><div id="mediaPreview" class="result">Choose a local file to preview it.</div>`;
+ case 'screen':return `<p class="muted">Screen capture requires a secure context (HTTPS or localhost) and browser permission. Recording stays in this browser session.</p><button class="btn" data-act="screen-start">Start screen recording</button><button class="btn alt" data-act="screen-stop">Stop & download</button><div id="screenStatus" class="result">Not recording.</div>`;
+ case 'speed':return `<p class="muted">A lightweight latency and download test using a public test file. Results vary by device, server and network conditions; this is not a certified ISP speed test.</p><button class="btn" data-act="speed">Run quick test</button>${result()}`;
+ case 'world':return `${selectField('Time zone','timeZone',[['Asia/Dhaka','Dhaka'],['Asia/Kolkata','Kolkata'],['Asia/Dubai','Dubai'],['Asia/Riyadh','Riyadh'],['Europe/London','London'],['Europe/Paris','Paris'],['America/New_York','New York'],['America/Los_Angeles','Los Angeles'],['Asia/Tokyo','Tokyo'],['Australia/Sydney','Sydney']])}<div class="big-display" id="worldClock">--:--:--</div><div id="worldDate" class="muted"></div>`;
+ case 'days':return `<div class="row">${field('Start date','daysA','date')}${field('End date','daysB','date','',localISODate())}</div><button class="btn" data-act="days">Calculate difference</button>${result()}`;
+ case 'gold':return `<div class="row">${field('Gold price per bhori (৳)','goldPrice','number','120000')}${field('Weight (bhori)','goldBhori','number','1','1')}</div><div class="row">${field('Making charge per bhori (৳)','goldMaking','number','0','0')}${field('VAT (%)','goldVat','number','5','0')}</div><button class="btn" data-act="gold">Calculate value</button>${result()}<p class="muted">This is a user-input estimate. Verify live gold prices and applicable charges independently.</p>`;
+ case 'gpa':return `<div id="gpaRows">${gpaRow()}${gpaRow()}</div><button class="btn alt" data-act="gpa-add">+ Add subject</button><button class="btn" data-act="gpa">Calculate CGPA</button>${result()}`;
+ case 'settings':return `<p class="muted">AzadDesk stores notes and transaction records in this browser. An API key saved here is not encrypted and should not be embedded in a public copy of this file.</p>${field('Gemini API key','settingsKey','password','Optional API key',store.get('aiKey',''))}<button class="btn" data-act="settings-save">Save local API key</button><div class="action-row"><button class="btn alt" data-act="backup-export">Export backup</button><label class="btn alt" for="backupFile">Import backup</label><input id="backupFile" type="file" accept="application/json" style="display:none"></div><div class="action-row"><button class="btn danger" data-act="clear-data">Clear saved notes & transactions</button></div>${result()}`;
+ }
+}
+function gpaRow(){return `<div class="row gpa-row"><div class="field"><label>Credit</label><input class="gpa-credit" type="number" min="0" step=".5" value="3"></div><div class="field"><label>Grade point (0–4)</label><input class="gpa-point" type="number" min="0" max="4" step=".01" value="4"></div></div>`}
+function initTool(id){
+ if(id==='dailyincome')initDailyIncome();
+ if(id==='converter'){
+  const uni=$('#uniText'),bij=$('#bijoyText');
+  const counts=()=>{$('#uniCount').textContent=uni.value.length+' chars';$('#bijCount').textContent=bij.value.length+' chars'};
+  uni.addEventListener('input',counts);bij.addEventListener('input',counts);
+  $('#convFile').addEventListener('change',async e=>{const f=e.target.files[0];if(f){uni.value=await f.text();counts();}});
+  counts();
+ }
+ if(id==='unit')updateUnits();
+ if(id==='calculator'||id==='scientific')renderCalcHistory();
+ if(id==='word')$('#wordText').addEventListener('input',updateWordStats);
+ if(id==='color')$('#colorPick').addEventListener('input',syncColor);
+ if(id==='image')$('#imageFile').addEventListener('change',previewImage);
+ if(id==='imagepdf')$('#pdfImages').addEventListener('change',previewPdfImages);
+ if(id==='media')$('#mediaFile').addEventListener('change',previewMedia);
+ if(id==='settings')$('#backupFile').addEventListener('change',importBackup);
+ if(id==='device')showDeviceInfo();
+ if(id==='notes')renderNotes();
+ if(id==='expense')renderTransactions();
+ if(id==='world'){tickWorld();window.worldTick=setInterval(tickWorld,1000)}
+ if(id==='typing')window.typingTimer=null;
+ if(id==='tts')loadVoices();
+ if(id==='gpa'){}
+}
+function updateUnits(){
+ const groups={length:[['m','Meter'],['km','Kilometer'],['cm','Centimeter'],['mm','Millimeter'],['mi','Mile'],['ft','Foot'],['in','Inch']],weight:[['kg','Kilogram'],['g','Gram'],['mg','Milligram'],['lb','Pound'],['oz','Ounce']],area:[['m2','Square meter'],['km2','Square kilometer'],['ft2','Square foot'],['acre','Acre'],['ha','Hectare']],temperature:[['C','Celsius'],['F','Fahrenheit'],['K','Kelvin']]};
+ const set=()=>{const g=groups[$('#unitType').value];for(const id of ['unitFrom','unitTo'])$(('#'+id)).innerHTML=g.map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('')};
+ $('#unitType').addEventListener('change',set);set();
+}
+function convertUnit(v,cat,from,to){
+ const factors={length:{m:1,km:1000,cm:.01,mm:.001,mi:1609.344,ft:.3048,in:.0254},weight:{kg:1,g:.001,mg:.000001,lb:.45359237,oz:.0283495231},area:{m2:1,km2:1e6,ft2:.09290304,acre:4046.8564224,ha:10000}};
+ if(cat==='temperature'){let c=from==='C'?v:from==='F'?(v-32)*5/9:v-273.15;return to==='C'?c:to==='F'?c*9/5+32:c+273.15}
+ return v*factors[cat][from]/factors[cat][to];
+}
+function updateWordStats(){const t=$('#wordText').value,words=t.trim()?t.trim().split(/\s+/u).length:0,stats=[words,t.length,t.replace(/\s/g,'').length,(t.match(/[.!?।]+/g)||[]).length];stats.forEach((v,i)=>$('#ws'+i).textContent=v)}
+function syncColor(){const h=$('#colorPick').value;$('#colorHex').value=h;const n=parseInt(h.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;$('#colorRgb').value=`rgb(${r}, ${g}, ${b})`;let rr=r/255,gg=g/255,bb=b/255,max=Math.max(rr,gg,bb),min=Math.min(rr,gg,bb),d=max-min,hue=0,s=0,l=(max+min)/2;if(d){s=d/(1-Math.abs(2*l-1));switch(max){case rr:hue=((gg-bb)/d)%6;break;case gg:hue=(bb-rr)/d+2;break;default:hue=(rr-gg)/d+4}hue*=60;if(hue<0)hue+=360}$('#colorHsl').value=`hsl(${Math.round(hue)}, ${Math.round(s*100)}%, ${Math.round(l*100)}%)`}
+function showDeviceInfo(){const ua=navigator.userAgent;$('#deviceInfo').innerHTML=`<strong>Platform:</strong> ${esc(navigator.platform||'Unknown')}<br><strong>Language:</strong> ${esc(navigator.language)}<br><strong>Screen:</strong> ${screen.width} × ${screen.height}<br><strong>Viewport:</strong> ${innerWidth} × ${innerHeight}<br><strong>Online:</strong> ${navigator.onLine?'Yes':'No'}<br><strong>Cookies:</strong> ${navigator.cookieEnabled?'Enabled':'Disabled'}<br><strong>User agent:</strong><br>${esc(ua)}`}
+function renderNotes(){const notes=store.get('notes',[]);const q=($('#noteSearch')?.value||'').toLowerCase();$('#noteList').innerHTML=notes.filter(n=>(n.title+n.body).toLowerCase().includes(q)).map(n=>`<div class="list-item"><span><b>${esc(n.title)}</b><br><small>${esc(n.body.slice(0,90))}</small></span><button data-note-delete="${n.id}">DELETE</button></div>`).join('')||'<p class="muted">No saved notes yet.</p>'}
+function renderTransactions(){const tx=store.get('transactions',[]),inc=tx.filter(x=>x.type==='income').reduce((a,b)=>a+b.amount,0),exp=tx.filter(x=>x.type==='expense').reduce((a,b)=>a+b.amount,0);$('#balTotal').textContent='৳'+fmt(inc-exp);$('#incTotal').textContent='৳'+fmt(inc);$('#expTotal').textContent='৳'+fmt(exp);$('#txnCount').textContent=tx.length;$('#txnList').innerHTML=tx.slice().reverse().map(t=>`<div class="list-item"><span>${esc(t.desc)} · ${esc(t.date)}<br><small>${t.type.toUpperCase()}</small></span><b style="color:${t.type==='income'?'var(--green)':'var(--pink)'}">৳${fmt(t.amount)}</b><button data-txn-delete="${t.id}">×</button></div>`).join('')||'<p class="muted">No transactions yet.</p>'}
+function loadVoices(){if(!('speechSynthesis'in window))return;const fill=()=>{$('#ttsVoice').innerHTML='<option value="">Default device voice</option>'+speechSynthesis.getVoices().map((v,i)=>`<option value="${i}">${esc(v.name)} (${esc(v.lang)})</option>`).join('')};fill();speechSynthesis.onvoiceschanged=fill}
+let typingState={start:0,active:false,interval:null};
+function updateTyping(){const input=$('#typingInput').value,target=$('#typingPrompt').textContent;let correct=0;for(let i=0;i<input.length;i++)if(input[i]===target[i])correct++;const elapsed=Math.max(1,(Date.now()-typingState.start)/60000);$('#typeWpm').textContent=Math.round((input.trim()?input.trim().split(/\s+/).length:0)/elapsed);$('#typeErrors').textContent=input.length-correct;$('#typeAccuracy').textContent=(input.length?Math.round(correct/input.length*100):100)+'%'}
+function stopTyping(){typingState.active=false;clearInterval(typingState.interval);typingState.interval=null;$('#typingInput').disabled=true}
+$('#modalBody').addEventListener('input',e=>{if(e.target.id==='typingInput')updateTyping();if(e.target.id==='noteSearch')renderNotes()});
+$('#modalBody').addEventListener('click',async e=>{
+ const btn=e.target.closest('[data-act],[data-note-delete],[data-txn-delete],[data-calc],[data-income-delete],[data-income-history-edit],[data-income-history-download]');if(!btn)return;
+ if(btn.dataset.incomeDelete!==undefined){const rows=incomeRowsData();rows.splice(Number(btn.dataset.incomeDelete),1);renderIncomeRows(rows);saveToolFields('dailyincome');return}
+ if(btn.dataset.incomeHistoryEdit){const rec=readIncomeHistory()[btn.dataset.incomeHistoryEdit];if(rec){loadIncomeRecord(rec);$('#incomeHistoryPanel').hidden=true;toast('পুরনো ইনভয়েস সম্পাদনার জন্য খোলা হয়েছে')}return}
+ if(btn.dataset.incomeHistoryDownload){const rec=readIncomeHistory()[btn.dataset.incomeHistoryDownload];if(rec)exportDailyIncomePNG(rec);return}
+ if(btn.dataset.noteDelete){store.set('notes',store.get('notes',[]).filter(n=>n.id!==btn.dataset.noteDelete));renderNotes();return}
+ if(btn.dataset.txnDelete){store.set('transactions',store.get('transactions',[]).filter(n=>n.id!==btn.dataset.txnDelete));renderTransactions();return}
+ if(btn.dataset.calc){calcKey(btn.dataset.calc);return}
+ const a=btn.dataset.act;
+ try{
+ switch(a){
+ case 'conv-to-bijoy':{if(typeof unicodeToBijoy!=='function')throw Error('Bijoy engine did not load. Check your internet connection and reload.');const v=$('#uniText').value;if(!v.trim())throw Error('ইউনিকোড বক্সে বাংলা লেখা দিন।');$('#bijoyText').value=unicodeToBijoy(v);$('#bijCount').textContent=$('#bijoyText').value.length+' chars';$('#convStatus').textContent='Unicode → Bijoy complete · Bijoy 2000 / SutonnyMJ';toast('Unicode converted to Bijoy');break}
+ case 'conv-to-unicode':{if(typeof bijoyToUnicode!=='function')throw Error('Bijoy engine did not load. Check your internet connection and reload.');const v=$('#bijoyText').value;if(!v.trim())throw Error('বিজয় বক্সে লেখা দিন।');$('#uniText').value=bijoyToUnicode(v);$('#uniCount').textContent=$('#uniText').value.length+' chars';$('#convStatus').textContent='Bijoy → Unicode complete';toast('Bijoy converted to Unicode');break}
+ case 'conv-sample':$('#uniText').value='আমি বাংলায় গান গাই। বাংলাদেশ আমার প্রিয় মাতৃভূমি।';$('#bijoyText').value='';$('#uniCount').textContent=$('#uniText').value.length+' chars';break;
+ case 'conv-swap':{let x=$('#uniText').value;$('#uniText').value=$('#bijoyText').value;$('#bijoyText').value=x;$('#uniCount').textContent=$('#uniText').value.length+' chars';$('#bijCount').textContent=$('#bijoyText').value.length+' chars';break}
+ case 'conv-paste-uni':$('#uniText').value=await navigator.clipboard.readText();$('#uniCount').textContent=$('#uniText').value.length+' chars';break;
+ case 'conv-paste-bij':$('#bijoyText').value=await navigator.clipboard.readText();$('#bijCount').textContent=$('#bijoyText').value.length+' chars';break;
+ case 'conv-copy-uni':await copyText($('#uniText').value);toast('Unicode copied');break;
+ case 'conv-copy-bij':await copyText($('#bijoyText').value);toast('Bijoy codes copied');break;
+ case 'conv-clear-uni':$('#uniText').value='';$('#uniCount').textContent='0 chars';break;
+ case 'conv-clear-bij':$('#bijoyText').value='';$('#bijCount').textContent='0 chars';break;
+ case 'conv-clear-all':$('#uniText').value='';$('#bijoyText').value='';$('#uniCount').textContent='0 chars';$('#bijCount').textContent='0 chars';$('#convStatus').textContent='Cleared';break;
+ case 'conv-download':{let text=$('#bijoyText').value||$('#uniText').value;if(!text)throw Error('There is no text to download');downloadBlob(text,'azaddesk-converted.txt','text/plain;charset=utf-8');break}
+ case 'age':{let parts=ageParts(parseDMY($('#birth').value),parseDMY($('#asof').value));showResult(`<strong>আপনার বয়স: ${parts.y} বছর ${parts.m} মাস ${parts.d} দিন</strong><br><small>হিসাবের তারিখ: ${esc($('#asof').value)} · আজকের তারিখ ডিভাইসের সিস্টেম ক্লক থেকে নেওয়া হয়েছে।</small>`);break}
+ case 'parentchild':{let m=parseDMY($('#motherDob').value),c=parseDMY($('#childDob').value);if(new Date(m+'T00:00:00')>=new Date(c+'T00:00:00'))throw Error('মায়ের জন্মতারিখ সন্তানের জন্মতারিখের আগে হতে হবে।');let p=ageParts(m,c);showResult(`<strong>মা ও সন্তানের বয়সের পার্থক্য: ${p.y} বছর ${p.m} মাস ${p.d} দিন</strong>`);break}
+ case 'income-add-row':{const rows=incomeRowsData();rows.push({service:'জন্ম নিবন্ধন',amount:''});renderIncomeRows(rows);saveIncomeSnapshot();saveToolFields('dailyincome');break}
+ case 'income-clear-rows':{if(!confirm('আজকের সব আয়ের সারি মুছে ফেলবেন?'))break;renderIncomeRows([{service:'',amount:''}]);$('#incomeNote').value='';saveToolFields('dailyincome');break}
+ case 'income-export-png':{saveIncomeSnapshot();exportDailyIncomePNG();saveToolFields('dailyincome');break}
+ case 'income-history-toggle':{toggleIncomeHistory();break}
+ case 'income-return-today':{returnToTodayIncome();$('#incomeHistoryPanel').hidden=true;break}
+ case 'numberwords':{let n=Number($('#amountWords').value);if(!Number.isFinite(n)||n<0||n>9999999999)throw Error('০ থেকে ৯,৯৯৯,৯৯৯,৯৯৯.৯৯ এর মধ্যে সঠিক অঙ্ক দিন।');let whole=Math.floor(n),paisa=Math.round((n-whole)*100);let words=numberToBanglaWords(whole)+(paisa?' টাকা '+numberToBanglaWords(paisa)+' পয়সা':' টাকা মাত্র');showResult(`<strong>${esc(words)}</strong>`);$('#result').dataset.copy=words;break}
+ case 'copy-numberwords':{let v=$('#result')?.dataset.copy||'';if(!v)throw Error('আগে টাকার অঙ্ক লিখে ফলাফল তৈরি করুন।');await copyText(v);toast('বাংলা কথায় ফলাফল কপি হয়েছে');break}
+ case 'receipt-preview':case 'receipt-print':{let html=buildReceipt();$('#receiptResult').innerHTML=html;if(a==='receipt-print')printDocument(html,'মানি রিসিট');break}
+ case 'letter-preview':case 'letter-print':{let html=buildOfficeLetter();$('#letterResult').innerHTML=html;if(a==='letter-print')printDocument(html,'অফিস আবেদন');break}
+ case 'datecalc':{let d=new Date($('#baseDate').value+'T12:00:00'),sign=$('#dateOp').value==='add'?1:-1;if(isNaN(+d))throw Error('Choose a base date.');d.setFullYear(d.getFullYear()+sign*(+$('#dy').value||0));d.setMonth(d.getMonth()+sign*(+$('#dm').value||0));d.setDate(d.getDate()+sign*(+$('#dd').value||0));showResult(`New date: <strong>${d.toLocaleString()}</strong>`);break}
+ case 'dateview':{let d=new Date($('#calendarDate').value+'T12:00:00');if(isNaN(+d))throw Error('Select a valid date');showResult(`<strong>English:</strong> ${d.toLocaleDateString('en-GB',{dateStyle:'full'})}<br><strong>বাংলা:</strong> ${d.toLocaleDateString('bn-BD-u-ca-beng',{dateStyle:'full'})}<br><strong>Hijri:</strong> ${d.toLocaleDateString('en-US-u-ca-islamic',{dateStyle:'full'})}`);break}
+ case 'unit':{let v=+$('#unitValue').value;if(!Number.isFinite(v))throw Error('Enter a number');showResult(`<strong>${fmt(convertUnit(v,$('#unitType').value,$('#unitFrom').value,$('#unitTo').value))}</strong> ${$('#unitTo').selectedOptions[0].text}`);break}
+ case 'bmi':{let w=+$('#weight').value,h=+$('#height').value/100;if(w<=0||h<=0)throw Error('Enter valid height and weight');let n=w/(h*h),label=n<18.5?'Underweight':n<25?'Normal range':n<30?'Overweight':'Obesity range';showResult(`BMI: <strong>${n.toFixed(1)}</strong><br>Category: <strong>${label}</strong><br><small>This is a screening estimate, not a diagnosis.</small>`);break}
+ case 'emi':{let p=+$('#loan').value,r=(+$('#rate').value||0)/1200,n=+$('#months').value;if(p<=0||n<=0)throw Error('Enter a positive loan and term.');let emi=r?p*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1):p/n;showResult(`Monthly EMI: <strong>৳${fmt(emi)}</strong><br>Total payment: ৳${fmt(emi*n)}<br>Total interest: ৳${fmt(emi*n-p)}`);break}
+ case 'zakat':{let n=+$('#nisab').value,net=(+$('#cash').value||0)+(+$('#metals').value||0)+(+$('#assets').value||0)-(+$('#debts').value||0);if(n<=0)throw Error('Enter a positive nisab value.');showResult(`Net zakatable assets: <strong>৳${fmt(Math.max(0,net))}</strong><br>${net>=n?`Estimated 2.5%: <strong>৳${fmt(net*.025)}</strong>`:'Entered net assets are below the entered nisab amount.'}`);break}
+ case 'currency':{let amount=+$('#currencyAmount').value,from=$('#currencyFrom').value,to=$('#currencyTo').value;if(amount<0)throw Error('Enter a non-negative amount');const data=await fetch(`https://api.frankfurter.dev/v1/latest?base=${from}&symbols=${to}`).then(r=>{if(!r.ok)throw Error('Exchange rate service unavailable');return r.json()});let rate=from===to?1:data.rates[to];if(!rate)throw Error('Rate not available for selected currency');showResult(`${fmt(amount)} ${from} = <strong>${fmt(amount*rate)} ${to}</strong><br><small>Rate: ${rate} · Date: ${data.date}</small>`);break}
+ case 'copy-calc':await copyText($('#calcDisplay').textContent);toast('Result copied');break;
+ case 'clear-calc-history':store.set('calcHistory',[]);renderCalcHistory();toast('History cleared');break;
+ case 'copy-word':await copyText($('#wordText').value);toast('Text copied');break;
+ case 'typing-start':stopTyping();typingState={start:Date.now(),active:true,interval:null};$('#typingInput').value='';$('#typingInput').disabled=false;$('#typingInput').focus();let sec=Math.max(10,Math.min(600,+$('#typingSeconds').value||60));$('#typeTime').textContent=sec;typingState.interval=setInterval(()=>{let left=Math.max(0,sec-Math.floor((Date.now()-typingState.start)/1000));$('#typeTime').textContent=left;updateTyping();if(!left){stopTyping();showResult('Time is up. Your test has finished.')}},250);break;
+ case 'typing-stop':stopTyping();updateTyping();break;
+ case 'speak':{if(!('speechSynthesis'in window))throw Error('Speech synthesis is not supported in this browser');let u=new SpeechSynthesisUtterance($('#ttsText').value);u.rate=Math.max(.5,Math.min(2,+$('#ttsRate').value||1));u.pitch=Math.max(.5,Math.min(2,+$('#ttsPitch').value||1));let idx=$('#ttsVoice').value;if(idx!=='')u.voice=speechSynthesis.getVoices()[+idx];speechSynthesis.cancel();speechSynthesis.speak(u);break}
+ case 'tts-pause':if(speechSynthesis.speaking){speechSynthesis.paused?speechSynthesis.resume():speechSynthesis.pause()}break;
+ case 'tts-stop':speechSynthesis.cancel();break;
+ case 'stt-start':{let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)throw Error('Speech recognition is not supported in this browser. Try Chrome.');recognition=new SR();recognition.lang='bn-BD';recognition.continuous=true;recognition.interimResults=true;recognition.onresult=e=>{let txt='';for(let i=0;i<e.results.length;i++)txt+=e.results[i][0].transcript+' ';$('#sttText').value=txt};recognition.onerror=e=>showResult('Recognition error: '+esc(e.error));recognition.start();showResult('Microphone is listening.');break}
+ case 'stt-stop':if(recognition){recognition.stop();recognition=null}break;
+ case 'copy-stt':await copyText($('#sttText').value);toast('Copied');break;
+ case 'ai-run':{let key=$('#aiKey').value.trim(),model=$('#aiModel').value.trim(),prompt=$('#aiText').value;if(!key||!model||!prompt)throw Error('Add an API key, model and input text.');store.set('aiKey',key);$('#aiOutput').textContent='Working...';let task=$('#aiTask').value;let resp=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:`${task}. Keep meaning accurate. Text:\n${prompt}`}]}]})});let data=await resp.json();if(!resp.ok)throw Error(data.error?.message||'AI request failed');$('#aiOutput').textContent=data.candidates?.[0]?.content?.parts?.map(p=>p.text||'').join('\n')||'No text returned.';break}
+ case 'copy-ai':await copyText($('#aiOutput').textContent);toast('AI result copied');break;
+ case 'note-save':{let title=$('#noteTitle').value.trim()||'Untitled note',body=$('#noteBody').value.trim();if(!body)throw Error('Write something before saving.');let notes=store.get('notes',[]);notes.unshift({id:crypto.randomUUID?.()||String(Date.now()),title,body,at:Date.now()});store.set('notes',notes);renderNotes();toast('Note saved on this device');break}
+ case 'note-clear':$('#noteTitle').value='';$('#noteBody').value='';break;
+ case 'watch-start':if(stopwatchTick){clearInterval(stopwatchTick);stopwatchTick=null;stopwatchElapsed+=Date.now()-stopwatchStart}else{stopwatchStart=Date.now();stopwatchTick=setInterval(updateWatch,50)}break;
+ case 'watch-lap':{let v=$('#watchDisplay').textContent;$('#lapList').insertAdjacentHTML('afterbegin',`<div class="list-item">Lap ${$('#lapList').children.length+1}<b>${v}</b></div>`);break}
+ case 'watch-reset':clearInterval(stopwatchTick);stopwatchTick=null;stopwatchElapsed=0;$('#watchDisplay').textContent='00:00.00';$('#lapList').innerHTML='';break;
+ case 'timer-start':startTimer();break;
+ case 'timer-reset':clearInterval(timerInterval);timerInterval=null;$('#timerDisplay').textContent='00:00';break;
+ case 'random':{let items=$('#randomNames').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);if(!items.length)throw Error('Enter at least one choice');showResult(`Selected: <strong style="font-size:22px">${esc(items[Math.floor(Math.random()*items.length)])}</strong>`);break}
+ case 'random-sample':$('#randomNames').value='Azad\nAdnan\nSifat\nNayeem\nRafi';break;
+ case 'txn-add':{let amount=+$('#txnAmount').value,desc=$('#txnDesc').value.trim();if(amount<=0||!desc)throw Error('Enter a description and positive amount');let tx=store.get('transactions',[]);tx.push({id:Date.now().toString(),amount,desc,date:$('#txnDate').value,type:$('#txnType').value});store.set('transactions',tx);renderTransactions();toast('Transaction saved');break}
+ case 'txn-export':{let rows=[['date','type','description','amount'],...store.get('transactions',[]).map(x=>[x.date,x.type,x.desc,x.amount])];downloadBlob(rows.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\n'),'azaddesk-transactions.csv','text/csv');break}
+ case 'invoice-preview':makeInvoice(false);break;
+ case 'invoice-print':makeInvoice(true);break;
+ case 'copy-hex':await copyText($('#colorHex').value);toast('HEX copied');break;
+ case 'json-format':case 'json-minify':{let x=JSON.parse($('#jsonInput').value);$('#jsonOutput').textContent=a==='json-format'?JSON.stringify(x,null,2):JSON.stringify(x);break}
+ case 'json-copy':await copyText($('#jsonOutput').textContent);toast('JSON copied');break;
+ case 'diff':{let old=$('#diffOld').value.split('\n'),neu=$('#diffNew').value.split('\n'),max=Math.max(old.length,neu.length),out=[];for(let i=0;i<max;i++){if(old[i]===neu[i])out.push('  '+(old[i]??''));else{if(old[i]!==undefined)out.push('- '+old[i]);if(neu[i]!==undefined)out.push('+ '+neu[i])}}$('#diffOutput').textContent=out.join('\n')||'No differences.';break}
+ case 'seo':{let escAttr=s=>String(s).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');let title=escAttr($('#seoTitle').value),desc=escAttr($('#seoDesc').value),keys=escAttr($('#seoKeys').value),author=escAttr($('#seoAuthor').value),url=escAttr($('#seoUrl').value),img=escAttr($('#seoImage').value);$('#seoOutput').textContent=`<title>${title}</title>\n<meta name="description" content="${desc}">\n<meta name="keywords" content="${keys}">\n<meta name="author" content="${author}">\n<link rel="canonical" href="${url}">\n<meta property="og:title" content="${title}">\n<meta property="og:description" content="${desc}">\n<meta property="og:url" content="${url}">\n<meta property="og:image" content="${img}">`;break}
+ case 'encrypt':await encryptText(a==='encrypt');break;
+ case 'qr':{let text=$('#qrText').value.trim();if(!text)throw Error('Enter text or a URL');let src='https://api.qrserver.com/v1/create-qr-code/?size=260x260&data='+encodeURIComponent(text);$('#qrPreview').innerHTML=`<img src="${src}" alt="Generated QR code"><br><a class="btn alt" href="${src}" target="_blank" rel="noopener">Open QR image ↗</a>`;break}
+ case 'weather':await getWeather();break;
+ case 'prayer':await getPrayer();break;
+ case 'map':{let q=$('#mapPlace').value.trim(),dest=$('#mapDestination').value.trim();if(!q)throw Error('Enter a place');let url=dest?`https://www.google.com/maps/dir/${encodeURIComponent(q)}/${encodeURIComponent(dest)}`:`https://www.google.com/maps/search/${encodeURIComponent(q)}`;window.open(url,'_blank','noopener');break}
+ case 'device-refresh':showDeviceInfo();break;
+ case 'image-process':processImage();break;
+ case 'image-pdf':printImages();break;
+ case 'screen-start':await startScreenRecord();break;
+ case 'screen-stop':if(screenRecorder?.state==='recording')screenRecorder.stop();else toast('No active recording');break;
+ case 'speed':await speedCheck();break;
+ case 'days':{let a=new Date($('#daysA').value+'T00:00:00'),b=new Date($('#daysB').value+'T00:00:00');if(isNaN(+a)||isNaN(+b))throw Error('Select both dates');showResult(`Difference: <strong>${Math.abs(Math.round((b-a)/86400000)).toLocaleString()} days</strong>`);break}
+ case 'gold':{let price=+$('#goldPrice').value,bhori=+$('#goldBhori').value,making=+$('#goldMaking').value,vat=+$('#goldVat').value;if(price<=0||bhori<0)throw Error('Enter valid values');let base=(price+making)*bhori,total=base*(1+vat/100);showResult(`Estimated total: <strong>৳${fmt(total)}</strong><br>Gold value + making: ৳${fmt(base)}<br>VAT: ${vat}%`);break}
+ case 'gpa-add':$('#gpaRows').insertAdjacentHTML('beforeend',gpaRow());break;
+ case 'settings-save':store.set('aiKey',$('#settingsKey').value.trim());showResult('API key saved in this browser only.');break;
+ case 'backup-export':{let data={notes:store.get('notes',[]),transactions:store.get('transactions',[]),saved:store.get('saved',[]),calcHistory:store.get('calcHistory',[])};downloadBlob(JSON.stringify(data,null,2),'azaddesk-backup.json','application/json');break}
+ case 'clear-data':if(confirm('Delete locally saved notes and transactions from this browser?')){store.set('notes',[]);store.set('transactions',[]);showResult('Saved notes and transactions cleared.');}break;
+ case 'gpa':{let credits=$$('.gpa-credit'),points=$$('.gpa-point'),c=0,s=0;credits.forEach((x,i)=>{let cr=+x.value,pt=+points[i].value;if(cr>0&&pt>=0&&pt<=4){c+=cr;s+=cr*pt}});if(!c)throw Error('Enter at least one valid credit value');showResult(`Weighted CGPA: <strong>${(s/c).toFixed(2)}</strong> / 4.00`);break}
+ }
+ }catch(err){showResult(`<span style="color:var(--red)">⚠ ${esc(err.message||'Something went wrong')}</span>`)}
+});
+
+function ageParts(from,to){if(!from||!to)throw Error('দুটি তারিখই নির্বাচন করুন।');let b=new Date(from+'T00:00:00'),d=new Date(to+'T00:00:00');if(isNaN(+b)||isNaN(+d)||b>d)throw Error('সঠিক জন্মতারিখ ও হিসাবের তারিখ দিন।');let y=d.getFullYear()-b.getFullYear(),m=d.getMonth()-b.getMonth(),day=d.getDate()-b.getDate();if(day<0){m--;day+=new Date(d.getFullYear(),d.getMonth(),0).getDate()}if(m<0){y--;m+=12}return {y,m,d:day}}
+function numberToBanglaWords(value){const words=['শূন্য','এক','দুই','তিন','চার','পাঁচ','ছয়','সাত','আট','নয়','দশ','এগারো','বারো','তেরো','চৌদ্দ','পনেরো','ষোলো','সতেরো','আঠারো','উনিশ','বিশ','একুশ','বাইশ','তেইশ','চব্বিশ','পঁচিশ','ছাব্বিশ','সাতাশ','আঠাশ','ঊনত্রিশ','ত্রিশ','একত্রিশ','বত্রিশ','তেত্রিশ','চৌত্রিশ','পঁয়ত্রিশ','ছত্রিশ','সাঁইত্রিশ','আটত্রিশ','ঊনচল্লিশ','চল্লিশ','একচল্লিশ','বিয়াল্লিশ','তেতাল্লিশ','চুয়াল্লিশ','পঁয়তাল্লিশ','ছেচল্লিশ','সাতচল্লিশ','আটচল্লিশ','ঊনপঞ্চাশ','পঞ্চাশ','একান্ন','বাহান্ন','তিপ্পান্ন','চুয়ান্ন','পঞ্চান্ন','ছাপ্পান্ন','সাতান্ন','আটান্ন','ঊনষাট','ষাট','একষট্টি','বাষট্টি','তেষট্টি','চৌষট্টি','পঁয়ষট্টি','ছেষট্টি','সাতষট্টি','আটষট্টি','ঊনসত্তর','সত্তর','একাত্তর','বাহাত্তর','তিয়াত্তর','চুয়াত্তর','পঁচাত্তর','ছিয়াত্তর','সাতাত্তর','আটাত্তর','ঊনআশি','আশি','একাশি','বিরাশি','তিরাশি','চুরাশি','পঁচাশি','ছিয়াশি','সাতাশি','আটাশি','ঊননব্বই','নব্বই','একানব্বই','বিরানব্বই','তিরানব্বই','চুরানব্বই','পঁচানব্বই','ছিয়ানব্বই','সাতানব্বই','আটানব্বই','নিরানব্বই'];function under1000(n){let h=Math.floor(n/100),r=n%100;return (h?words[h]+'শ':'')+(h&&r?' ':'')+(r?words[r]:'')}if(value===0)return words[0];let units=[[10000000,'কোটি'],[100000,'লক্ষ'],[1000,'হাজার'],[100,'শত']];let out=[];for(let [v,label] of units){let q=Math.floor(value/v);if(q){out.push((q<100?words[q]:under1000(q))+' '+label);value%=v}}if(value)out.push(words[value]);return out.join(' ')}
+function printDocument(html,title){let w=window.open('','_blank');if(!w)throw Error('প্রিন্ট করার জন্য browser pop-up অনুমতি দিন।');w.document.write(`<!doctype html><html lang="bn"><head><meta charset="utf-8"><title>${esc(title)}</title><style>body{font-family:Arial,'Noto Sans Bengali',sans-serif;color:#111;padding:35px;line-height:1.8}h2{text-align:center}table{width:100%;border-collapse:collapse}td,th{border:1px solid #777;padding:8px}@media print{body{padding:12mm}}</style></head><body>${html}</body></html>`);w.document.close();w.focus();w.print()}
+function buildReceipt(){let amount=+$('#rcAmount').value;if(!$('#rcBusiness').value.trim()||!$('#rcCustomer').value.trim()||!Number.isFinite(amount)||amount<=0)throw Error('প্রতিষ্ঠানের নাম, গ্রাহকের নাম ও সঠিক টাকার পরিমাণ দিন।');return `<div style="background:#fff;color:#111;padding:20px;border:1px solid #aaa"><h2>${esc($('#rcBusiness').value)}</h2><h3 style="text-align:center">মানি রিসিট</h3><p>রসিদ নং: ${esc($('#rcNo').value)}　　তারিখ: ${esc($('#rcDate').value)}</p><p>গ্রহণ করা হলো: <b>${esc($('#rcCustomer').value)}</b> এর নিকট হতে</p><p>বাবদ: ${esc($('#rcPurpose').value)}</p><h2>৳ ${fmt(amount)}</h2><p>পরিশোধের মাধ্যম: ${esc($('#rcMethod').selectedOptions[0].text)}</p><p style="margin-top:55px;text-align:right">স্বাক্ষর: ${esc($('#rcReceived').value||'________________')}</p></div>`}
+function buildOfficeLetter(){let to=$('#olTo').value.trim(),sub=$('#olSubject').value.trim(),body=$('#olBody').value.trim(),name=$('#olName').value.trim();if(!to||!sub||!body||!name)throw Error('প্রাপক, বিষয়, বিবরণ ও আবেদনকারীর নাম পূরণ করুন।');return `<div style="background:#fff;color:#111;padding:24px;line-height:2"><p>তারিখ: ${esc($('#olDate').value)}</p><p>বরাবর,<br>${esc(to)}</p><p><b>বিষয়: ${esc(sub)}</b></p><p>জনাব,</p><p style="white-space:pre-wrap;text-indent:35px">${esc(body)}</p><p>অতএব, মহোদয়ের নিকট বিনীত আবেদন, উপরোক্ত বিষয়টি সদয় বিবেচনা করে প্রয়োজনীয় ব্যবস্থা গ্রহণ করবেন।</p><p style="margin-top:35px">বিনীত নিবেদক,<br>${esc(name)}<br>${esc($('#olAddress').value)}</p></div>`}
+function showResult(html){let el=$('#result');if(el)el.innerHTML=html}
+function importBackup(e){const f=e.target.files[0];if(!f)return;const reader=new FileReader();reader.onload=()=>{try{const d=JSON.parse(reader.result);for(const k of ['notes','transactions','saved','calcHistory'])if(Array.isArray(d[k]))store.set(k,d[k]);showResult('Backup imported into this browser.');toast('Backup restored');}catch{showResult('<span style="color:var(--red)">Invalid backup file.</span>')}};reader.readAsText(f)}
+function calcKey(k){const display=$('#calcDisplay');if(!display)return;if(k==='AC')calcExpression='';else if(k==='DEL')calcExpression=calcExpression.slice(0,-1);else if(k==='='){try{let expr=calcExpression.replaceAll('×','*').replaceAll('÷','/').replaceAll('π',String(Math.PI)).replaceAll('^','**').replace(/(\d+(?:\.\d+)?)%/g,'($1/100)').replaceAll('√','Math.sqrt');if(!/^[0-9+\-*/().%\s*Math.sqrtPIE]+$/.test(expr))throw Error('Invalid expression');let result=Function('"use strict";return ('+expr+')')();if(!Number.isFinite(result))throw Error('Invalid result');store.set('calcHistory',[{expr:calcExpression,result},...store.get('calcHistory',[])].slice(0,12));calcExpression=String(Number(result.toPrecision(12)));renderCalcHistory()}catch(e){display.textContent='Error';calcExpression='';return}}else if(['sin','cos','tan','log','ln'].includes(k)){let n=Number(calcExpression);if(!Number.isFinite(n))n=0;let fn={sin:Math.sin,cos:Math.cos,tan:Math.tan,log:Math.log10,ln:Math.log}[k];let r=fn(k==='sin'||k==='cos'||k==='tan'?n*Math.PI/180:n);if(!Number.isFinite(r))throw Error('Invalid input');calcExpression=String(Number(r.toPrecision(12)))}else if(k==='√'){calcExpression='Math.sqrt('+calcExpression; }else calcExpression+=k;display.textContent=calcExpression||'0'}
+function renderCalcHistory(){let el=$('#calcHistory');if(el)el.innerHTML=store.get('calcHistory',[]).map(h=>`<div class="list-item"><span>${esc(h.expr)}</span><b>${esc(h.result)}</b></div>`).join('')}
+function updateWatch(){let ms=stopwatchElapsed+(stopwatchTick?Date.now()-stopwatchStart:0),m=Math.floor(ms/60000),s=Math.floor(ms%60000/1000),cs=Math.floor(ms%1000/10);$('#watchDisplay').textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}.${String(cs).padStart(2,'0')}`}
+function startTimer(){let total=(+$('#timerH').value*3600)+(+$('#timerM').value*60)+(+$('#timerS').value);if(total<=0)throw Error('Set a duration above zero');clearInterval(timerInterval);let end=Date.now()+total*1000;const tick=()=>{let left=Math.max(0,Math.ceil((end-Date.now())/1000));$('#timerDisplay').textContent=`${String(Math.floor(left/60)).padStart(2,'0')}:${String(left%60).padStart(2,'0')}`;if(!left){clearInterval(timerInterval);timerInterval=null;toast('Timer finished');if('Notification'in window&&Notification.permission==='granted')new Notification('AzadDesk timer finished')}};tick();timerInterval=setInterval(tick,250)}
+function makeInvoice(print){const business=$('#invBusiness').value||'Your Business',customer=$('#invCustomer').value||'Customer',lines=$('#invItems').value.split('\n').filter(Boolean).map(l=>{let p=l.split(',');return {name:p[0]?.trim()||'Item',qty:+p[1]||1,price:+p[2]||0}}),sub=lines.reduce((s,x)=>s+x.qty*x.price,0),disc=+$('#invDiscount').value||0,paid=+$('#invPaid').value||0,total=Math.max(0,sub-disc),due=total-paid;let html=`<h2>${esc(business)}</h2><p>Invoice ${esc($('#invNo').value)} · ${esc($('#invDate').value)}<br>Bill to: ${esc(customer)}</p><table style="width:100%;border-collapse:collapse;text-align:left"><tr><th>Item</th><th>Qty</th><th>Rate</th><th>Total</th></tr>${lines.map(x=>`<tr><td>${esc(x.name)}</td><td>${x.qty}</td><td>৳${fmt(x.price)}</td><td>৳${fmt(x.qty*x.price)}</td></tr>`).join('')}</table><hr><p>Subtotal: ৳${fmt(sub)}<br>Discount: ৳${fmt(disc)}<br><b>Total: ৳${fmt(total)}</b><br>Paid: ৳${fmt(paid)}<br>Due: ৳${fmt(due)}</p>`;$('#invoiceResult').innerHTML=html;if(print){let w=window.open('','_blank');if(!w)throw Error('Allow pop-ups to print the invoice');w.document.write(`<html><head><title>Invoice</title><style>body{font:15px Arial;padding:35px;color:#111}table td,th{border-bottom:1px solid #ddd;padding:10px}</style></head><body>${html}</body></html>`);w.document.close();w.print()}}
+async function copyText(text){if(navigator.clipboard&&isSecureContext)await navigator.clipboard.writeText(text);else{let t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}}
+async function encryptText(encrypt){if(!crypto.subtle)throw Error('Web Crypto requires HTTPS or localhost');let text=$('#cryptText').value,password=$('#cryptPassword').value;if(!password)throw Error('Enter a password');const enc=new TextEncoder(),dec=new TextDecoder(),material=await crypto.subtle.importKey('raw',enc.encode(password),'PBKDF2',false,['deriveKey']),salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),key=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:150000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);if(encrypt){let cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,enc.encode(text));$('#cryptText').value='AZD1.'+[salt,iv,new Uint8Array(cipher)].map(a=>btoa(String.fromCharCode(...a))).join('.')}else{let p=text.split('.');if(p.length!==4||p[0]!=='AZD1')throw Error('Invalid AzadDesk encrypted payload');let arr=p.slice(1).map(x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0))),k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:arr[0],iterations:150000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['decrypt']);let plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:arr[1]},k,arr[2]);$('#cryptText').value=dec.decode(plain)}toast(encrypt?'Encrypted successfully':'Decrypted successfully')}
+async function getWeather(){let city=$('#weatherCity').value.trim();if(!city)throw Error('Enter a city');showResult('Looking up city...');let geo=await fetch('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(city)+'&count=1&language=en&format=json').then(r=>r.json()),place=geo.results?.[0];if(!place)throw Error('City not found');let w=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${place.latitude}&longitude=${place.longitude}&current=temperature_2m,relative_humidity_2m,apparent_temperature,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min&timezone=auto`).then(r=>r.json());showResult(`<strong>${esc(place.name)}, ${esc(place.country)}</strong><br>Temperature: <strong>${w.current.temperature_2m}°C</strong> · Feels like ${w.current.apparent_temperature}°C<br>Humidity: ${w.current.relative_humidity_2m}% · Wind: ${w.current.wind_speed_10m} km/h<br>Today: ${w.daily.temperature_2m_min[0]}°C – ${w.daily.temperature_2m_max[0]}°C<br><small>Source: Open-Meteo</small>`)}
+async function getPrayer(){let city=$('#prayerCity').value.trim(),country=$('#prayerCountry').value;if(!city)throw Error('Enter a city');let d=new Date(),url=`https://api.aladhan.com/v1/timingsByCity/${d.getDate()}-${d.getMonth()+1}-${d.getFullYear()}?city=${encodeURIComponent(city)}&country=${encodeURIComponent(country)}&method=1`,data=await fetch(url).then(r=>r.json());if(data.code!==200)throw Error('Prayer time service unavailable');let t=data.data.timings;showResult(`<strong>${esc(city)} · ${data.data.date.readable}</strong><br>Fajr: ${t.Fajr}<br>Dhuhr: ${t.Dhuhr}<br>Asr: ${t.Asr}<br>Maghrib: ${t.Maghrib}<br>Isha: ${t.Isha}<br><small>Calculation method affects results. Verify with your local mosque.</small>`)}
+let chosenImage=null;
+function previewImage(e){let f=e.target.files[0];if(!f)return;chosenImage=f;let u=URL.createObjectURL(f),im=new Image();im.onload=()=>{$('#imgWidth').value=im.width;$('#imgHeight').value=im.height};im.src=u;$('#imagePreview').innerHTML=`<img class="preview-img" src="${u}" alt="Image preview">`}
+function processImage(){if(!chosenImage)throw Error('Select an image first');let im=new Image(),url=URL.createObjectURL(chosenImage);im.onload=()=>{let w=Math.max(1,+$('#imgWidth').value||im.width),h=Math.max(1,+$('#imgHeight').value||im.height);if($('#imgRatio').checked){let r=Math.min(w/im.width,h/im.height);w=Math.round(im.width*r);h=Math.round(im.height*r)}let c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);c.toBlob(blob=>{let a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download='azaddesk-resized.'+($('#imgFormat').value.split('/')[1]||'png');a.click();URL.revokeObjectURL(u)},$('#imgFormat').value,Math.max(.1,Math.min(1,+$('#imgQuality').value||.9)));URL.revokeObjectURL(url)};im.src=url}
+let pdfUrls=[];
+function previewPdfImages(e){pdfUrls.forEach(URL.revokeObjectURL);pdfUrls=[...e.target.files].map(URL.createObjectURL);$('#pdfPreview').innerHTML=pdfUrls.map((u,i)=>`<img src="${u}" style="width:65px;height:65px;object-fit:cover;margin:5px;border-radius:5px" alt="Page ${i+1}">`).join('')}
+function printImages(){if(!pdfUrls.length)throw Error('Choose at least one image');let w=window.open('','_blank');if(!w)throw Error('Allow pop-ups to create the PDF');w.document.write(`<html><head><title>AzadDesk Image PDF</title><style>body{margin:0}img{display:block;max-width:100%;max-height:95vh;margin:2vh auto;object-fit:contain;page-break-after:always}@page{margin:10mm}</style></head><body>${pdfUrls.map(u=>`<img src="${u}">`).join('')}<script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close()}
+function previewMedia(e){let f=e.target.files[0];if(!f)return;let u=URL.createObjectURL(f),type=f.type.split('/')[0];$('#mediaPreview').innerHTML=type==='image'?`<img class="preview-img" src="${u}" alt="Media preview">`:type==='audio'?`<audio controls src="${u}" style="width:100%"></audio>`:`<video controls src="${u}" style="width:100%;max-height:360px"></video>`}
+async function startScreenRecord(){if(!navigator.mediaDevices?.getDisplayMedia)throw Error('Screen recording is not supported here. Use HTTPS and a compatible desktop browser.');let stream=await navigator.mediaDevices.getDisplayMedia({video:true,audio:true});let chunks=[];screenRecorder=new MediaRecorder(stream);screenRecorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};screenRecorder.onstop=()=>{let blob=new Blob(chunks,{type:'video/webm'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='azaddesk-screen-recording.webm';a.click();stream.getTracks().forEach(t=>t.stop());$('#screenStatus').textContent='Recording saved.'};screenRecorder.start();$('#screenStatus').textContent='Recording… Stop to download.'}
+async function speedCheck(){showResult('Testing latency and download speed…');let start=performance.now();await fetch('https://www.cloudflare.com/cdn-cgi/trace',{cache:'no-store'});let ping=performance.now()-start;start=performance.now();let res=await fetch('https://speed.cloudflare.com/__down?bytes=5000000',{cache:'no-store'}),blob=await res.blob();let secs=(performance.now()-start)/1000,mbps=(blob.size*8/secs/1e6);showResult(`Ping: <strong>${ping.toFixed(0)} ms</strong><br>Download estimate: <strong>${mbps.toFixed(2)} Mbps</strong><br><small>Single 5 MB browser fetch; indicative only.</small>`)}
+function tickWorld(){let z=$('#timeZone')?.value||'Asia/Dhaka';let now=new Date();$('#worldClock').textContent=new Intl.DateTimeFormat('en-GB',{timeZone:z,hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(now);$('#worldDate').textContent=new Intl.DateTimeFormat('en-GB',{timeZone:z,dateStyle:'full'}).format(now)+' · '+z}
+function downloadBlob(blob,name,type){let b=blob instanceof Blob?blob:new Blob([blob],{type}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1500)}
+applyLanguage();initMainConverter();renderTools();$('#year').textContent=new Date().getFullYear();
+})();
+</script>
+
+<script>
+(()=>{
+'use strict';
+const KEYS={endpoint:'azd_sync_endpoint',workspace:'azd_sync_workspace',token:'azd_sync_token',last:'azd_sync_last'};
+const $=(sel,root=document)=>root.querySelector(sel);
+const safeGet=k=>{try{return localStorage.getItem(k)||''}catch{return ''}};
+const safeSet=(k,v)=>{try{localStorage.setItem(k,v);return true}catch{return false}};
+const randomHex=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>b.toString(16).padStart(2,'0')).join('');
+const endpoint=()=>safeGet(KEYS.endpoint).trim().replace(/\/+$/,'');
+const getSnapshot=()=>{
+ const data={};
+ for(let i=0;i<localStorage.length;i++){
+  const k=localStorage.key(i);
+  if(k&&k.startsWith('azd_')&&!k.startsWith('azd_sync_'))data[k]=localStorage.getItem(k);
+ }
+ return {schema:1,updatedAt:new Date().toISOString(),data};
+};
+const applySnapshot=snapshot=>{
+ if(!snapshot||!snapshot.data||typeof snapshot.data!=='object')throw Error('ক্লাউড ডেটা সঠিক ফরম্যাটে নেই।');
+ const incoming=new Set(Object.keys(snapshot.data).filter(k=>k.startsWith('azd_')&&!k.startsWith('azd_sync_')));
+ const remove=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('azd_')&&!k.startsWith('azd_sync_')&&!incoming.has(k))remove.push(k)}
+ remove.forEach(k=>localStorage.removeItem(k));
+ incoming.forEach(k=>localStorage.setItem(k,String(snapshot.data[k])));
+ safeSet(KEYS.last,snapshot.updatedAt||new Date().toISOString());
+};
+async function api(action,extra={}){
+ const url=endpoint();
+ if(!url)throw Error('প্রথমে Cloudflare Worker URL সেট করুন।');
+ const res=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,...extra})});
+ if(!res.ok)throw Error('Cloud Sync server error: '+res.status);
+ const out=await res.json();
+ if(!out.ok)throw Error(out.error||'Sync request failed');
+ return out;
+}
+function ensureModal(){
+ if($('#azdSyncModal'))return;
+ const wrap=document.createElement('div');
+ wrap.id='azdSyncModal';wrap.className='azd-sync-backdrop';
+ wrap.innerHTML=`<section class="azd-sync-card" role="dialog" aria-modal="true" aria-labelledby="azdSyncTitle">
+  <header class="azd-sync-head"><div><div class="azd-sync-kicker">AZADDESK · PRIVATE CLOUD</div><h2 id="azdSyncTitle">ডিভাইস Sync</h2><p>একই workspace PC ও মোবাইলে ব্যবহার করুন</p></div><button type="button" id="azdSyncClose" class="azd-sync-close" aria-label="বন্ধ করুন">×</button></header>
+  <div class="azd-sync-body">
+   <label class="azd-sync-label" for="azdSyncEndpoint">Cloud Sync Server URL</label>
+   <input id="azdSyncEndpoint" class="azd-sync-input" type="url" placeholder="https://your-worker.your-subdomain.workers.dev">
+   <button id="azdSyncSaveEndpoint" class="azd-sync-btn secondary" type="button">Server URL সংরক্ষণ</button>
+   <div class="azd-sync-status" id="azdSyncStatus">সার্ভার URL সেট করে শুরু করুন।</div>
+   <div class="azd-sync-section"><h3>১. PC থেকে PIN তৈরি</h3><p>এই ডিভাইসের বর্তমান AzadDesk তথ্য ক্লাউডে আপলোড করে ৪-সংখ্যার একবার ব্যবহারযোগ্য PIN তৈরি করুন। PIN ৫ মিনিট কার্যকর থাকবে।</p><button id="azdSyncGenerate" class="azd-sync-btn primary" type="button">৪ ডিজিট Sync PIN তৈরি করুন</button><div id="azdSyncPin" class="azd-sync-pin" hidden></div></div>
+   <div class="azd-sync-section"><h3>২. অন্য ডিভাইসে PIN দিয়ে যুক্ত করুন</h3><p>PC-তে দেখানো PIN মোবাইলের AzadDesk-এ লিখুন।</p><div class="azd-sync-connect"><input id="azdSyncPinInput" class="azd-sync-input" inputmode="numeric" maxlength="4" placeholder="৪ ডিজিট PIN"><button id="azdSyncConnect" class="azd-sync-btn primary" type="button">Connect</button></div></div>
+   <div class="azd-sync-section"><h3>৩. ডেটা Sync করুন</h3><p>ডেটা overwrite হওয়ার আগে কোন দিকের তথ্য নিতে চান তা বেছে নিন।</p><div class="azd-sync-actions"><button id="azdSyncDownload" class="azd-sync-btn secondary" type="button">☁ Cloud → এই ডিভাইস</button><button id="azdSyncUpload" class="azd-sync-btn secondary" type="button">এই ডিভাইস → Cloud ☁</button></div></div>
+   <div class="azd-sync-foot">PIN শুধু নতুন ডিভাইস pair করার জন্য। একবার Connect হলে এই ডিভাইস অনুমোদিত থাকবে। নিরাপত্তার জন্য PIN কাউকে শেয়ার করবেন না।</div>
+  </div>
+ </section>`;
+ document.body.appendChild(wrap);
+ $('#azdSyncEndpoint').value=endpoint();
+ $('#azdSyncClose').onclick=()=>wrap.classList.remove('open');
+ wrap.addEventListener('click',e=>{if(e.target===wrap)wrap.classList.remove('open')});
+ $('#azdSyncSaveEndpoint').onclick=()=>{const v=$('#azdSyncEndpoint').value.trim();if(!/^https:\/\/.+/.test(v)){status('একটি সঠিক HTTPS Worker URL দিন।',true);return}safeSet(KEYS.endpoint,v);status('Server URL সংরক্ষিত হয়েছে।')};
+ $('#azdSyncGenerate').onclick=generatePin;
+ $('#azdSyncConnect').onclick=connectWithPin;
+ $('#azdSyncDownload').onclick=downloadCloud;
+ $('#azdSyncUpload').onclick=uploadCloud;
+ $('#azdSyncPinInput').addEventListener('input',e=>e.target.value=e.target.value.replace(/\D/g,'').slice(0,4));
+}
+function status(message,error=false){const el=$('#azdSyncStatus');if(el){el.textContent=message;el.classList.toggle('error',error)}}
+function showModal(){ensureModal();$('#azdSyncEndpoint').value=endpoint();$('#azdSyncModal').classList.add('open');status(safeGet(KEYS.token)?'এই ডিভাইস একটি workspace-এর সাথে যুক্ত।':'সার্ভার URL সেট করে শুরু করুন।')}
+async function generatePin(){
+ try{
+  status('PIN তৈরি হচ্ছে এবং PC-এর তথ্য আপলোড হচ্ছে…');
+  let workspace=safeGet(KEYS.workspace),token=safeGet(KEYS.token);
+  if(!workspace||!token){workspace=randomHex(16);token=randomHex(32);safeSet(KEYS.workspace,workspace);safeSet(KEYS.token,token)}
+  const snapshot=getSnapshot();
+  await api('workspace_create',{workspace,token,snapshot});
+  const result=await api('pair_create',{workspace,token});
+  $('#azdSyncPin').hidden=false;$('#azdSyncPin').textContent=result.pin;
+  status('সফল! PIN ৫ মিনিটের মধ্যে মোবাইলে ব্যবহার করুন।');
+ }catch(e){status(e.message,true)}
+}
+async function connectWithPin(){
+ try{
+  const pin=$('#azdSyncPinInput').value.trim();
+  if(!/^\d{4}$/.test(pin))throw Error('৪ সংখ্যার PIN লিখুন।');
+  status('PIN যাচাই হচ্ছে…');
+  const result=await api('pair_redeem',{pin});
+  safeSet(KEYS.workspace,result.workspace);safeSet(KEYS.token,result.token);
+  status('ডিভাইস যুক্ত হয়েছে। PC-এর তথ্য ডাউনলোড হচ্ছে…');
+  await downloadCloud(true);
+  $('#azdSyncPinInput').value='';
+ }catch(e){status(e.message,true)}
+}
+async function downloadCloud(silent=false){
+ try{
+  if(!safeGet(KEYS.token)||!safeGet(KEYS.workspace))throw Error('আগে PC-এর PIN দিয়ে Connect করুন।');
+  if(!silent&&!confirm('ক্লাউডের তথ্য এই ডিভাইসের AzadDesk তথ্যের জায়গায় বসবে। আগে প্রয়োজনীয় ব্যাকআপ আছে কি?'))return;
+  status('ক্লাউড থেকে তথ্য আনা হচ্ছে…');
+  const result=await api('workspace_pull',{workspace:safeGet(KEYS.workspace),token:safeGet(KEYS.token)});
+  if(!result.snapshot)throw Error('ক্লাউডে কোনো ব্যাকআপ পাওয়া যায়নি।');
+  applySnapshot(result.snapshot);status('Sync সম্পন্ন! পেজ রিলোড হচ্ছে…');setTimeout(()=>location.reload(),650);
+ }catch(e){status(e.message,true)}
+}
+async function uploadCloud(){
+ try{
+  if(!safeGet(KEYS.token)||!safeGet(KEYS.workspace))throw Error('আগে PIN দিয়ে workspace Connect করুন।');
+  if(!confirm('এই ডিভাইসের সব AzadDesk তথ্য ক্লাউডে আপলোড হবে এবং আগের ক্লাউড কপি প্রতিস্থাপিত হবে। চালিয়ে যাবেন?'))return;
+  status('এই ডিভাইসের তথ্য ক্লাউডে আপলোড হচ্ছে…');
+  const snapshot=getSnapshot();
+  await api('workspace_push',{workspace:safeGet(KEYS.workspace),token:safeGet(KEYS.token),snapshot});
+  status('আপলোড সম্পন্ন! ক্লাউডে সর্বশেষ তথ্য সংরক্ষিত হয়েছে।');
+ }catch(e){status(e.message,true)}
+}
+document.addEventListener('DOMContentLoaded',()=>{
+ ensureModal();
+ const btn=$('#azdSyncOpen');if(btn)btn.addEventListener('click',showModal);
+});
+})();
+</script>
+
+</body>
+</html>
