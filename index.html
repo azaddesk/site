@@ -91,7 +91,15 @@
 .tool-card:hover .launch{opacity:1;transform:none}
 .empty{display:none;padding:30px;border:1px dashed var(--line);border-radius:10px;text-align:center;color:var(--muted);font-size:12px}
 .footer{margin-top:45px;padding:18px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:#74738c;font:9px var(--mono);letter-spacing:.7px}
-.footer b{color:var(--pink)}
+ .footer b{color:var(--pink)}
+.azd-live-visitors{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border:1px solid rgba(32,185,169,.28);border-radius:999px;background:rgba(32,185,169,.08);color:var(--text);font:700 10px var(--mono);white-space:nowrap}
+.azd-live-dot{width:7px;height:7px;display:inline-block;border-radius:50%;background:#20b9a9;box-shadow:0 0 9px #20b9a988;animation:azd-live-pulse 1.8s ease-in-out infinite}
+.azd-live-label,.azd-visitor-label{color:var(--muted);font-weight:600}
+.azd-live-visitors strong,.azd-total-visitors strong{color:#20b9a9;font-variant-numeric:tabular-nums}
+.azd-total-visitors{white-space:nowrap}
+@keyframes azd-live-pulse{50%{opacity:.45;box-shadow:0 0 2px #20b9a944}}
+@media(prefers-reduced-motion:reduce){.azd-live-dot{animation:none}}
+@media(max-width:760px){.azd-live-visitors{padding:6px 8px;font-size:9px}.azd-live-label{display:none}.footer{justify-content:center;text-align:center}}
 .modal-backdrop{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:18px;background:#03030bd9;backdrop-filter:blur(8px)}
 .modal-backdrop.open{display:flex}
 .modal{width:min(760px,100%);max-height:min(88vh,900px);overflow:auto;border:1px solid #ff4db866;border-radius:14px;background:#101224;box-shadow:0 25px 90px #000b,0 0 32px #ff4db814;animation:modalIn .22s ease-out}
@@ -294,7 +302,7 @@ textarea{min-height:110px;resize:vertical;line-height:1.6}
  <button class="icon-btn" id="menuToggle" aria-label="Open tools menu">☰</button>
  <a href="#" class="brand"><span class="logo">A</span><span><span class="brand-name">AZAD<span>DESK</span></span><small class="brand-sub">ALL-IN-ONE WORKSPACE</small></span></a>
  <div class="search-wrap"><span class="search-icon">⌕</span><input id="globalSearch" type="search" placeholder="Search tools, utilities, calculators..." autocomplete="off"><span class="shortcut">/</span></div>
- <div class="top-actions"><span class="azd-top-user" id="azdTopUserName" hidden title="Currently signed-in account"><span aria-hidden="true">●</span> <strong id="azdTopUserLabel"></strong></span><button class="icon-btn" id="azdSyncOpen" title="User Account & Sync" aria-label="User Account & Sync">☁ Account / Sync</button><button class="icon-btn" id="azdAdminOpen" title="Admin Panel" aria-label="Admin Panel">🛡 Admin Panel</button><button class="icon-btn" id="langToggle" title="Switch language" aria-label="Switch language">বাংলা</button><button class="icon-btn" id="themeBtn" title="ডার্ক / লাইট থিম" aria-label="ডার্ক / লাইট থিম">☼</button><button class="icon-btn" id="settingsBtn" title="Settings">⚙</button><span class="status"><i class="dot"></i> READY</span></div>
+ <div class="top-actions"><span class="azd-top-user" id="azdTopUserName" hidden title="Currently signed-in account"><span aria-hidden="true">●</span> <strong id="azdTopUserLabel"></strong></span><button class="icon-btn" id="azdSyncOpen" title="User Account & Sync" aria-label="User Account & Sync">☁ Account / Sync</button><button class="icon-btn" id="azdAdminOpen" title="Admin Panel" aria-label="Admin Panel">🛡 Admin Panel</button><button class="icon-btn" id="langToggle" title="Switch language" aria-label="Switch language">বাংলা</button><button class="icon-btn" id="themeBtn" title="ডার্ক / লাইট থিম" aria-label="ডার্ক / লাইট থিম">☼</button><button class="icon-btn" id="settingsBtn" title="Settings">⚙</button><span class="azd-live-visitors" id="azdNowViewing" title="Currently active visitors"><i class="azd-live-dot"></i><span class="azd-live-label">এখন দেখছেন</span> <strong id="azdNowViewingCount">—</strong></span><span class="status"><i class="dot"></i> READY</span></div>
 </header>
 <div class="layout">
 <aside class="sidebar" id="sidebar">
@@ -341,7 +349,7 @@ textarea{min-height:110px;resize:vertical;line-height:1.6}
   <button class="chip active" data-category="all">All tools</button><button class="chip" data-category="calculators">Calculators</button><button class="chip" data-category="date">Date & Time</button><button class="chip" data-category="text">Text</button><button class="chip" data-category="productivity">Productivity</button><button class="chip" data-category="media">Media</button><button class="chip" data-category="developer">Developer</button><button class="chip" data-category="finance">Finance</button><button class="chip" data-category="web">Internet</button><button class="chip" data-category="daily">Daily</button>
  </div>
  <div class="tool-grid" id="toolGrid"></div><div class="empty" id="empty">No matching tools. Try another search or category.</div>
- <footer class="footer"><span><b>AZADDESK</b> / PERSONAL UTILITY SUITE</span><span>Vice City Neon Edition · Standalone HTML</span><span>© <span id="year"></span> AzadDesk</span></footer>
+ <footer class="footer"><span><b>AZADDESK</b> / PERSONAL UTILITY SUITE</span><span>Vice City Neon Edition · Standalone HTML</span><span class="azd-total-visitors"><span class="azd-visitor-label">মোট ভিজিটর</span>: <strong id="azdTotalVisitors">—</strong></span><span>© <span id="year"></span> AzadDesk</span></footer>
 </main>
 </div>
 </div>
@@ -1116,7 +1124,8 @@ $('#modalBody').addEventListener('click',async e=>{
 
 function ageParts(from,to){if(!from||!to)throw Error('দুটি তারিখই নির্বাচন করুন।');let b=new Date(from+'T00:00:00'),d=new Date(to+'T00:00:00');if(isNaN(+b)||isNaN(+d)||b>d)throw Error('সঠিক জন্মতারিখ ও হিসাবের তারিখ দিন।');let y=d.getFullYear()-b.getFullYear(),m=d.getMonth()-b.getMonth(),day=d.getDate()-b.getDate();if(day<0){m--;day+=new Date(d.getFullYear(),d.getMonth(),0).getDate()}if(m<0){y--;m+=12}return {y,m,d:day}}
 function numberToBanglaWords(value){const words=['শূন্য','এক','দুই','তিন','চার','পাঁচ','ছয়','সাত','আট','নয়','দশ','এগারো','বারো','তেরো','চৌদ্দ','পনেরো','ষোলো','সতেরো','আঠারো','উনিশ','বিশ','একুশ','বাইশ','তেইশ','চব্বিশ','পঁচিশ','ছাব্বিশ','সাতাশ','আঠাশ','ঊনত্রিশ','ত্রিশ','একত্রিশ','বত্রিশ','তেত্রিশ','চৌত্রিশ','পঁয়ত্রিশ','ছত্রিশ','সাঁইত্রিশ','আটত্রিশ','ঊনচল্লিশ','চল্লিশ','একচল্লিশ','বিয়াল্লিশ','তেতাল্লিশ','চুয়াল্লিশ','পঁয়তাল্লিশ','ছেচল্লিশ','সাতচল্লিশ','আটচল্লিশ','ঊনপঞ্চাশ','পঞ্চাশ','একান্ন','বাহান্ন','তিপ্পান্ন','চুয়ান্ন','পঞ্চান্ন','ছাপ্পান্ন','সাতান্ন','আটান্ন','ঊনষাট','ষাট','একষট্টি','বাষট্টি','তেষট্টি','চৌষট্টি','পঁয়ষট্টি','ছেষট্টি','সাতষট্টি','আটষট্টি','ঊনসত্তর','সত্তর','একাত্তর','বাহাত্তর','তিয়াত্তর','চুয়াত্তর','পঁচাত্তর','ছিয়াত্তর','সাতাত্তর','আটাত্তর','ঊনআশি','আশি','একাশি','বিরাশি','তিরাশি','চুরাশি','পঁচাশি','ছিয়াশি','সাতাশি','আটাশি','ঊননব্বই','নব্বই','একানব্বই','বিরানব্বই','তিরানব্বই','চুরানব্বই','পঁচানব্বই','ছিয়ানব্বই','সাতানব্বই','আটানব্বই','নিরানব্বই'];function under1000(n){let h=Math.floor(n/100),r=n%100;return (h?words[h]+'শ':'')+(h&&r?' ':'')+(r?words[r]:'')}if(value===0)return words[0];let units=[[10000000,'কোটি'],[100000,'লক্ষ'],[1000,'হাজার'],[100,'শত']];let out=[];for(let [v,label] of units){let q=Math.floor(value/v);if(q){out.push((q<100?words[q]:under1000(q))+' '+label);value%=v}}if(value)out.push(words[value]);return out.join(' ')}
-function printDocument(html,title){let w=window.open('','_blank');if(!w)throw Error('প্রিন্ট করার জন্য browser pop-up অনুমতি দিন।');w.document.write(`<!doctype html><html lang="bn"><head><meta charset="utf-8"><title>${esc(title)}</title><style>body{font-family:Arial,'Noto Sans Bengali',sans-serif;color:#111;padding:35px;line-height:1.8}h2{text-align:center}table{width:100%;border-collapse:collapse}td,th{border:1px solid #777;padding:8px}@media print{body{padding:12mm}}</style></head><body>${html}</body></html>`);w.document.close();w.focus();w.print()}
+function printDocument(html,title){let w=window.open('','_blank');if(!w)throw Error('প্রিন্ট করার জন্য browser pop-up অনুমতি দিন।');w.document.write(`<!doctype html><html lang="bn"><head><meta charset="utf-8"><title>${esc(title)}</title><style>body{font-family:Arial,'Noto Sans Bengali',sans-serif;color:#111;padding:35px;line-height:1.8}h2{text-align:center}table{width:100%;border-collapse:collapse}td,th{border:1px solid #777;padding:8px}@media print{body{padding:12mm}}</style></head><body>${html}
+</body></html>`);w.document.close();w.focus();w.print()}
 function buildReceipt(){let amount=+$('#rcAmount').value;if(!$('#rcBusiness').value.trim()||!$('#rcCustomer').value.trim()||!Number.isFinite(amount)||amount<=0)throw Error('প্রতিষ্ঠানের নাম, গ্রাহকের নাম ও সঠিক টাকার পরিমাণ দিন।');return `<div style="background:#fff;color:#111;padding:20px;border:1px solid #aaa"><h2>${esc($('#rcBusiness').value)}</h2><h3 style="text-align:center">মানি রিসিট</h3><p>রসিদ নং: ${esc($('#rcNo').value)}　　তারিখ: ${esc($('#rcDate').value)}</p><p>গ্রহণ করা হলো: <b>${esc($('#rcCustomer').value)}</b> এর নিকট হতে</p><p>বাবদ: ${esc($('#rcPurpose').value)}</p><h2>৳ ${fmt(amount)}</h2><p>পরিশোধের মাধ্যম: ${esc($('#rcMethod').selectedOptions[0].text)}</p><p style="margin-top:55px;text-align:right">স্বাক্ষর: ${esc($('#rcReceived').value||'________________')}</p></div>`}
 function buildOfficeLetter(){let to=$('#olTo').value.trim(),sub=$('#olSubject').value.trim(),body=$('#olBody').value.trim(),name=$('#olName').value.trim();if(!to||!sub||!body||!name)throw Error('প্রাপক, বিষয়, বিবরণ ও আবেদনকারীর নাম পূরণ করুন।');return `<div style="background:#fff;color:#111;padding:24px;line-height:2"><p>তারিখ: ${esc($('#olDate').value)}</p><p>বরাবর,<br>${esc(to)}</p><p><b>বিষয়: ${esc(sub)}</b></p><p>জনাব,</p><p style="white-space:pre-wrap;text-indent:35px">${esc(body)}</p><p>অতএব, মহোদয়ের নিকট বিনীত আবেদন, উপরোক্ত বিষয়টি সদয় বিবেচনা করে প্রয়োজনীয় ব্যবস্থা গ্রহণ করবেন।</p><p style="margin-top:35px">বিনীত নিবেদক,<br>${esc(name)}<br>${esc($('#olAddress').value)}</p></div>`}
 function showResult(html){let el=$('#result');if(el)el.innerHTML=html}
@@ -1311,6 +1320,25 @@ document.addEventListener('DOMContentLoaded',()=>{
  injectStyles();ensureAccountModal();ensureAdminModal();renderTopUserName();
  $('#azdSyncOpen')?.addEventListener('click',showAccount);$('#azdAdminOpen')?.addEventListener('click',showAdmin);document.addEventListener('azd-user-changed',renderTopUserName);
 });
+})();
+</script>
+
+<script>
+(()=>{
+'use strict';
+const VISITOR_ENDPOINT='https://azaddesk-sync.princewinerboy7.workers.dev';
+const VISITOR_ID_KEY='azd_public_visitor_id_v1';
+const $id=id=>document.getElementById(id);
+let visitorId='',pingInFlight=false;
+function getVisitorId(){
+ try{let id=localStorage.getItem(VISITOR_ID_KEY)||'';if(!/^[a-f0-9]{32}$/.test(id)){id=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');localStorage.setItem(VISITOR_ID_KEY,id)}return id}
+ catch(e){return Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('')}
+}
+function setVisitorCounts(data){const live=$id('azdNowViewingCount'),total=$id('azdTotalVisitors');if(live&&Number.isFinite(Number(data.nowViewing)))live.textContent=Number(data.nowViewing).toLocaleString();if(total&&Number.isFinite(Number(data.totalVisitors)))total.textContent=Number(data.totalVisitors).toLocaleString()}
+async function visitorPing(){if(pingInFlight||document.visibilityState==='hidden'||!navigator.onLine)return;pingInFlight=true;try{const response=await fetch(VISITOR_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},cache:'no-store',body:JSON.stringify({action:'visitor_ping',visitorId})});if(!response.ok)return;const data=await response.json();if(data?.ok)setVisitorCounts(data)}catch(e){/* Optional counters must never block the website. */}finally{pingInFlight=false}}
+function updateVisitorLabels(){const bn=document.documentElement.lang!=='en',liveLabel=document.querySelector('.azd-live-label'),totalLabel=document.querySelector('.azd-visitor-label');if(liveLabel)liveLabel.textContent=bn?'এখন দেখছেন':'Now viewing';if(totalLabel)totalLabel.textContent=bn?'মোট ভিজিটর':'Total visitors';const live=$id('azdNowViewing');if(live)live.title=bn?'এই মুহূর্তে সক্রিয় ভিজিটর':'Visitors active in the last 2 minutes'}
+function start(){visitorId=getVisitorId();updateVisitorLabels();visitorPing();setInterval(visitorPing,45000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')visitorPing()});window.addEventListener('online',visitorPing);$id('langToggle')?.addEventListener('click',()=>setTimeout(updateVisitorLabels,0))}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();
 </script>
 
