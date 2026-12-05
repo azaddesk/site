@@ -899,12 +899,13 @@ applyLanguage();initMainConverter();renderTools();$('#year').textContent=new Dat
 <script>
 (()=>{
 'use strict';
-const KEYS={endpoint:'azd_sync_endpoint',workspace:'azd_sync_workspace',token:'azd_sync_token',last:'azd_sync_last'};
+const KEYS={endpoint:'azd_sync_endpoint',workspace:'azd_sync_workspace',token:'azd_sync_token',last:'azd_sync_last',pin:'azd_sync_pin'};
 const $=(sel,root=document)=>root.querySelector(sel);
 const safeGet=k=>{try{return localStorage.getItem(k)||''}catch{return ''}};
 const safeSet=(k,v)=>{try{localStorage.setItem(k,v);return true}catch{return false}};
 const randomHex=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>b.toString(16).padStart(2,'0')).join('');
-const endpoint=()=>safeGet(KEYS.endpoint).trim().replace(/\/+$/,'');
+const DEFAULT_SYNC_ENDPOINT='https://azaddesk-sync.princewinerboy7.workers.dev';
+const endpoint=()=>safeGet(KEYS.endpoint).trim().replace(/\/+$/,'')||DEFAULT_SYNC_ENDPOINT;
 const getSnapshot=()=>{
  const data={};
  for(let i=0;i<localStorage.length;i++){
@@ -938,10 +939,10 @@ function ensureModal(){
   <header class="azd-sync-head"><div><div class="azd-sync-kicker">AZADDESK · PRIVATE CLOUD</div><h2 id="azdSyncTitle">ডিভাইস Sync</h2><p>একই workspace PC ও মোবাইলে ব্যবহার করুন</p></div><button type="button" id="azdSyncClose" class="azd-sync-close" aria-label="বন্ধ করুন">×</button></header>
   <div class="azd-sync-body">
    <label class="azd-sync-label" for="azdSyncEndpoint">Cloud Sync Server URL</label>
-   <input id="azdSyncEndpoint" class="azd-sync-input" type="url" placeholder="https://your-worker.your-subdomain.workers.dev">
+   <input id="azdSyncEndpoint" class="azd-sync-input" type="url" placeholder="https://azaddesk-sync.princewinerboy7.workers.dev">
    <button id="azdSyncSaveEndpoint" class="azd-sync-btn secondary" type="button">Server URL সংরক্ষণ</button>
    <div class="azd-sync-status" id="azdSyncStatus">সার্ভার URL সেট করে শুরু করুন।</div>
-   <div class="azd-sync-section"><h3>১. PC থেকে PIN তৈরি</h3><p>এই ডিভাইসের বর্তমান AzadDesk তথ্য ক্লাউডে আপলোড করে স্থায়ী ৪-সংখ্যার reusable PIN তৈরি করুন। একই PIN দিয়ে একাধিক ডিভাইস যুক্ত করা যাবে।</p><button id="azdSyncGenerate" class="azd-sync-btn primary" type="button">৪ ডিজিট Sync PIN তৈরি করুন</button><div id="azdSyncPin" class="azd-sync-pin" hidden></div></div>
+   <div class="azd-sync-section"><h3>১. PC থেকে PIN তৈরি</h3><p>এই ডিভাইসের বর্তমান AzadDesk তথ্য ক্লাউডে আপলোড করে স্থায়ী ৪-সংখ্যার reusable PIN তৈরি করুন। একই PIN দিয়ে একাধিক ডিভাইস যুক্ত করা যাবে।</p><button id="azdSyncGenerate" class="azd-sync-btn primary" type="button">৪ ডিজিট Sync PIN তৈরি করুন</button><button id="azdSyncShowPin" class="azd-sync-btn secondary" type="button" style="margin-top:8px">Show Your PIN</button><div id="azdSyncPin" class="azd-sync-pin" hidden></div></div>
    <div class="azd-sync-section"><h3>২. অন্য ডিভাইসে PIN দিয়ে যুক্ত করুন</h3><p>PC-তে দেখানো PIN মোবাইলের AzadDesk-এ লিখুন।</p><div class="azd-sync-connect"><input id="azdSyncPinInput" class="azd-sync-input" inputmode="numeric" maxlength="4" placeholder="৪ ডিজিট PIN"><button id="azdSyncConnect" class="azd-sync-btn primary" type="button">Connect</button></div></div>
    <div class="azd-sync-section"><h3>৩. ডেটা Sync করুন</h3><p>ডেটা overwrite হওয়ার আগে কোন দিকের তথ্য নিতে চান তা বেছে নিন।</p><div class="azd-sync-actions"><button id="azdSyncDownload" class="azd-sync-btn secondary" type="button">☁ Cloud → এই ডিভাইস</button><button id="azdSyncUpload" class="azd-sync-btn secondary" type="button">এই ডিভাইস → Cloud ☁</button></div></div>
    <div class="azd-sync-foot">এই reusable PIN দিয়ে একাধিক নতুন ডিভাইস যুক্ত করা যাবে। PIN যার কাছে থাকবে, সে workspace-এ প্রবেশ করতে পারবে—তাই এটি ব্যক্তিগত রাখুন।</div>
@@ -953,6 +954,15 @@ function ensureModal(){
  wrap.addEventListener('click',e=>{if(e.target===wrap)wrap.classList.remove('open')});
  $('#azdSyncSaveEndpoint').onclick=()=>{const v=$('#azdSyncEndpoint').value.trim();if(!/^https:\/\/.+/.test(v)){status('একটি সঠিক HTTPS Worker URL দিন।',true);return}safeSet(KEYS.endpoint,v);status('Server URL সংরক্ষিত হয়েছে।')};
  $('#azdSyncGenerate').onclick=generatePin;
+ $('#azdSyncShowPin').onclick=()=>{
+  const pin=safeGet(KEYS.pin);
+  if(!/^\\d{4}$/.test(pin)){status('এই ডিভাইসে PIN সংরক্ষিত নেই। PC থেকে আগে PIN তৈরি করুন।',true);return}
+  const box=$('#azdSyncPin');
+  const visible=!box.hidden;
+  box.hidden=visible;
+  if(!visible)box.textContent=pin;
+  $('#azdSyncShowPin').textContent=visible?'Show Your PIN':'Hide PIN';
+ };
  $('#azdSyncConnect').onclick=connectWithPin;
  $('#azdSyncDownload').onclick=downloadCloud;
  $('#azdSyncUpload').onclick=uploadCloud;
@@ -968,7 +978,7 @@ async function generatePin(){
   const snapshot=getSnapshot();
   await api('workspace_create',{workspace,token,snapshot});
   const result=await api('pair_create',{workspace,token});
-  $('#azdSyncPin').hidden=false;$('#azdSyncPin').textContent=result.pin;
+  safeSet(KEYS.pin,result.pin);$('#azdSyncPin').hidden=false;$('#azdSyncPin').textContent=result.pin;
   status('সফল! এটি আপনার স্থায়ী reusable PIN। একাধিক ডিভাইসে ব্যবহার করতে পারবেন।');
  }catch(e){status(e.message,true)}
 }
