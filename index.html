@@ -266,6 +266,48 @@ textarea{min-height:110px;resize:vertical;line-height:1.6}
 /* AzadDesk multi-image PDF builder */
 .pdf-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}.pdf-toolbar .btn{margin:0;padding:8px 12px;font-size:11px}.pdf-image-list{display:flex;flex-direction:column;gap:9px;margin:10px 0 16px}.pdf-empty{padding:22px 14px;text-align:center;border:1px dashed var(--line);border-radius:12px;color:var(--muted);font-size:12px}.pdf-image-card{display:grid;grid-template-columns:24px 64px minmax(0,1fr) auto;align-items:center;gap:10px;padding:9px;border:1px solid var(--line);border-radius:11px;background:var(--panel2);min-width:0}.pdf-image-card.dragging{opacity:.45;border-color:var(--cyan)}.pdf-drag-handle{cursor:grab;color:var(--cyan);font-size:22px;touch-action:none;user-select:none}.pdf-thumb{width:64px;height:64px;object-fit:cover;border-radius:7px;background:#fff;border:1px solid var(--line)}.pdf-file-meta{min-width:0}.pdf-file-meta strong{display:block;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pdf-file-meta small{display:block;margin-top:5px;color:var(--muted);font-size:10px}.pdf-card-actions{display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:flex-end}.pdf-mini{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:7px;padding:6px 8px;font-size:10px;min-width:28px}.pdf-mini:disabled{opacity:.35;cursor:not-allowed}.pdf-mini:hover:not(:disabled){border-color:var(--cyan)}.pdf-remove{color:var(--red);font-size:15px}.pdf-lightbox{position:fixed;inset:0;z-index:20000;display:none;align-items:center;justify-content:center;padding:18px;background:#000c}.pdf-lightbox.open{display:flex}.pdf-lightbox-panel{width:min(900px,100%);max-height:92vh;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px}.pdf-lightbox-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.pdf-lightbox-name{font-size:12px;overflow-wrap:anywhere}.pdf-lightbox-close{width:34px;height:34px;border:0;border-radius:8px;background:var(--panel2);color:var(--text);font-size:22px}.pdf-lightbox-image{display:block;max-width:100%;max-height:78vh;object-fit:contain;margin:auto;background:#fff;border-radius:6px}
 @media(max-width:560px){.pdf-image-card{grid-template-columns:18px 54px minmax(0,1fr);gap:7px}.pdf-thumb{width:54px;height:54px}.pdf-card-actions{grid-column:2/-1;justify-content:flex-start}.pdf-mini{padding:7px 10px}.pdf-file-meta strong{font-size:11px}}
+
+/* AzadDesk responsive mobile header refinement */
+@media(max-width:720px){
+ .topbar{
+  display:grid;grid-template-columns:36px minmax(0,1fr) auto;
+  grid-template-areas:"menu brand actions" "search search search";
+  align-items:center;gap:8px 9px;height:auto;min-height:0;
+  padding:9px 12px 10px;overflow:visible;
+ }
+ #menuToggle{grid-area:menu;width:36px;height:36px;min-width:36px;padding:0;display:grid;place-items:center}
+ .topbar>.brand{grid-area:brand;min-width:0;width:max-content;max-width:100%;gap:7px}
+ .topbar>.brand .logo{width:34px;height:34px;flex:0 0 34px;font-size:20px}
+ .topbar>.brand .brand-name{font-size:21px;white-space:nowrap}
+ .topbar>.brand .brand-sub{font-size:6px;letter-spacing:1.35px;white-space:nowrap}
+ .topbar>.search-wrap{grid-area:search;display:block;width:100%;max-width:none;min-width:0;margin:0}
+ .topbar>.search-wrap input{width:100%;height:38px;padding:0 38px;font-size:12px}
+ .topbar>.top-actions{grid-area:actions;margin:0 0 0 auto;min-width:0;max-width:100%;display:flex;align-items:center;justify-content:flex-end;gap:4px;overflow:visible}
+ .top-actions .icon-btn{width:34px;height:34px;min-width:34px;max-width:34px;padding:0;border-radius:8px;display:inline-grid;place-items:center;flex:0 0 34px;white-space:nowrap;line-height:1}
+ #azdSyncOpen,#azdAdminOpen{font-size:0;letter-spacing:0}
+ #azdSyncOpen::before{content:"☁";font-size:16px;line-height:1}
+ #azdAdminOpen::before{content:"🛡";font-size:15px;line-height:1}
+ #langToggle{width:38px;min-width:38px;max-width:38px;flex-basis:38px;font-size:9px;padding:0}
+ #themeBtn,#settingsBtn{font-size:17px}
+ .top-actions .azd-top-user{display:none!important}
+ .top-actions .status{display:none!important}
+ .top-actions .azd-live-visitors{display:inline-flex;align-items:center;justify-content:center;gap:3px;min-width:29px;height:30px;padding:0 5px;border-radius:15px;font-size:9px;white-space:nowrap}
+ .top-actions .azd-live-visitors .azd-live-label{display:none}
+ .sidebar{top:105px;height:calc(100dvh - 105px)}
+}
+@media(max-width:390px){
+ .topbar{grid-template-columns:32px minmax(0,1fr) auto;column-gap:6px;padding-left:9px;padding-right:9px}
+ #menuToggle{width:32px;min-width:32px;height:34px}
+ .topbar>.brand{gap:5px}
+ .topbar>.brand .logo{width:30px;height:30px;flex-basis:30px;font-size:18px}
+ .topbar>.brand .brand-name{font-size:18px;letter-spacing:.5px}
+ .topbar>.brand .brand-sub{font-size:5px;letter-spacing:1px}
+ .topbar>.top-actions{gap:3px}
+ .top-actions .icon-btn{width:30px;height:32px;min-width:30px;max-width:30px;flex-basis:30px}
+ #langToggle{width:34px;min-width:34px;max-width:34px;flex-basis:34px;font-size:8px}
+ .top-actions .azd-live-visitors{min-width:25px;height:28px;padding:0 3px}
+}
+
 </style>
 
 <style>
